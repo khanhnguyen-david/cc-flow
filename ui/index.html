@@ -715,6 +715,12 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .wrh small{font-size:12.5px;color:var(--muted);font-style:italic}
 .wrbody{flex:1;min-height:0;overflow:auto;padding:var(--s4)}
 .wrwrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s4)}
+.wrwrap.full{max-width:none;width:100%}
+.wrgrid.x2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.wrgrid.x2{grid-template-columns:minmax(0,1fr)}}
+.wrgrid.x2 .mdprev.grow{flex:1;max-height:calc(100vh - 360px);min-height:240px}
+.combo.vault{max-width:none;flex:none;width:100%}
+.combo.vault.on .cx{background:var(--agent);color:#0B0B12}
 .wrgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--s4);align-items:start}
 @media(max-width:900px){.wrgrid{grid-template-columns:minmax(0,1fr)}}
 .wrcard{background:var(--surface);border:var(--bw) solid var(--line);border-radius:16px;padding:var(--s4)}
@@ -2467,18 +2473,23 @@ function wrStep4(p){
   const d=new Date(), ymd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
   WR.x ||= {write:true, path:(p.exported&&p.exported.path)||`docs/prd/${ymd}-${wrSlug(p.title)}.md`, mode:"acceptEdits"};
   const done=p.status==="exported";
-  return `<div class="wrwrap"><div class="wrgrid">
+  return `<div class="wrwrap full"><div class="wrgrid eq x2">
     <div class="wrcard"><h3>${svg("i-sword","i sm")}${done?"Đã xuất quân":"Xuất quân"}</h3>
       ${done&&p.exported?.path?`<p class="wrnote" style="margin-bottom:12px">Phương án đã lưu ở <code>${esc(p.exported.path)}</code>.</p>`:""}
       <div class="xopt">
-        <label class="chk" style="color:var(--ink)"><input type="checkbox" id="wr-write"${WR.x.write?" checked":""}> Lưu phương án thành file trong repo, để team review và commit cùng code</label>
+        <label class="combo vault${WR.x.write?" on":" ready"}">
+          <input type="checkbox" id="wr-write" role="switch" class="combo-cb"${WR.x.write?" checked":""}>
+          <span class="sw" aria-hidden="true"><span class="knob">${svg(WR.x.write?"i-lock":"i-folder","i sm")}</span></span>
+          <span class="ct"><b>${WR.x.write?"Niêm phong hồ sơ vào repo":"Không lưu hồ sơ"}</b><small>${WR.x.write?"Team review và commit cùng code":"Chỉ nạp mệnh lệnh, không để lại file"}</small></span>
+          <span class="cx" aria-hidden="true">${WR.x.write?"+1 .md":""}</span>
+        </label>
         <label class="fld"${WR.x.write?"":" hidden"}><span class="vk">Đường dẫn trong project</span><input class="inp mono" id="wr-path" value="${esc(WR.x.path)}"></label>
         <label class="fld"><span class="vk">Chiến thuật khi thực thi</span><select class="inp" id="wr-mode">${WAR_MODES.map(([k,l,, , ,risk,word])=>`<option value="${k}"${k===WR.x.mode?" selected":""}>${esc(l)} · ${esc(word)}</option>`).join("")}</select></label>
         <p class="wrnote">Bấm Xuất quân để nạp mệnh lệnh vào <b>Ra chiến trường</b>. Bạn vẫn là người bấm <b>Dứt</b> cuối cùng.</p>
         <p class="warerr" id="wr-err" hidden></p>
         <div class="wract"><button class="btn" id="wr-back">${svg("i-undo","i sm")}Quay lại duyệt</button><button class="btn btn-go" id="wr-export">${svg("i-sword","i sm")}${done?"Nạp lại vào Ra chiến trường":"Xuất quân"}</button></div>
       </div></div>
-    <div class="wrcard"><h3>${svg("i-doc","i sm")}Phương án sẽ giao cho Claude</h3><div class="mdprev secb">${mdLite(wrMarkdown(p))}</div></div>
+    <div class="wrcard col"><h3>${svg("i-doc","i sm")}Phương án sẽ giao cho Claude</h3><div class="mdprev secb grow">${mdLite(wrMarkdown(p))}</div></div>
   </div></div>`;
 }
 function wrMarkdown(p){
