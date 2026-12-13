@@ -624,7 +624,8 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 @media(min-width:1100px){.council.wide{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.council{grid-template-columns:minmax(0,1fr)}}
 .mem{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:var(--surface-2);border:var(--bw) solid var(--hard);box-shadow:4px 4px 0 var(--mc)}
-.mem .av{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--mc);color:var(--on-accent);border:var(--bw) solid var(--hard);font:700 20px var(--f-head);transform:rotate(-4deg)}
+.mem .av{width:58px;height:58px;flex:none;border-radius:16px;display:block;overflow:hidden;background:var(--mc);border:var(--bw) solid var(--hard);box-shadow:3px 3px 0 var(--hard);transform:rotate(-4deg)}
+.mem .av svg{display:block;width:100%;height:100%}
 .mem .nm{font:700 15px var(--f-head)} .mem .rl{font:600 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .mem .say{position:relative;font-size:13px;line-height:1.4;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:56px}
 .mem .say::before{content:"";position:absolute;top:-7px;left:18px;width:12px;height:12px;background:var(--bg);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
@@ -734,6 +735,70 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="i-council" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M1.5 19a3.5 3.5 0 0 1 4-3.4M22.5 19a3.5 3.5 0 0 0-4-3.4"/></symbol>
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <!-- council avatars: original cartoon soldiers, 64x64 -->
+  <symbol id="av-qs" viewBox="0 0 64 64">
+    <g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="32" cy="37" r="15" fill="#FFD7B0"/>
+      <path d="M18 39c1 13 6 19 14 23 8-4 13-10 14-23-4 6-9 8-14 8s-10-2-14-8z" fill="#F5F5F7"/>
+      <path d="M23 44c3-3 6-3 9-1 3-2 6-2 9 1-3 3-6 3-9 1-3 2-6 2-9-1z" fill="#F5F5F7"/>
+      <circle cx="25.5" cy="35" r="5" fill="#FFFFFF" fill-opacity=".55"/><circle cx="38.5" cy="35" r="5" fill="#FFFFFF" fill-opacity=".55"/>
+      <path d="M30.5 35h3" fill="none"/>
+      <circle cx="25.5" cy="35.5" r="1.4" fill="#0B0B12" stroke="none"/><circle cx="38.5" cy="35.5" r="1.4" fill="#0B0B12" stroke="none"/>
+      <path d="M21 28l8 1M35 27.5l7-3" fill="none"/>
+      <path d="M13 25C17 11 47 11 51 25l-2 3H15z" fill="#2B2B4A"/>
+      <path d="M12 27h40c0 4-4 5-8 5H20c-4 0-8-1-8-5z" fill="#0B0B12"/>
+      <path d="M32 14.5l2 4.2 4.6.6-3.4 3.1.9 4.5-4.1-2.3-4.1 2.3.9-4.5-3.4-3.1 4.6-.6z" fill="#FFE14D" stroke-width="1.6"/>
+      <path d="M53 62l-2-9" fill="none" stroke="#7A4B2A" stroke-width="3"/>
+      <path d="M51 53L43 41c4-5 13-7 19-3z" fill="#FFFFFF"/>
+      <path d="M51 53l-4-11M51 53l2-13M51 53l7-12" fill="none" stroke-width="1.5"/>
+    </g>
+  </symbol>
+  <symbol id="av-tk" viewBox="0 0 64 64">
+    <g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M44 15l6-9" fill="none"/><circle cx="51" cy="5.5" r="3" fill="#FF5C5C"/>
+      <circle cx="32" cy="39" r="15" fill="#FFD7B0"/>
+      <path d="M15 34c0-12 7-20 17-20s17 8 17 20z" fill="#6E8F3D"/>
+      <ellipse cx="24" cy="24" rx="4" ry="2.5" fill="#4C6A27" stroke="none"/><ellipse cx="38" cy="21" rx="3.5" ry="2" fill="#4C6A27" stroke="none"/><ellipse cx="41" cy="29" rx="3" ry="2" fill="#94B35A" stroke="none"/>
+      <rect x="12" y="31" width="40" height="6" rx="3" fill="#56742C"/>
+      <path d="M19.5 41h25" fill="none"/>
+      <circle cx="25" cy="41" r="6" fill="#C9F7FF"/><circle cx="39" cy="41" r="6" fill="#C9F7FF"/>
+      <path d="M22.5 38.5l2-1.5M36.5 38.5l2-1.5" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+      <circle cx="26" cy="42" r="1.6" fill="#0B0B12" stroke="none"/><circle cx="40" cy="42" r="1.6" fill="#0B0B12" stroke="none"/>
+      <path d="M23.5 48c5 6 12 6 17 0z" fill="#FFFFFF"/><path d="M29.5 48v3.2M34.5 48v3.2" fill="none" stroke-width="1.6"/>
+      <path d="M17 38c-2 7 0 12 7 14" fill="none"/><circle cx="25.5" cy="52.5" r="2.2" fill="#0B0B12" stroke="none"/>
+      <path d="M50 44c2 3 1 5-1 5s-3-2-1-5c.5-1 1.5-1 2 0z" fill="#9BE7FF" stroke-width="1.6"/>
+    </g>
+  </symbol>
+  <symbol id="av-ts" viewBox="0 0 64 64">
+    <g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="32" cy="39" r="15" fill="#FFD7B0"/>
+      <g fill="#3E9B4A"><circle cx="20" cy="25" r="7"/><circle cx="44" cy="25" r="7"/><circle cx="27" cy="18" r="7"/><circle cx="38" cy="17" r="7"/></g>
+      <g fill="#5CC46A" stroke="none"><circle cx="31" cy="24" r="8"/><circle cx="25" cy="22" r="3"/><circle cx="40" cy="22" r="3"/></g>
+      <path d="M38 11l5-6M43 5l3 2M41 8l-3-2" fill="none" stroke="#7A4B2A"/>
+      <path d="M17 33l8 2M47 33l-8 2" fill="none"/>
+      <rect x="15" y="36" width="15" height="11" rx="4" fill="#2B2B4A"/><rect x="34" y="36" width="15" height="11" rx="4" fill="#2B2B4A"/>
+      <rect x="29" y="38.5" width="6" height="5" fill="#0B0B12"/>
+      <circle cx="22.5" cy="41.5" r="3.6" fill="#9BE7FF"/><circle cx="41.5" cy="41.5" r="3.6" fill="#9BE7FF"/>
+      <path d="M21 40l1.5-1M40 40l1.5-1" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+      <ellipse cx="32" cy="52" rx="2.6" ry="3" fill="#0B0B12"/>
+      <circle cx="15" cy="47" r="3.5" fill="#FFD7B0"/><circle cx="49" cy="47" r="3.5" fill="#FFD7B0"/>
+    </g>
+  </symbol>
+  <symbol id="av-hs" viewBox="0 0 64 64">
+    <g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M44 22l10-14" fill="none" stroke="#7A4B2A" stroke-width="3"/><path d="M53 9.5l3-4.5 1.5 4-3 3z" fill="#3DE8FF" stroke-width="1.8"/>
+      <circle cx="32" cy="38" r="15" fill="#FFD7B0"/>
+      <path d="M12 27c2-9 13-14 24-12 9 2 15 6 14 11-1 3-6 4-12 3H20c-5 0-8-1-8-2z" fill="#E8305E"/>
+      <path d="M31 14.5v-4" fill="none"/><circle cx="31" cy="9.5" r="2" fill="#E8305E"/>
+      <path d="M22 36q3-3 6 0M36 36q3-3 6 0" fill="none"/>
+      <path d="M22 44c3-1 6-1 10 1 4-2 7-2 10-1-1 3-4 4-7 2-1 0-2 0-3 1-1-1-2-1-3-1-3 2-6 1-7-2z" fill="#3B2A20"/>
+      <path d="M21 44c-2 0-3-2-2-3M43 44c2 0 3-2 2-3" fill="none"/>
+      <path d="M28 50q4 3 8 0" fill="none"/>
+      <circle cx="21" cy="40" r="2" fill="#3DE8FF" stroke="none"/><circle cx="24" cy="42.5" r="1.3" fill="#FFE14D" stroke="none"/><circle cx="43.5" cy="40.5" r="1.8" fill="#C6FF3D" stroke="none"/>
+      <path d="M5 52c0-6 7-9 13-8 6 1 8 5 6 9-1 2-4 2-5 4-2 3-6 3-9 2-3-1-5-4-5-7z" fill="#F5E6C8"/>
+      <circle cx="11" cy="50" r="2" fill="#FF4FA3" stroke="none"/><circle cx="17" cy="48.5" r="2" fill="#3DE8FF" stroke="none"/><circle cx="12" cy="56" r="2" fill="#FFE14D" stroke="none"/>
+    </g>
+  </symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -2054,7 +2119,7 @@ function wrDraw(){
 }
 function councilHTML(wide){
   return `<div class="council${wide?" wide":""}">${COUNCIL.map(([n,r,ini,c,lines],i)=>`<div class="mem" style="--mc:${c}">
-    <div style="display:flex;gap:10px;align-items:center"><span class="av" aria-hidden="true">${ini}</span><span><span class="nm">${esc(n)}</span><br><span class="rl">${esc(r)}</span></span></div>
+    <div style="display:flex;gap:10px;align-items:center"><span class="av" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#av-${ini.toLowerCase()}"/></svg></span><span><span class="nm">${esc(n)}</span><br><span class="rl">${esc(r)}</span></span></div>
     <div class="say" id="say-${i}">${esc(lines[0])}</div></div>`).join("")}</div>`;
 }
 function wrStep1(){
