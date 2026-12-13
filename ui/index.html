@@ -1496,7 +1496,7 @@ function drawModes(){
   card.className="tcard m-"+k;
   card.setAttribute("aria-label", `${l}: độ liều ${risk}/4, ${word}. ${ex}`);
   card.innerHTML=`<span class="ti" aria-hidden="true">${svg(cardIc)}</span>
-    <span class="tt"><span class="risk" title="Độ liều ${risk}/4"><span class="bars">${[1,2,3,4].map(i=>`<i class="${i<=risk?"on":""}"></i>`).join("")}</span><small>Liều: ${esc(word)}</small></span></span>
+    <span class="tt"><span class="risk" title="Độ liều ${risk}/4"><span class="bars">${[1,2,3,4].map(i=>`<i class="${i<=risk?"on":""}"></i>`).join("")}</span><small>${esc(word)}</small></span></span>
     <span class="td">${esc(ex)}</span>`;
   if(changed){ void card.offsetWidth; card.classList.add("swap"); }
 }
