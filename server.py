@@ -18,6 +18,7 @@ import json
 import os
 import queue
 import subprocess
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -327,15 +328,29 @@ class Handler(BaseHTTPRequestHandler):
                 except queue.Empty:
                     self.wfile.write(b": ping\n\n")  # keep-alive
                 self.wfile.flush()
-        except (BrokenPipeError, ConnectionResetError):
+        except CLIENT_GONE:
             pass
         finally:
             with HUB.lock:
                 HUB.clients.discard(q)
 
 
+# Browsers open speculative connections and close them unused, and tabs drop the SSE stream on
+# reload. Python would print a traceback for each; those are normal, so stay quiet about them.
+CLIENT_GONE = (ConnectionResetError, BrokenPipeError, ConnectionAbortedError, TimeoutError)
+
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], CLIENT_GONE):
+            return
+        super().handle_error(request, client_address)
+
+
 def main():
-    srv = ThreadingHTTPServer((HOST, PORT), Handler)
+    srv = Server((HOST, PORT), Handler)
     srv.daemon_threads = True
     print(f"CC Flow  ▸  http://{HOST}:{PORT}   (hook endpoint: POST /hook, log: {LOG_FILE})")
     try:
