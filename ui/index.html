@@ -561,7 +561,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .mempty{grid-column:1/-1;text-align:center;color:var(--muted);padding:var(--s6) 0}
 /* ---------- Phòng tác chiến ---------- */
 /* mission map stepper (HUD) */
-.wrsteps{position:relative;list-style:none;margin:0;padding:16px var(--s4) 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;
+.wrsteps{position:relative;list-style:none;margin:0;padding:16px max(var(--s4),calc((100% - 860px)/2)) 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;
   border-bottom:var(--bw) solid var(--line);
   background:linear-gradient(rgba(185,185,255,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(185,185,255,.06) 1px,transparent 1px) 0 0/22px 22px,
     radial-gradient(ellipse at 50% 120%,rgba(185,185,255,.14),transparent 60%),var(--bg)}
