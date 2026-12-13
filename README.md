@@ -2,6 +2,42 @@
 
 Xem realtime, dưới dạng workflow, mỗi prompt gửi cho Claude Code đã dùng **skill**, **agent (subagent)**, **MCP tool** và tool thường nào, cùng với trạng thái của từng bước.
 
+![Tổng quan cc/flow: thống kê, projects, workflow graph, tài khoản và quota](docs/screenshots/overview.png)
+
+## Giao diện
+
+> Toàn bộ ảnh chụp từ chế độ demo (`http://127.0.0.1:7777/?demo`) với dữ liệu mẫu.
+
+### Workflow graph
+Orchestrator, skill, agent và MCP server được nối theo thứ tự gọi. Tool thường được tính vào *observed activities* của node cha. Nút **Phóng to** mở graph toàn màn hình.
+
+![Workflow graph toàn màn hình](docs/screenshots/graph-fullscreen.png)
+
+### Timeline
+Luồng dọc chi tiết từng bước: các agent chạy song song được xếp thành lane riêng, các tool thường gộp thành cụm.
+
+![Workflow timeline](docs/screenshots/timeline.png)
+
+### Ra chiến trường
+Gửi prompt tới Claude Code ngay trên UI, chọn chiến thuật (mức quyền), rồi xem **Tình báo viên trả lời** stream về.
+
+![Ra chiến trường và Tình báo viên trả lời](docs/screenshots/ra-chien-truong.png)
+
+### Projects và session
+Gom session theo thư mục project, lọc theo project, và chuyển session bằng dropdown.
+
+![Projects và dropdown session](docs/screenshots/projects-sessions.png)
+
+### Vibe clock, tài khoản và quota
+
+| Vibe clock | Tài khoản & quota |
+|---|---|
+| ![Vibe clock: giờ bắt đầu, tổng giờ làm, chuỗi liên tục](docs/screenshots/vibe-clock.png) | ![Tài khoản và quota Mana đang dứt, Nhớt tuần này](docs/screenshots/account-quota.png) |
+
+### Mobile
+
+<img src="docs/screenshots/mobile.png" alt="cc/flow trên điện thoại" width="320">
+
 ```
 Claude Code ──(HTTP hooks)──▶ server.py ──(SSE)──▶ ui/index.html
    PreToolUse / PostToolUse        lưu events.jsonl      workflow + stats
