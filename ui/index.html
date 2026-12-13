@@ -28,6 +28,7 @@
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
 body{min-height:100dvh;background-image:radial-gradient(var(--surface-2) 1px,transparent 1px);background-size:22px 22px}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -428,6 +429,52 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .ihist{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s3)}
 .ihist button{display:inline-flex;align-items:center;gap:6px;max-width:260px;min-height:36px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:600 12px var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ihist button[aria-pressed="true"]{border-color:var(--mcp);color:var(--mcp)}
+/* ---------- Kho mìn ---------- */
+.btn-mine{background:var(--warn);color:var(--on-accent);border-color:var(--hard)}
+.gfb.mb{background:var(--warn)}
+.mproj{width:auto;max-width:340px;min-height:40px;padding:6px 10px}
+.mbody{flex:1;min-height:0;overflow:auto;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap}
+.mtab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:var(--bw) solid var(--line);background:var(--surface);font:700 15px var(--f-head)}
+.mtab b{font:700 12px var(--f-mono);padding:3px 7px;border-radius:999px;background:var(--surface-3)}
+.mtab[aria-selected="true"]{border-color:var(--hard);background:var(--tc);color:var(--on-accent);box-shadow:3px 3px 0 var(--hard)}
+.mtab[aria-selected="true"] b{background:rgba(0,0,0,.15)}
+.mscope{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.msc{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);font-size:13px;color:var(--muted)}
+.msc b{display:flex;align-items:center;gap:6px;font:700 13px var(--f-head);color:var(--ink);margin-bottom:4px}
+.msc code{font:11.5px var(--f-mono);color:var(--ink);word-break:break-all}
+.msc .rk{margin-left:auto;font:700 10.5px var(--f-mono);color:var(--muted)}
+.sdot{width:10px;height:10px;border-radius:3px;background:var(--sc);border:1.5px solid var(--hard);flex:none}
+.sc-managed{--sc:var(--err)} .sc-user{--sc:var(--skill)} .sc-project{--sc:var(--prompt)} .sc-local{--sc:var(--warn)} .sc-plugin{--sc:var(--agent)} .sc-builtin,.sc-synced{--sc:var(--muted)}
+.mbar{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.msearch{display:flex;align-items:center;gap:8px;flex:1 1 220px;max-width:360px;position:relative}
+.msearch svg{position:absolute;left:12px;color:var(--muted)}
+.msearch .inp{padding-left:36px}
+.mfilters{display:flex;gap:6px;flex-wrap:wrap}
+.mf{min-height:36px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:600 12px var(--f-mono);color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.mf[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--surface-2)}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s3);align-content:start}
+.mcard{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:var(--surface);border:var(--bw) solid var(--line);border-left:6px solid var(--sc);min-width:0}
+.mcard.shadow{opacity:.62}
+.mcard .mh{display:flex;align-items:center;gap:8px;min-width:0}
+.mcard .mn{flex:1;min-width:0;font:700 16px/1.25 var(--f-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbadge{flex:none;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;font:700 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;background:var(--sc);color:var(--on-accent);border:1.5px solid var(--hard)}
+.mcard .md{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mcard .mp{font:500 11.5px var(--f-mono);color:var(--muted);word-break:break-all}
+.mcard .mt{display:flex;gap:5px;flex-wrap:wrap}
+.mcard .mt .chip{color:var(--tool);font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mcard .mw{font-size:12.5px;color:var(--warn)}
+.mcard .ma{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:4px}
+.mcard .ma .btn{min-height:38px;padding:0 12px;font-size:13px;box-shadow:2px 2px 0 var(--hard)}
+.btn-defuse{background:transparent;border-color:var(--err);color:var(--err)}
+.btn-defuse.armed{background:var(--err);color:var(--on-accent);border-color:var(--hard);animation:alarmb 1s ease-in-out infinite}
+.mcard .note{font-size:12px;color:var(--muted)}
+.mform{border:var(--bw) solid var(--warn);border-radius:16px;padding:var(--s4);background:var(--surface);box-shadow:5px 5px 0 var(--warn);display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.mform .full{grid-column:1/-1}
+.mform h3{margin:0;font:700 18px var(--f-head);grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.mform .ta{min-height:120px;font:14px/1.5 var(--f-mono)}
+.mform .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mempty{grid-column:1/-1;text-align:center;color:var(--muted);padding:var(--s6) 0}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes stripes{to{background-position:28px 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -468,6 +515,9 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></symbol>
   <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></symbol>
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-bomb" viewBox="0 0 24 24"><circle cx="11" cy="14" r="7"/><path d="M15.5 9.5 18 7M18 7l1-1M18 7h2M18 7V5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -494,6 +544,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
       </button>
       <div class="ddpop" id="sesspop" role="listbox" aria-label="Chọn session" tabindex="-1" hidden></div>
     </div>
+    <button id="mines" class="btn btn-mine" title="Xem, cài và gỡ skills, agents, MCP"><svg class="i sm"><use href="#i-bomb"/></svg>Kho mìn</button>
     <button id="focus" class="btn" aria-pressed="false" title="Chỉ hiện skills, agents và MCP"><svg class="i sm"><use href="#i-eye"/></svg>Focus<span class="lbl-m">&nbsp;mode</span></button>
     <button id="demo" class="btn" aria-pressed="false" title="Chạy dữ liệu mô phỏng"><svg class="i sm"><use href="#i-play"/></svg>Demo</button>
     <button id="clear" class="btn" title="Xoá lịch sử"><svg class="i sm"><use href="#i-trash"/></svg><span class="sr">Xoá lịch sử</span></button>
@@ -584,6 +635,28 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   </aside>
 </main>
 
+<dialog id="mdlg" class="gfull mdlg" aria-labelledby="m-t">
+  <div class="gfh">
+    <span class="gfb mb"><svg class="i sm"><use href="#i-bomb"/></svg>Kho mìn</span>
+    <h2 id="m-t">Skills, Agents và MCP</h2>
+    <label class="sr" for="m-proj">Project</label>
+    <select id="m-proj" class="inp mono mproj"></select>
+    <button class="btn" id="m-reload" aria-label="Tải lại"><svg class="i sm"><use href="#i-load"/></svg></button>
+    <button class="btn" id="m-x" aria-label="Đóng"><svg class="i sm"><use href="#i-x"/></svg>Đóng</button>
+  </div>
+  <div class="mbody">
+    <div class="mtabs" role="tablist" id="m-tabs"></div>
+    <div id="m-scope" class="mscope"></div>
+    <div class="mbar">
+      <label class="msearch"><svg class="i sm"><use href="#i-search"/></svg><span class="sr">Tìm</span><input id="m-q" class="inp" placeholder="Tìm theo tên hoặc mô tả…"></label>
+      <div id="m-filters" class="mfilters"></div>
+      <span class="spacer"></span>
+      <button class="btn btn-go" id="m-add"><svg class="i sm"><use href="#i-plus"/></svg>Đặt mìn</button>
+    </div>
+    <form id="m-form" class="mform" hidden autocomplete="off"></form>
+    <div id="m-list" class="mlist" aria-live="polite"></div>
+  </div>
+</dialog>
 <dialog id="gfull" class="gfull" aria-labelledby="gf-t">
   <div class="gfh">
     <span class="gfb"><svg class="i sm"><use href="#i-graph"/></svg>Graph</span>
@@ -1428,6 +1501,167 @@ async function simulateRun(prompt,cwd,mode,resume){
   H("Stop",{last_assistant_message:r?.text});
   R("end",{run:{...r,status:stopped?"stopped":"done",ended:Date.now()/1000,result:stopped?null:res}});
 }
+
+/* ================= Kho mìn: skills / agents / MCP / plugins ================= */
+const M={tab:"skills", inv:null, q:"", scope:"all", project:null, armed:null, busy:false};
+const MSCOPE={
+  skills:[["managed","Managed","<code>/etc/claude-code/.claude/skills</code> do admin đặt",1],["user","Cá nhân","<code>~/.claude/skills/&lt;tên&gt;/SKILL.md</code>, dùng ở mọi project",2],
+    ["project","Project","<code>.claude/skills/</code> trong repo, commit để cả team dùng",3],["plugin","Plugin","Gọi bằng <code>/plugin:skill</code>, không đụng tên ai",null],["synced","Đồng bộ","Từ claude.ai về <code>~/.claude/skills/synced</code>, chỉ đọc",null]],
+  agents:[["managed","Managed","Do admin đặt",1],["project","Project","<code>.claude/agents/*.md</code> trong repo",2],["user","Cá nhân","<code>~/.claude/agents/*.md</code>, mọi project",3],
+    ["plugin","Plugin","<code>plugin:agent</code>, ưu tiên thấp nhất",4],["builtin","Có sẵn","Explore, Plan, general-purpose…",null]],
+  mcp:[["local","Local","Chỉ bạn, chỉ project này. Lưu ở <code>~/.claude.json</code>",1],["project","Project","<code>.mcp.json</code> trong repo, chia sẻ cả team",2],
+    ["user","User","Mọi project của bạn. Lưu ở <code>~/.claude.json</code>",3],["plugin","Plugin","Đi kèm plugin đang bật",4]],
+  plugins:[["plugin","Plugin","Bật/tắt bằng <code>enabledPlugins</code>, gỡ bằng <code>/plugin uninstall</code>",null]]};
+const MTABS=[["skills","Skills","var(--skill)"],["agents","Agents","var(--agent)"],["mcp","MCP","var(--mcp)"],["plugins","Plugins","var(--tool)"]];
+const SCOPE_VI={managed:"managed",user:"cá nhân",project:"project",local:"local",plugin:"plugin",builtin:"có sẵn",synced:"đồng bộ"};
+function mApi(path, body){
+  return fetch(path,{method:body?"POST":"GET",headers:{"X-CCFlow":"1",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined})
+    .then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; });
+}
+async function mLoad(){
+  $("#m-list").innerHTML=`<div class="mempty">${svg("i-load","i sm")} Đang rà mìn…</div>`;
+  if(S.mode==="demo"){ M.inv ||= demoInventory(); mDraw(); return; }
+  try{ M.inv = await mApi("/api/arsenal"+(M.project?"?project="+encodeURIComponent(M.project):"")); }
+  catch(x){ $("#m-list").innerHTML=`<div class="mempty">Không đọc được kho mìn: ${esc(x.message)}</div>`; return; }
+  mDraw();
+}
+function mItems(){ const inv=M.inv||{}; return M.tab==="skills"?inv.skills||[]:M.tab==="agents"?inv.agents||[]:M.tab==="mcp"?inv.mcp||[]:inv.plugins||[]; }
+function mDraw(){
+  const inv=M.inv||{};
+  $("#m-tabs").innerHTML = MTABS.map(([k,l,c])=>`<button class="mtab" role="tab" aria-selected="${M.tab===k}" data-mtab="${k}" style="--tc:${c}">${esc(l)} <b>${(k==="skills"?inv.skills:k==="agents"?inv.agents:k==="mcp"?inv.mcp:inv.plugins||[])?.length||0}</b></button>`).join("");
+  $("#m-scope").innerHTML = MSCOPE[M.tab].map(([k,l,d,r])=>`<div class="msc sc-${k}"><b><span class="sdot"></span>${esc(l)}${r?`<span class="rk">ưu tiên #${r}</span>`:""}</b>${d}</div>`).join("");
+  const all=mItems(), scopes=[...new Set(all.map(i=>i.scope||"plugin"))];
+  $("#m-filters").innerHTML = ["all",...scopes].map(s=>`<button class="mf${s==="all"?"":" sc-"+s}" data-mscope="${s}" aria-pressed="${M.scope===s}">${s==="all"?"Tất cả":`<span class="sdot"></span>${esc(SCOPE_VI[s]||s)}`}</button>`).join("");
+  $("#m-add").hidden = M.tab==="plugins";
+  const q=M.q.toLowerCase();
+  const list=all.filter(i=>(M.scope==="all"||(i.scope||"plugin")===M.scope) && (!q || (i.name+" "+(i.description||"")+" "+(i.target||"")).toLowerCase().includes(q)));
+  $("#m-list").innerHTML = list.length ? list.map(mCard).join("") : `<div class="mempty">Không có ${M.tab==="mcp"?"MCP server":M.tab} nào${M.scope!=="all"?" ở scope này":""}${!M.project&&M.tab!=="plugins"?". Chọn project ở góc trên để xem cả scope project/local":""}.</div>`;
+}
+function mCard(i){
+  const sc=i.scope||"plugin", key=i.kind+":"+sc+":"+i.name+":"+(i.where||"");
+  const chips=[];
+  if(i.tools) chips.push(`tools: ${i.tools}`); if(i.model) chips.push(`model: ${i.model}`);
+  if(i.transport) chips.push(i.transport); if(i.env&&i.env.length) chips.push(`env: ${i.env.join(", ")}`); if(i.headers&&i.headers.length) chips.push(`header: ${i.headers.join(", ")}`);
+  if(i.legacy) chips.push("legacy command"); if(i.plugin) chips.push(i.plugin);
+  if(i.kind==="plugin") chips.push(i.enabled?`bật ở ${i.enabled_in}`:"đang tắt");
+  const note = i.kind==="plugin" ? `Gỡ bằng <code>/plugin uninstall ${esc(i.name)}</code>` : sc==="plugin" ? "Đi kèm plugin, gỡ plugin để gỡ" : sc==="builtin" ? "Tích hợp sẵn trong Claude Code" : sc==="synced" ? "Tắt trên claude.ai" : sc==="managed" ? "Do admin quản lý" : "";
+  return `<article class="mcard sc-${sc}${i.shadowed_by?" shadow":""}">
+    <div class="mh"><span class="mn" title="${esc(i.name)}">${esc(i.name)}</span><span class="sbadge"><span class="sdot" style="background:rgba(0,0,0,.2)"></span>${esc(SCOPE_VI[sc]||sc)}</span></div>
+    ${i.description?`<div class="md">${esc(i.description)}</div>`:""}
+    ${i.target?`<div class="mp">${esc(i.target)}</div>`:""}
+    ${chips.length?`<div class="mt">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`:""}
+    ${i.shadowed_by?`<div class="mw">Bị bản ${esc(SCOPE_VI[i.shadowed_by]||i.shadowed_by)} cùng tên đè lên, nên Claude không dùng bản này.</div>`:""}
+    <div class="mp">${esc(i.where||"")}</div>
+    <div class="ma">${i.removable?`<button class="btn btn-defuse${M.armed===key?" armed":""}" data-defuse="${esc(key)}">${svg("i-bomb","i sm")}${M.armed===key?"Chắc chưa? Bấm lần nữa":"Gỡ mìn"}</button>`:""}${note?`<span class="note">${note}</span>`:""}</div>
+  </article>`;
+}
+function mForm(){
+  const f=$("#m-form"), p=M.project, hasP=!!p;
+  const scopeOpts = M.tab==="mcp" ? [["local","Local (chỉ bạn, project này)"],["project","Project (.mcp.json, cả team)"],["user","User (mọi project)"]]
+                                  : [["user","Cá nhân (~/.claude, mọi project)"],["project","Project (.claude trong repo)"]];
+  const scopeSel=`<label class="fld"><span class="vk">Scope</span><select class="inp" name="scope">${scopeOpts.map(([v,l])=>`<option value="${v}"${(!hasP&&v!=="user")?" disabled":""}${v===(M.tab==="mcp"&&hasP?"local":"user")?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+  const nm=`<label class="fld"><span class="vk">Tên</span><input class="inp mono" name="name" required pattern="${M.tab==="mcp"?"[A-Za-z0-9][A-Za-z0-9_.\\-]{0,63}":"[a-z0-9][a-z0-9\\-]{0,63}"}" placeholder="${M.tab==="mcp"?"github":"my-skill"}"></label>`;
+  let body="";
+  if(M.tab==="skills") body=`${nm}${scopeSel}
+    <label class="fld full"><span class="vk">Mô tả: khi nào Claude nên dùng skill này</span><input class="inp" name="description" required placeholder="Review PR theo checklist của team khi người dùng nhắc tới review"></label>
+    <label class="fld full"><span class="vk">Nội dung SKILL.md (hướng dẫn)</span><textarea class="inp ta" name="body" placeholder="# Review checklist&#10;1. ..."></textarea></label>`;
+  if(M.tab==="agents") body=`${nm}${scopeSel}
+    <label class="fld full"><span class="vk">Mô tả: khi nào giao việc cho agent này</span><input class="inp" name="description" required placeholder="Chạy test e2e và báo lỗi"></label>
+    <label class="fld"><span class="vk">Tools (để trống = thừa hưởng tất cả)</span><input class="inp mono" name="tools" placeholder="Read, Grep, Bash"></label>
+    <label class="fld"><span class="vk">Model</span><select class="inp" name="model"><option value="">mặc định</option><option>inherit</option><option>sonnet</option><option>opus</option><option>haiku</option></select></label>
+    <label class="fld full"><span class="vk">System prompt</span><textarea class="inp ta" name="body" placeholder="Bạn là QA engineer…"></textarea></label>`;
+  if(M.tab==="mcp") body=`${nm}${scopeSel}
+    <label class="fld"><span class="vk">Transport</span><select class="inp" name="transport" id="m-tr"><option value="stdio">stdio (chạy lệnh)</option><option value="http">http</option><option value="sse">sse</option></select></label>
+    <label class="fld full m-stdio"><span class="vk">Lệnh khởi chạy</span><input class="inp mono" name="command" placeholder="npx -y @modelcontextprotocol/server-filesystem ."></label>
+    <label class="fld full m-stdio"><span class="vk">Biến môi trường (mỗi dòng KEY=value)</span><textarea class="inp ta" name="env" style="min-height:70px" placeholder="API_KEY=..."></textarea></label>
+    <label class="fld full m-http" hidden><span class="vk">URL</span><input class="inp mono" name="url" placeholder="https://mcp.notion.com/mcp"></label>
+    <label class="fld full m-http" hidden><span class="vk">Header (mỗi dòng Tên: giá trị)</span><textarea class="inp ta" name="headers" style="min-height:70px" placeholder="Authorization: Bearer ..."></textarea></label>`;
+  f.innerHTML = `<h3>${svg("i-bomb","i sm")}Đặt mìn: ${M.tab==="skills"?"skill":M.tab==="agents"?"agent":"MCP server"} mới</h3>${body}
+    ${!hasP?`<p class="note full" style="margin:0;color:var(--muted);font-size:12.5px">Chọn project ở góc trên để đặt mìn vào scope project/local.</p>`:""}
+    <p class="warerr full" id="m-err" hidden></p>
+    <div class="acts"><button type="button" class="btn" id="m-cancel">Huỷ</button><button type="submit" class="btn btn-go">${svg("i-bomb","i sm")}Đặt mìn</button></div>`;
+  f.hidden=false; f.querySelector("[name=name]").focus();
+  const tr=f.querySelector("#m-tr"); if(tr) tr.onchange=()=>{ const h=tr.value!=="stdio"; f.querySelectorAll(".m-http").forEach(e=>e.hidden=!h); f.querySelectorAll(".m-stdio").forEach(e=>e.hidden=h); };
+  f.querySelector("#m-cancel").onclick=()=>{ f.hidden=true; };
+}
+async function mSubmit(e){
+  e.preventDefault();
+  const fd=Object.fromEntries(new FormData($("#m-form")).entries());
+  const body={kind:M.tab==="skills"?"skill":M.tab==="agents"?"agent":"mcp", project:M.project, ...fd};
+  const err=$("#m-err"); err.hidden=true;
+  try{
+    if(S.mode==="demo"){ demoInstall(body); }
+    else await mApi("/api/arsenal/install", body);
+    $("#m-form").hidden=true; toast(`Đã đặt mìn “${body.name}” (${SCOPE_VI[body.scope]}). Mở session Claude Code mới để nó nhận.`); mLoad();
+  }catch(x){ err.textContent=x.message; err.hidden=false; }
+}
+async function mDefuse(key){
+  if(M.armed!==key){ M.armed=key; mDraw(); clearTimeout(mDefuse.t); mDefuse.t=setTimeout(()=>{ M.armed=null; mDraw(); },4000); return; }
+  M.armed=null;
+  const [kind,scope,...rest]=key.split(":"); const it=mItems().find(i=>i.kind+":"+(i.scope||"plugin")+":"+i.name+":"+(i.where||"")===key);
+  if(!it) return;
+  try{
+    if(S.mode==="demo"){ demoRemove(it); toast(`Đã gỡ mìn “${it.name}”.`); }
+    else { const r=await mApi("/api/arsenal/remove",{kind,scope,project:M.project,name:it.name,where:it.where}); toast(r.trash?`Đã gỡ “${it.name}”, cất vào ${r.trash}`:`Đã gỡ MCP “${it.name}”.`); }
+  }catch(x){ toast("Gỡ mìn thất bại: "+x.message); }
+  mLoad();
+}
+function openMines(){
+  const plist=projects(), cur=S.sessions.get(S.current);
+  M.project = M.project ?? (cur ? projKey(cur) : plist[0]?.path) ?? null;
+  if(M.project && M.project[0]==="(") M.project=null;
+  $("#m-proj").innerHTML = `<option value="">(không chọn project: chỉ scope cá nhân/user)</option>` + plist.filter(P=>P.path[0]!=="(").map(P=>`<option value="${esc(P.path)}"${P.path===M.project?" selected":""}>${esc(P.name)} · ${esc(shortPath(P.path))}</option>`).join("");
+  $("#mdlg").showModal(); $("#m-form").hidden=true; mLoad();
+}
+$("#mines").onclick=openMines;
+$("#m-x").onclick=()=>$("#mdlg").close();
+$("#m-reload").onclick=()=>{ if(S.mode==="demo") M.inv=null; mLoad(); };
+$("#m-proj").onchange=e=>{ M.project=e.target.value||null; if(S.mode==="demo") M.inv=null; mLoad(); };
+$("#m-q").oninput=e=>{ M.q=e.target.value; mDraw(); };
+$("#m-add").onclick=mForm;
+$("#m-form").addEventListener("submit",mSubmit);
+$("#mdlg").addEventListener("click",e=>{
+  const t=e.target.closest("[data-mtab],[data-mscope],[data-defuse]"); if(!t) return;
+  if(t.dataset.mtab){ M.tab=t.dataset.mtab; M.scope="all"; $("#m-form").hidden=true; mDraw(); }
+  else if(t.dataset.mscope){ M.scope=t.dataset.mscope; mDraw(); }
+  else if(t.dataset.defuse) mDefuse(t.dataset.defuse);
+});
+/* demo inventory (sample data, nothing real) */
+function demoInventory(){
+  const p=M.project||"~/work/booking-app", sp=shortPath(p);
+  const sk=(name,description,scope,where,extra={})=>({kind:"skill",name,description,scope,where,removable:scope==="user"||scope==="project",...extra});
+  const ag=(name,description,scope,where,extra={})=>({kind:"agent",name,description,scope,where,removable:scope==="user"||scope==="project",...extra});
+  const mc=(name,scope,transport,target,where,extra={})=>({kind:"mcp",name,scope,transport,target,where,env:[],headers:[],removable:["local","project","user"].includes(scope),...extra});
+  return {project:p, skills:[
+      sk("review-pr","Review PR theo checklist bảo mật và hiệu năng của team","user","~/.claude/skills/review-pr"),
+      sk("deploy-staging","Deploy lên staging bằng make deploy và kiểm tra health check","project",sp+"/.claude/skills/deploy-staging"),
+      sk("review-pr","Bản review riêng của project","project",sp+"/.claude/skills/review-pr",{shadowed_by:"user"}),
+      sk("ui-ux-pro-max:ui-ux-pro-max","Design intelligence cho web và mobile: style, palette, font","plugin","~/.claude/plugins/cache/ui-ux-pro-max-skill/ui-ux-pro-max",{plugin:"ui-ux-pro-max@ui-ux-pro-max-skill"}),
+      sk("superpowers:brainstorming","Brainstorm có cấu trúc trước khi code","plugin","~/.claude/plugins/cache/claude-plugins-official/superpowers",{plugin:"superpowers@claude-plugins-official"}),
+      sk("meeting-notes","Ghi chú họp theo mẫu của bạn","synced","~/.claude/skills/synced/meeting-notes",{removable:false})],
+    agents:[
+      ag("code-reviewer","Review code về chất lượng và bảo mật","user","~/.claude/agents/code-reviewer.md",{tools:"Read, Grep, Glob",model:"sonnet"}),
+      ag("e2e-runner","Chạy test Playwright và tóm tắt lỗi","project",sp+"/.claude/agents/e2e-runner.md",{tools:"Bash, Read",model:"haiku"}),
+      ag("fullstack-dev-skills:api-designer","Thiết kế REST/GraphQL API","plugin","~/.claude/plugins/cache/fullstack-dev-skills",{plugin:"fullstack-dev-skills@fullstack-dev-skills"}),
+      ...[["Explore","Tìm kiếm nhanh, chỉ đọc, trong codebase"],["Plan","Nghiên cứu codebase để lập kế hoạch"],["general-purpose","Agent đa năng cho tác vụ nhiều bước"],["claude-code-guide","Trả lời câu hỏi về Claude Code"]].map(([n,d])=>ag(n,d,"builtin","tích hợp sẵn",{removable:false}))],
+    mcp:[
+      mc("postgres","local","stdio","npx -y @modelcontextprotocol/server-postgres","~/.claude.json › projects["+sp+"]",{env:["DATABASE_URL"]}),
+      mc("github","project","http","https://api.githubcopilot.com/mcp/",sp+"/.mcp.json",{headers:["Authorization"]}),
+      mc("notion","user","http","https://mcp.notion.com/mcp","~/.claude.json"),
+      mc("github","user","http","https://api.githubcopilot.com/mcp/","~/.claude.json",{shadowed_by:"project",headers:["Authorization"]})],
+    plugins:[
+      {kind:"plugin",name:"ui-ux-pro-max@ui-ux-pro-max-skill",enabled:true,enabled_in:"project",where:"~/.claude/plugins/cache/ui-ux-pro-max-skill",description:"UI/UX design intelligence"},
+      {kind:"plugin",name:"superpowers@claude-plugins-official",enabled:true,enabled_in:"user",where:"~/.claude/plugins/cache/claude-plugins-official/superpowers",description:"Kỹ năng làm việc có cấu trúc"},
+      {kind:"plugin",name:"fullstack-dev-skills@fullstack-dev-skills",enabled:true,enabled_in:"project",where:"~/.claude/plugins/cache/fullstack-dev-skills",description:"Bộ skill fullstack"}]};
+}
+function demoInstall(b){
+  if(!b.name||!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(b.name)) throw new Error("Tên không hợp lệ.");
+  const sp=shortPath(M.project||"~/work/booking-app");
+  if(b.kind==="skill") M.inv.skills.unshift({kind:"skill",name:b.name,description:b.description,scope:b.scope,where:(b.scope==="user"?"~/.claude":sp+"/.claude")+"/skills/"+b.name,removable:true});
+  if(b.kind==="agent") M.inv.agents.unshift({kind:"agent",name:b.name,description:b.description,tools:b.tools,model:b.model,scope:b.scope,where:(b.scope==="user"?"~/.claude":sp+"/.claude")+"/agents/"+b.name+".md",removable:true});
+  if(b.kind==="mcp") M.inv.mcp.unshift({kind:"mcp",name:b.name,scope:b.scope,transport:b.transport,target:b.url||b.command,where:b.scope==="project"?sp+"/.mcp.json":"~/.claude.json",env:(b.env||"").split("\n").filter(Boolean).map(x=>x.split("=")[0]),headers:[],removable:true});
+}
+function demoRemove(it){ for(const k of ["skills","agents","mcp"]) M.inv[k]=M.inv[k].filter(x=>x!==it); }
 
 /* ================= detail dialog ================= */
 function findNode(key){ for(const ss of S.sessions.values()){ const n=ss.nodes.get(key); if(n) return n; } }

@@ -23,6 +23,13 @@ Gửi prompt tới Claude Code ngay trên UI, chọn chiến thuật (mức quy�
 
 ![Ra chiến trường và Tình báo viên trả lời](docs/screenshots/ra-chien-truong.png)
 
+### Kho mìn (skills, agents, MCP)
+Xem toàn bộ skill, agent, MCP server và plugin đang có, kèm scope của từng cái. Đặt mìn (cài) và Gỡ mìn (gỡ) ngay trên UI.
+
+| Skills | MCP: scope và thứ tự ưu tiên |
+|---|---|
+| ![Kho mìn: danh sách skills theo scope](docs/screenshots/kho-min.png) | ![Kho mìn: MCP server, bản bị đè được làm mờ](docs/screenshots/kho-min-mcp.png) |
+
 ### Projects và session
 Gom session theo thư mục project, lọc theo project, và chuyển session bằng dropdown.
 
@@ -120,6 +127,29 @@ Vì không có ai bấm duyệt quyền, thao tác nào cần quyền mà chiế
 | `CCFLOW_RUN_ROOTS` | — | Chỉ cho chạy trong các thư mục này (phân tách bằng `:`) |
 | `CCFLOW_CLAUDE_BIN` | `claude` trong PATH | Đường dẫn tới lệnh `claude` |
 | `CCFLOW_ALLOW_BYPASS` | — | `1` để cho phép `bypassPermissions` |
+
+## Kho mìn (Đặt mìn / Gỡ mìn)
+
+Bấm **Kho mìn** trên top bar để mở danh sách skill, agent, MCP server và plugin. Chọn project ở góc trên để xem thêm scope project/local của project đó.
+
+| Loại | Scope (ưu tiên cao → thấp khi trùng tên) | Nơi lưu |
+|---|---|---|
+| Skills | managed → cá nhân (user) → project · plugin không bao giờ trùng (`/plugin:skill`) · đồng bộ từ claude.ai | `~/.claude/skills/<tên>/SKILL.md`, `.claude/skills/<tên>/SKILL.md` (+ lệnh cũ `.claude/commands/*.md`) |
+| Agents | managed → project → cá nhân (user) → plugin · và 7 agent có sẵn | `.claude/agents/*.md`, `~/.claude/agents/*.md` |
+| MCP | local → project → user → plugin | local và user: `~/.claude.json` · project: `.mcp.json` |
+| Plugins | bật/tắt qua `enabledPlugins` trong settings | `~/.claude/plugins/` |
+
+- Bản nào bị một bản cùng tên có độ ưu tiên cao hơn đè lên sẽ bị làm mờ và có ghi chú "bị đè".
+- **Đặt mìn**
+  - Skill/agent: tạo `SKILL.md` hoặc `<tên>.md` có frontmatter ở scope cá nhân hoặc project.
+  - MCP: chạy lệnh chính thức `claude mcp add --scope local|project|user` (stdio kèm biến môi trường, hoặc http/sse kèm header).
+- **Gỡ mìn** (bấm 2 lần để xác nhận)
+  - Skill/agent không bị xoá hẳn mà được **chuyển vào** `~/.claude/ccflow-trash/<thời điểm>/`, nên lấy lại được.
+  - MCP: chạy `claude mcp remove <tên> --scope <scope>`.
+- Mục plugin, có sẵn, managed và đồng bộ chỉ để xem. UI ghi rõ cách gỡ từng loại, ví dụ `/plugin uninstall`.
+- **Không bao giờ lộ secret:** với MCP, UI chỉ hiện *tên* biến môi trường và header, không hiện giá trị. Token trong URL cũng được che.
+- Có cùng các lớp bảo vệ như Ra chiến trường (Host, Origin, header `X-CCFlow`). Đặt `CCFLOW_ENABLE_ARSENAL=0` để tắt hẳn.
+- Sau khi đặt mìn, mở session Claude Code mới (hoặc chạy `/reload-skills`) để Claude nhận skill mới.
 
 ## Vibe clock (top bar)
 

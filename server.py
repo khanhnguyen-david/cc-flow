@@ -17,12 +17,14 @@ from __future__ import annotations
 import json
 import os
 import queue
+import subprocess
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from runner import MODES, Runs, claude_bin
+import arsenal
 
 HOST = os.environ.get("CCFLOW_HOST", "127.0.0.1")
 PORT = int(os.environ.get("CCFLOW_PORT", "7777"))
@@ -33,6 +35,7 @@ ROOT = Path(__file__).resolve().parent
 LOG_FILE = Path(os.environ.get("CCFLOW_LOG", ROOT / "data" / "events.jsonl"))
 UI_FILE = ROOT / "ui" / "index.html"
 RUN_ENABLED = os.environ.get("CCFLOW_ENABLE_RUN", "1") != "0"
+ARSENAL_ENABLED = os.environ.get("CCFLOW_ENABLE_ARSENAL", "1") != "0"
 
 # Fields we keep. Everything else in the hook payload is dropped.
 KEEP = {
@@ -185,6 +188,9 @@ class Handler(BaseHTTPRequestHandler):
         preflight, which this server never approves)."""
         if not RUN_ENABLED:
             return "Tính năng Ra chiến trường đang tắt (CCFLOW_ENABLE_RUN=0)."
+        return self._local_guard()
+
+    def _local_guard(self, need_json: bool = True) -> str | None:
         host = (self.headers.get("Host") or "").lower()
         allowed = {f"127.0.0.1:{PORT}", f"localhost:{PORT}", f"[::1]:{PORT}"}
         allowed |= {h.strip().lower() for h in os.environ.get("CCFLOW_ALLOWED_HOSTS", "").split(",") if h.strip()}
@@ -193,7 +199,7 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         if origin and origin.lower() != f"http://{host}":
             return "Origin không hợp lệ."
-        if self.headers.get("X-CCFlow") != "1" or not (self.headers.get("Content-Type") or "").startswith("application/json"):
+        if self.headers.get("X-CCFlow") != "1" or (need_json and not (self.headers.get("Content-Type") or "").startswith("application/json")):
             return "Thiếu header bảo vệ."
         if TOKEN and self.headers.get("Authorization", "") != f"Bearer {TOKEN}":
             return "unauthorized"
@@ -249,6 +255,17 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, json.JSONDecodeError, OSError) as e:
                 return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
             return self._send(200, json.dumps(out, ensure_ascii=False).encode())
+        if self.path in ("/api/arsenal/install", "/api/arsenal/remove"):
+            err = None if ARSENAL_ENABLED else "Kho mìn đang tắt (CCFLOW_ENABLE_ARSENAL=0)."
+            err = err or self._local_guard()
+            if err:
+                return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
+            try:
+                body = self._json_body()
+                out = arsenal.install(body) if self.path.endswith("install") else arsenal.remove(body)
+            except (ValueError, json.JSONDecodeError, OSError, subprocess.TimeoutExpired) as e:
+                return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
+            return self._send(200, json.dumps(out, ensure_ascii=False).encode())
         if self.path == "/api/clear":
             HUB.clear()
             return self._send(200, b'{"ok":true}')
@@ -256,13 +273,21 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- GET ----------
     def do_GET(self):
-        self.path = self.path.split("?", 1)[0]
+        self.path, _, self.query = self.path.partition("?")
         if self.path in ("/", "/index.html"):
             return self._send(200, UI_FILE.read_bytes(), "text/html; charset=utf-8")
         if self.path == "/api/events":
             with HUB.lock:
                 body = json.dumps(HUB.events, ensure_ascii=False).encode()
             return self._send(200, body)
+        if self.path == "/api/arsenal":
+            err = None if ARSENAL_ENABLED else "Kho mìn đang tắt (CCFLOW_ENABLE_ARSENAL=0)."
+            err = err or self._local_guard(need_json=False)
+            if err:
+                return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
+            from urllib.parse import parse_qs
+            project = (parse_qs(self.query).get("project") or [None])[0]
+            return self._send(200, json.dumps(arsenal.inventory(project), ensure_ascii=False).encode())
         if self.path == "/api/run/config":
             cfg = {"enabled": RUN_ENABLED, "claude": bool(claude_bin()), "modes": sorted(MODES)}
             return self._send(200, json.dumps(cfg).encode())
