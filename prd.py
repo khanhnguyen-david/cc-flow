@@ -198,6 +198,8 @@ def create(runs, publish, idea: str, context: str, cwd: str, model: str | None =
 def save(patch: dict) -> dict:
     """User edits: title, summary, section content/approval, answers to open questions."""
     p = load(str(patch.get("id")))
+    if p.get("status") == "cancelled":
+        raise ValueError("Phương án đã huỷ, khôi phục lại rồi mới sửa được.")
     if "title" in patch:
         p["title"] = str(patch["title"])[:120]
     if "summary" in patch:
@@ -233,7 +235,11 @@ def revise(runs, publish, pid: str, section_id: str, feedback: str) -> dict:
         s = next((x for x in q["sections"] if x["id"] == section_id), None)
         if not s:
             return
-        s["revising"] = False
+        s["revising"], s["run_id"] = False, None
+        if q.get("status") == "cancelled":
+            store(q)
+            publish({"hook_event_name": "__prd__", "prd": q, "ts": time.time()})
+            return
         data = extract_json(run.get("text") or "") if run.get("status") == "done" else None
         if data and str(data.get("content") or "").strip():
             s["revisions"].append({"ts": time.time(), "feedback": feedback.strip(), "before": s["content"],
@@ -246,11 +252,51 @@ def revise(runs, publish, pid: str, section_id: str, feedback: str) -> dict:
         store(q)
         publish({"hook_event_name": "__prd__", "prd": q, "ts": time.time()})
 
+    if p.get("status") != "review":
+        raise ValueError("Chỉ bàn lại được khi phương án đang chờ duyệt.")
     sec["revising"], sec["error"] = True, None
     store(p)
-    runs.start(prompt, p["cwd"], "dontAsk", p.get("session_id"), None, purpose="revise", on_end=done)
+    r = runs.start(prompt, p["cwd"], "dontAsk", p.get("session_id"), None, purpose="revise", on_end=done)
+    q = load(pid)
+    s = next((x for x in q["sections"] if x["id"] == section_id), None)
+    if s and s.get("revising"):
+        s["run_id"] = (r or {}).get("run_id")
+        store(q)
+        p = q
     publish({"hook_event_name": "__prd__", "prd": p, "ts": time.time()})
     return p
+
+
+CANCELLABLE = ("review", "failed")
+
+
+def cancel(runs, pid: str, reason: str = "") -> dict:
+    """Shelve the whole plan: nothing gets executed. Kept on disk so it can be restored."""
+    p = load(pid)
+    if p.get("status") not in CANCELLABLE:
+        raise ValueError({"meeting": "Hội đồng đang họp, giải tán hội đồng trước đã.",
+                          "exported": "Phương án đã xuất quân rồi, không huỷ được nữa.",
+                          "cancelled": "Phương án này đã huỷ rồi."}.get(p.get("status"), "Không huỷ được phương án này."))
+    for s in p.get("sections", []):
+        if s.get("revising") and s.get("run_id"):
+            try:
+                runs.stop(s["run_id"])
+            except Exception:  # the run may have just finished
+                pass
+        s["revising"] = False
+    p["cancelled"] = {"ts": time.time(), "reason": str(reason or "").strip()[:500], "from": p["status"]}
+    p["status"] = "cancelled"
+    return store(p)
+
+
+def restore(pid: str) -> dict:
+    p = load(pid)
+    if p.get("status") != "cancelled":
+        raise ValueError("Phương án này chưa bị huỷ.")
+    prev = (p.get("cancelled") or {}).get("from")
+    p["status"] = prev if prev in CANCELLABLE else "review"
+    p["cancelled"] = None
+    return store(p)
 
 
 def to_markdown(p: dict) -> str:
@@ -282,6 +328,8 @@ def slug(text: str) -> str:
 
 def export(pid: str, rel_path: str | None, write_file: bool, overwrite: bool = False) -> dict:
     p = load(pid)
+    if p.get("status") == "cancelled":
+        raise ValueError("Phương án đã huỷ. Khôi phục lại rồi mới xuất quân được.")
     pending = [s["title"] for s in p.get("sections", []) if not s.get("approved")]
     if pending:
         raise ValueError("Còn phần chưa duyệt: " + ", ".join(pending))

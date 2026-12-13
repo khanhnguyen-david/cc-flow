@@ -628,6 +628,34 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .pin figcaption b{display:block;font:700 14.5px/1.2 var(--f-head)} .pin figcaption small{font:700 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d675a}
 .pin blockquote{margin:0;font:500 14px/1.5 var(--f-body);color:#2a2720;position:relative;padding-left:14px;border-left:3px solid var(--pc)}
 .pin blockquote code{font:600 12.5px var(--f-mono);background:rgba(0,0,0,.08);padding:0 3px;border-radius:3px}
+/* abort (cancel the whole plan) */
+.btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
+.btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
+.btn-abort.solid{background:var(--err);color:#0B0B12;border-color:var(--hard)}
+.btn-abort.solid:hover{background:#ff7676}
+.abort{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:var(--s4);background:rgba(8,8,12,.72);backdrop-filter:blur(3px);animation:pop .18s var(--ease) both}
+.abcard{width:min(520px,100%);border:var(--bw) solid var(--hard);border-radius:16px;overflow:hidden;background:#17161f;box-shadow:8px 8px 0 var(--err)}
+.abtop{display:flex;align-items:center;padding:10px 14px;background:var(--err) repeating-linear-gradient(-45deg,transparent 0 10px,rgba(0,0,0,.16) 10px 20px);color:#0B0B12;font:800 12px var(--f-body);letter-spacing:.16em;text-transform:uppercase}
+.abtop span{display:inline-flex;align-items:center;gap:8px}
+.abbody{padding:var(--s4);display:flex;flex-direction:column;gap:12px}
+.abbody h3{margin:0;font:700 22px/1.2 var(--f-head)}
+.abbody p{margin:0;color:var(--muted);line-height:1.55}
+.abbody .wract{justify-content:flex-end;flex-wrap:wrap}
+/* shelved (cancelled) dossier */
+.dossier.shelved{background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px),#16151b}
+.dossier.shelved .shtitle,.dossier.shelved .shsum,.dossier.shelved .dl{filter:grayscale(.7)}
+.dossier.shelved .dtop .cls{background:var(--err) repeating-linear-gradient(-45deg,transparent 0 8px,rgba(0,0,0,.16) 8px 16px)}
+.shbody{position:relative;padding:var(--s5,28px) var(--s4);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.shtitle{margin:0;font:700 clamp(22px,2.6vw,32px)/1.15 var(--f-head);text-decoration:line-through;text-decoration-color:var(--err);text-decoration-thickness:3px;opacity:.85}
+.shsum{margin:0;color:var(--muted);line-height:1.6;max-width:70ch}
+.shfacts{display:flex;flex-wrap:wrap;gap:10px}
+.shfacts span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1.5px dashed var(--line);border-radius:8px;font-size:13px;color:var(--muted)}
+.shwhy{margin:0;padding:10px 14px;border-left:4px solid var(--err);background:rgba(255,92,92,.06);border-radius:0 10px 10px 0;color:var(--ink)}
+.shwhy b{display:block;font:800 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--err);margin-bottom:4px}
+.voidstamp{position:absolute;right:5%;top:22%;padding:6px 22px;border:5px solid var(--err);border-radius:12px;color:var(--err);font:800 clamp(28px,5vw,56px)/1 var(--f-head);letter-spacing:.12em;
+  transform:rotate(-14deg);opacity:.8;pointer-events:none;animation:stampDown .5s cubic-bezier(.3,1.7,.5,1) both}
+.dossier.shelved .wract{margin-top:6px}
+@media(max-width:700px){.voidstamp{top:12px;right:10px;font-size:22px;border-width:3px;padding:4px 10px}}
 /* section codes + approval stamp */
 .mcode2{font:700 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .okstamp{position:absolute;top:14px;right:16px;z-index:2;padding:4px 10px;border:3px solid var(--ok);border-radius:8px;color:var(--ok);font:800 12px var(--f-mono);letter-spacing:.14em;
@@ -2200,9 +2228,9 @@ function wrStep(p){ if(!p) return 1; if(p.status==="meeting") return 2; if(p.sta
 function openRoom(){ $("#wroom").showModal(); wrDraw(); }
 $("#warroom").onclick=openRoom;
 $("#wr-x").onclick=()=>$("#wroom").close();
-$("#wroom").addEventListener("close",()=>clearInterval(WR.sayT));
+$("#wroom").addEventListener("close",()=>{ clearInterval(WR.sayT); WR.abort=false; });
 /* plan picker: same custom listbox as the session dropdown */
-const WST={meeting:["Đang họp","var(--mcp)","i-council"],review:["Chờ duyệt","var(--prompt)","i-doc"],failed:["Họp hỏng","var(--err)","i-x"],exported:["Đã xuất quân","var(--ok)","i-sword"]};
+const WST={meeting:["Đang họp","var(--mcp)","i-council"],review:["Chờ duyệt","var(--prompt)","i-doc"],failed:["Họp hỏng","var(--err)","i-x"],exported:["Đã xuất quân","var(--ok)","i-sword"],cancelled:["Đã huỷ","var(--muted)","i-trash"]};
 const WDD={open:false,idx:0,ids:[]};
 function wrPickList(){ return [""].concat([...WR.prds.values()].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created)).map(x=>x.id)); }
 function wrDrawBtn(){
@@ -2230,7 +2258,7 @@ function wrDrawPop(){
 }
 function wrOpenDD(){ WDD.open=true; WDD.ids=wrPickList(); WDD.idx=Math.max(0,WDD.ids.indexOf(WR.cur||"")); $("#wrpop").hidden=false; $("#wrbtn").setAttribute("aria-expanded","true"); wrDrawPop(); $("#wrpop").focus(); }
 function wrCloseDD(focusBtn){ WDD.open=false; $("#wrpop").hidden=true; $("#wrbtn").setAttribute("aria-expanded","false"); if(focusBtn) $("#wrbtn").focus(); }
-function wrPick(id){ wrCloseDD(true); WR.cur=id||null; WR.toStep4=false; WR.x=null; WR.editing.clear(); WR.fbOpen=null; wrDraw(); $("#wr-body").scrollTop=0; }
+function wrPick(id){ wrCloseDD(true); WR.abort=false; WR.cur=id||null; WR.toStep4=false; WR.x=null; WR.editing.clear(); WR.fbOpen=null; wrDraw(); $("#wr-body").scrollTop=0; }
 $("#wrbtn").addEventListener("click",()=> WDD.open ? wrCloseDD() : wrOpenDD());
 $("#wrbtn").addEventListener("keydown",e=>{ if(["ArrowDown","ArrowUp"].includes(e.key)){ e.preventDefault(); wrOpenDD(); } });
 $("#wrpop").addEventListener("keydown",e=>{ const n=WDD.ids.length;
@@ -2268,7 +2296,7 @@ function wrDraw(){
     + `<span class="mcode" aria-hidden="true">Chiến dịch ${p?"#"+esc(p.id.slice(0,6)):"mới"}</span>`;
   // keep focus, caret and scroll across re-renders
   const a=document.activeElement, aid=a&&a.id&&$("#wroom").contains(a)?a.id:null, sel=aid&&typeof a.selectionStart==="number"?[a.selectionStart,a.selectionEnd]:null, sc=$("#wr-body").scrollTop;
-  $("#wr-body").innerHTML = step===1 ? wrStep1() : step===2 ? wrStep2(p) : step===3 ? wrStep3(p) : wrStep4(p);
+  $("#wr-body").innerHTML = (step===1 ? wrStep1() : step===2 ? wrStep2(p) : step===3 ? wrStep3(p) : wrStep4(p)) + (WR.abort&&p&&step===3&&p.status!=="cancelled" ? wrAbortHTML(p) : "");
   $("#wr-body").scrollTop=sc;
   if(aid){ const n=document.getElementById(aid); if(n){ n.focus({preventScroll:true}); if(sel) try{ n.setSelectionRange(sel[0],sel[1]); }catch{} } }
   if(step===3){ const b=$("#wr-body"); if(!b._spy){ b._spy=1; b.addEventListener("scroll",()=>requestAnimationFrame(wrSpy),{passive:true}); } WR.spy=null; wrSpy(); }
@@ -2307,11 +2335,41 @@ function wrDrawMeetingTools(){
   el.innerHTML = tools.length ? tools.slice(-12).map(tl=>`<span class="chip ${tl.status==="running"?"run":""}">${svg(tl.status==="running"?"i-load":"i-check","i sm")}${esc(tl.name)}${tl.brief?": "+esc(tl.brief.slice(0,40)):""}</span>`).join("") : `<span class="wrnote">Đang mở hồ sơ dự án…</span>`;
 }
 function wrSay(){ COUNCIL.forEach(([, , , ,lines],i)=>{ const el=$("#say-"+i); if(el && Math.random()<.6){ el.textContent=lines[Math.floor(Math.random()*lines.length)]; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; } }); wrDrawMeetingTools(); }
+function wrCancelled(p){
+  const c=p.cancelled||{}, n=(p.sections||[]).length, ok=(p.sections||[]).filter(s=>s.approved).length;
+  const when=c.ts?new Date(c.ts*1000).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  return `<div class="wrwrap"><section class="dossier shelved" aria-label="Chiến dịch đã huỷ">
+    <div class="dtop"><span class="cls">ĐÃ HUỶ</span><span class="dmeta">HỒ SƠ #${esc(p.id.slice(0,6).toUpperCase())}${when?" · HUỶ LÚC "+esc(when):""} · CHIẾN TRƯỜNG ${esc(shortPath(p.cwd||""))}</span></div>
+    <div class="shbody">
+      <span class="voidstamp" aria-hidden="true">ĐÃ HUỶ</span>
+      <span class="dl">Mật danh chiến dịch</span>
+      <h3 class="shtitle">${esc(p.title)}</h3>
+      ${p.summary?`<p class="shsum">${esc(p.summary)}</p>`:""}
+      <div class="shfacts"><span>${svg("i-doc","i sm")}${n} mục · ${ok} đã duyệt</span><span>${svg("i-lock","i sm")}Claude không thực hiện gì từ hồ sơ này</span></div>
+      ${c.reason?`<blockquote class="shwhy"><b>Lý do huỷ</b>${esc(c.reason)}</blockquote>`:""}
+      <p class="warerr" id="wr-err" hidden></p>
+      <div class="wract"><button class="btn" id="wr-restore">${svg("i-undo","i sm")}Khôi phục phương án</button><button class="btn btn-go" id="wr-new">${svg("i-plus","i sm")}Lập phương án mới</button></div>
+    </div></section></div>`;
+}
+function wrAbortHTML(p){
+  const n=(p.sections||[]).length, ok=(p.sections||[]).filter(s=>s.approved).length;
+  return `<div class="abort" role="alertdialog" aria-modal="true" aria-labelledby="ab-t" aria-describedby="ab-d">
+    <div class="abcard">
+      <div class="abtop"><span>${svg("i-bomb","i sm")}Lệnh huỷ chiến dịch</span></div>
+      <div class="abbody">
+        <h3 id="ab-t">Huỷ “${esc(p.title)}”?</h3>
+        <p id="ab-d">Toàn bộ ${n?`${n} mục (${ok} đã duyệt)`:"phương án"} sẽ bị gác lại và Claude không thực hiện gì. Hồ sơ vẫn nằm trong kho, khôi phục lại được bất cứ lúc nào.</p>
+        <label class="fld"><span class="vk">Lý do huỷ (không bắt buộc)</span><input id="wr-abwhy" class="inp" maxlength="500" placeholder="VD: Sếp đổi ưu tiên, để quý sau…"></label>
+        <p class="warerr" id="wr-aberr" hidden></p>
+        <div class="wract"><button class="btn" id="wr-abno">Quay lại duyệt tiếp</button><button class="btn btn-abort solid" id="wr-abyes">${svg("i-trash","i sm")}Huỷ chiến dịch</button></div>
+      </div></div></div>`;
+}
 function wrStep3(p){
+  if(p.status==="cancelled") return wrCancelled(p);
   if(p.status==="failed") return `<div class="wrwrap"><div class="wrcard"><h3 style="color:var(--err)">${svg("i-x","i sm")}Họp hỏng rồi</h3>
     <p>${esc(p.error||"Không rõ lý do.")}</p>${p.raw?`<details><summary>Biên bản thô</summary><pre>${esc(p.raw)}</pre></details>`:""}
     <p class="warerr" id="wr-err" hidden></p>
-    <div class="wract"><button class="btn btn-go" id="wr-retry">${svg("i-council","i sm")}Họp lại với ý tưởng này</button></div></div></div>`;
+    <div class="wract"><button class="btn btn-abort" id="wr-cancel">${svg("i-trash","i sm")}Huỷ bỏ</button><button class="btn btn-go" id="wr-retry">${svg("i-council","i sm")}Họp lại với ý tưởng này</button></div></div></div>`;
   const n=p.sections.length, ok=p.sections.filter(s=>s.approved).length;
   return `<div class="wrwrap">
     ${wrDossier(p,ok,n)}
@@ -2322,7 +2380,8 @@ function wrStep3(p){
           <div class="qs">${p.questions.map((q,i)=>`<label>${esc(q.q)}<input class="inp" id="wr-q-${i}" data-q="${i}" value="${esc(q.answer||"")}" placeholder="Trả lời để Claude khỏi phải đoán…"></label>`).join("")}</div></section>`:""}
       </div>
     </div>
-    <div class="stickybar"><div class="prog"><span>Đã duyệt ${ok}/${n}</span><span class="bar"><i style="width:${n?ok/n*100:0}%"></i></span></div>
+    <div class="stickybar"><button class="btn btn-abort" id="wr-cancel" title="Gác lại toàn bộ phương án, Claude sẽ không thực hiện">${svg("i-trash","i sm")}Huỷ bỏ</button>
+      <div class="prog"><span>Đã duyệt ${ok}/${n}</span><span class="bar"><i style="width:${n?ok/n*100:0}%"></i></span></div>
       <button class="btn" id="wr-allok">${svg("i-check","i sm")}${ok===n?"Bỏ duyệt tất cả":"Duyệt tất cả"}</button>
       <button class="btn btn-go" id="wr-next"${ok===n?"":" disabled"} title="${ok===n?"":"Duyệt hết các phần trước đã"}">${svg("i-sword","i sm")}Sang xuất quân</button></div>
   </div>`;
@@ -2444,7 +2503,11 @@ $("#wroom").addEventListener("input",e=>{
 });
 $("#wroom").addEventListener("change",e=>{ const t=e.target;
   if(t.id==="wr-write"){ WR.x.write=t.checked; wrDraw(); } else if(t.id==="wr-mode"){ WR.x.mode=t.value; } });
-$("#wroom").addEventListener("keydown",e=>{ if(e.target.id&&e.target.id.startsWith("wr-fb-")&&e.key==="Enter"){ e.preventDefault(); $(`[data-fbsend="${e.target.id.slice(6)}"]`)?.click(); } });
+$("#wroom").addEventListener("keydown",e=>{ if(e.key==="Escape"&&WR.abort){ e.preventDefault(); e.stopPropagation(); WR.abort=false; wrDraw(); $("#wr-cancel")?.focus(); return; }
+  if(e.key==="Enter"&&e.target.id==="wr-abwhy"){ e.preventDefault(); $("#wr-abyes")?.click(); return; }
+  if(e.key==="Tab"&&WR.abort){ const f=[...document.querySelectorAll(".abort input,.abort button")]; const i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } return; }
+  if(e.target.id&&e.target.id.startsWith("wr-fb-")&&e.key==="Enter"){ e.preventDefault(); $(`[data-fbsend="${e.target.id.slice(6)}"]`)?.click(); } });
 $("#wroom").addEventListener("click",async e=>{
   const t=e.target.closest("button,a[data-jump]"); if(!t || !$("#wr-body").contains(t)) return;
   const p=wrPrd(), err=$("#wr-err"); if(err) err.hidden=true;
@@ -2462,6 +2525,21 @@ $("#wroom").addEventListener("click",async e=>{
   if(!p) return;
   if(t.id==="wr-stop"){ if(S.mode==="demo"){ p.status="failed"; p.error="Hội đồng giải tán giữa chừng."; WR.demoStop=p.id; wrDraw(); return; }
     try{ await fetch("/api/run/stop",{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify({run_id:p.run_id})}); }catch{} return; }
+  if(t.id==="wr-cancel"){ WR.abort=true; WR.fbOpen=null; wrDraw(); $("#wr-abwhy")?.focus(); return; }
+  if(t.id==="wr-abno"){ WR.abort=false; wrDraw(); $("#wr-cancel")?.focus(); return; }
+  if(t.id==="wr-abyes"){ const why=($("#wr-abwhy")?.value||"").trim(); t.disabled=true; clearTimeout(WR.saveT);
+    try{ let np;
+      if(S.mode==="demo"){ np={...p,status:"cancelled",cancelled:{ts:Date.now()/1000,reason:why,from:p.status},sections:p.sections.map(s=>({...s,revising:false}))}; }
+      else np=await wrApi("cancel",{id:p.id,reason:why});
+      WR.prds.set(np.id,np); WR.abort=false; WR.editing.clear(); WR.fbOpen=null; wrDraw(); $("#wr-body").scrollTop=0; toast("Đã huỷ chiến dịch. Hồ sơ vẫn giữ trong kho."); }
+    catch(x){ t.disabled=false; const el=$("#wr-aberr"); if(el){ el.textContent=x.message; el.hidden=false; } }
+    return; }
+  if(t.id==="wr-restore"){ t.disabled=true;
+    try{ const np = S.mode==="demo" ? {...p,status:(p.cancelled?.from==="failed"?"failed":"review"),cancelled:null} : await wrApi("restore",{id:p.id});
+      WR.prds.set(np.id,np); wrDraw(); toast("Đã khôi phục phương án, duyệt tiếp thôi."); }
+    catch(x){ t.disabled=false; fail(x); }
+    return; }
+  if(t.id==="wr-new"){ wrPick(""); return; }
   if(t.dataset.ok){ const s=p.sections.find(x=>x.id===t.dataset.ok); s.approved=!s.approved; WR.justOk=s.approved?s.id:null; WR.editing.delete(s.id); wrSave(); wrDraw(); WR.justOk=null; return; }
   if(t.dataset.edit){ const id=t.dataset.edit; WR.editing.has(id)?WR.editing.delete(id):WR.editing.add(id); wrDraw(); if(WR.editing.has(id)) document.getElementById("wr-ed-"+id)?.focus(); return; }
   if(t.dataset.fb){ WR.fbOpen=t.dataset.fb; wrDraw(); document.getElementById("wr-fb-"+t.dataset.fb)?.focus(); return; }

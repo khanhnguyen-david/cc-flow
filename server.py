@@ -259,7 +259,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, json.dumps(out, ensure_ascii=False).encode())
         if self.path.startswith("/api/prd/"):
             action = self.path.rsplit("/", 1)[1]
-            if action not in ("create", "save", "revise", "export"):
+            if action not in ("create", "save", "revise", "export", "cancel", "restore"):
                 return self._send(404, b'{"error":"not found"}')
             err = self._run_guard() if action in ("create", "revise") else self._local_guard()
             if err:
@@ -273,6 +273,10 @@ class Handler(BaseHTTPRequestHandler):
                     HUB.broadcast({"hook_event_name": "__prd__", "prd": out, "ts": time.time()})
                 elif action == "revise":
                     out = prd.revise(RUNS, HUB.broadcast, str(b.get("id", "")), str(b.get("section_id", "")), b.get("feedback", ""))
+                elif action in ("cancel", "restore"):
+                    out = (prd.cancel(RUNS, str(b.get("id", "")), b.get("reason", "")) if action == "cancel"
+                           else prd.restore(str(b.get("id", ""))))
+                    HUB.broadcast({"hook_event_name": "__prd__", "prd": out, "ts": time.time()})
                 else:
                     out = prd.export(str(b.get("id", "")), b.get("path"), bool(b.get("write_file", True)), bool(b.get("overwrite")))
                     HUB.broadcast({"hook_event_name": "__prd__", "prd": out["prd"], "ts": time.time()})

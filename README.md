@@ -152,6 +152,8 @@ Bấm **Phòng tác chiến** trên top bar. Phòng biến một ý tưởng th�
    - **Duyệt**.
 
    Sửa nội dung một phần đã duyệt sẽ tự bỏ duyệt phần đó. Bạn trả lời các câu hỏi mở để Claude khỏi phải đoán. Mọi thay đổi được tự lưu vào `data/prd/<id>.json`, và có thể mở lại các phương án cũ ở danh sách góc trên.
+
+   Không làm nữa thì bấm **Huỷ bỏ** (góc dưới bên trái). Bạn xác nhận và ghi lý do nếu muốn. Phương án chuyển sang trạng thái *Đã huỷ*: các lượt bàn lại đang chạy bị dừng, Claude không thực hiện gì, và server từ chối sửa hay xuất quân hồ sơ này. Hồ sơ vẫn nằm trong kho, bấm **Khôi phục phương án** để duyệt tiếp từ chỗ cũ (các phần đã duyệt được giữ nguyên).
 4. **Xuất quân:** chỉ mở khoá khi **mọi phần đã được duyệt** (server cũng kiểm tra lại). Phương án được ghi thành `docs/prd/<ngày>-<tên>.md` trong repo (có thể tắt, hoặc đổi đường dẫn, nhưng phải nằm trong project và không ghi đè file có sẵn). Mệnh lệnh *"Thực thi Phương án tác chiến trong file …"* được nạp vào **Ra chiến trường** cùng chiến thuật bạn chọn. **Bạn vẫn là người bấm Dứt.**
 
 Các lượt họp và bàn lại có cùng các lớp bảo vệ với Ra chiến trường, và không chiếm khung Tình báo viên.
