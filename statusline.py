@@ -14,7 +14,8 @@ import os
 import sys
 import urllib.request
 
-URL = os.environ.get("CCFLOW_URL", "http://127.0.0.1:7777").rstrip("/") + "/usage"
+_arg = sys.argv[sys.argv.index("--url") + 1] if "--url" in sys.argv[:-1] else None   # set by tools/setup_hooks.py --port
+URL = (_arg or os.environ.get("CCFLOW_URL", "http://127.0.0.1:7777")).rstrip("/") + "/usage"
 TOKEN = os.environ.get("CCFLOW_TOKEN", "")
 
 

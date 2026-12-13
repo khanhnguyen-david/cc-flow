@@ -1,232 +1,312 @@
-# cc/flow — Visual tracker cho Claude Code skills & agents
+# cc/flow · Soi Claude
 
-Xem realtime, dưới dạng workflow, mỗi prompt gửi cho Claude Code đã dùng **skill**, **agent (subagent)**, **MCP tool** và tool thường nào, cùng với trạng thái của từng bước.
+**Xem Claude Code đang làm gì, theo thời gian thực.** Mỗi prompt bạn gõ được vẽ thành một sơ đồ: Claude gọi skill nào, giao việc cho agent nào, dùng MCP tool nào, bước nào xong, bước nào lỗi. Bạn cũng có thể ra lệnh cho Claude, lên kế hoạch (PRD) và cài skill/MCP ngay trên giao diện này.
 
-![Tổng quan cc/flow: thống kê, projects, workflow graph, tài khoản và quota](docs/screenshots/overview.png)
+![cc/flow: thống kê, projects, sơ đồ workflow, tài khoản và quota](docs/screenshots/overview.png)
 
-## Giao diện
+> Python 3.9+ · không cần cài thư viện nào · chạy hoàn toàn trên máy bạn (`127.0.0.1`)
 
-> Toàn bộ ảnh chụp từ chế độ demo (`http://127.0.0.1:7777/?demo`) với dữ liệu mẫu.
+---
 
-### Workflow graph
-Orchestrator, skill, agent và MCP server được nối theo thứ tự gọi. Tool thường được tính vào *observed activities* của node cha. Nút **Phóng to** mở graph toàn màn hình.
+## Có gì trong cc/flow?
 
-![Workflow graph toàn màn hình](docs/screenshots/graph-fullscreen.png)
+| | Tính năng | Bạn làm được gì |
+|---|---|---|
+| 🕸️ | **Workflow graph & Timeline** | Thấy từng prompt biến thành chuỗi skill → agent → MCP → tool, kèm trạng thái và thời gian chạy của từng bước |
+| ⚔️ | **Ra chiến trường** | Gõ lệnh cho Claude Code ngay trên web, chọn mức quyền, xem câu trả lời stream về từng chữ |
+| 🧠 | **Phòng tác chiến** | Biến một ý tưởng thành PRD: hội đồng 4 vai đọc code, viết phương án; bạn duyệt từng phần rồi mới giao Claude làm |
+| 🧨 | **Kho mìn** | Xem toàn bộ skill, agent, MCP, plugin đang có và scope của chúng; cài hoặc gỡ chỉ bằng vài cú bấm |
+| 📁 | **Projects & session** | Gom các session theo thư mục project, lọc và chuyển qua lại nhanh |
+| ⏱️ | **Vibe clock** | Giờ bắt đầu làm, tổng giờ làm thực, chuỗi làm liên tục và lời nhắc nghỉ giải lao |
+| 🔋 | **Tài khoản & quota** | Còn bao nhiêu % quota phiên 5 giờ và tuần này, bao lâu nữa reset |
 
-### Timeline
-Luồng dọc chi tiết từng bước: các agent chạy song song được xếp thành lane riêng, các tool thường gộp thành cụm.
+---
 
-![Workflow timeline](docs/screenshots/timeline.png)
+## Chạy trong 3 bước
 
-### Ra chiến trường
-Gửi prompt tới Claude Code ngay trên UI, chọn chiến thuật (mức quyền), rồi xem **Tình báo viên trả lời** stream về.
+### Bước 0. Cần có
+
+- **Python 3.9 trở lên.** Kiểm tra: `python3 --version` (Windows: `python --version`).
+- **Claude Code** đã cài và đăng nhập. Kiểm tra: `claude --version`.
+  *Chỉ muốn xem thử giao diện? Không cần Claude Code, nhảy tới [Xem thử không cần Claude Code](#xem-thử-không-cần-claude-code).*
+
+### Bước 1. Tải về và bật server
+
+```bash
+git clone https://github.com/khanhnguyen-david/cc-flow.git
+cd cc-flow
+python3 server.py
+```
+
+Thấy dòng này là server đã chạy:
+
+```
+CC Flow  ▸  http://127.0.0.1:7777   (hook endpoint: POST /hook, log: data/events.jsonl)
+```
+
+Mở **http://127.0.0.1:7777** trên trình duyệt. Để cửa sổ terminal này chạy suốt lúc dùng (tắt bằng `Ctrl + C`).
+
+### Bước 2. Nối Claude Code với cc/flow
+
+Mở **một terminal khác**, vào thư mục `cc-flow` và chạy:
+
+```bash
+python3 tools/setup_hooks.py
+```
+
+Lệnh này thêm hooks của cc/flow vào `~/.claude/settings.json`, nên **mọi project** đều được theo dõi.
+
+- Hooks và cài đặt có sẵn của bạn được **giữ nguyên**. File cũ được sao lưu thành `settings.json.bak-<thời điểm>` trước khi ghi.
+- Chạy lại nhiều lần cũng không bị thêm trùng.
+- Nếu bạn chưa có status line, lệnh sẽ cài status line của cc/flow để hiện quota. Nếu đã có, nó giữ nguyên và in hướng dẫn.
+
+Các biến thể hay dùng:
+
+| Muốn | Lệnh |
+|---|---|
+| Chỉ theo dõi **một** project | `python3 tools/setup_hooks.py --project /đường/dẫn/tới/project` |
+| Xem trước sẽ đổi gì, chưa ghi | `python3 tools/setup_hooks.py --dry-run` |
+| Dùng cổng khác 7777 | `python3 tools/setup_hooks.py --port 8080` (và bật server bằng `CCFLOW_PORT=8080 python3 server.py`) |
+| Thay status line đang có bằng của cc/flow | `python3 tools/setup_hooks.py --force-statusline` (status line cũ được cất lại, `--remove` sẽ trả về) |
+| **Gỡ cc/flow ra** | `python3 tools/setup_hooks.py --remove` |
+
+<details>
+<summary>Thích tự sửa file settings bằng tay?</summary>
+
+Mở `claude-settings.example.json`, chép phần `hooks` và `statusLine` vào `~/.claude/settings.json` (mọi project) hoặc `.claude/settings.json` (một project). Sửa `/ABSOLUTE/PATH/TO/cc-flow/statusline.py` thành đường dẫn thật trên máy bạn. Nếu file đã có sẵn khối `hooks`, hãy gộp từng event vào chứ đừng ghi đè.
+</details>
+
+### Bước 3. Dùng Claude Code như bình thường
+
+Mở **một session Claude Code mới** (session đang mở từ trước sẽ không nhận hooks mới) và gõ một prompt bất kỳ:
+
+```bash
+cd ~/du-an-cua-ban
+claude
+```
+
+Quay lại tab **http://127.0.0.1:7777**: project của bạn hiện ở panel trái, sơ đồ workflow tự vẽ ra khi Claude làm việc. Xong!
+
+### Kiểm tra nhanh nếu chưa thấy gì
+
+```bash
+python3 tools/replay.py
+```
+
+Lệnh này bắn một chuỗi sự kiện giả vào server. Nếu graph hiện ra, cc/flow chạy đúng, và vấn đề nằm ở khâu nối hooks (xem [Lỗi thường gặp](#lỗi-thường-gặp)).
+
+### Xem thử không cần Claude Code
+
+Bật server rồi mở **http://127.0.0.1:7777/?demo**: mọi tính năng chạy bằng dữ liệu mô phỏng. Nếu mở `ui/index.html` mà không có server, giao diện cũng tự chuyển sang chế độ demo.
+
+---
+
+## Tham quan giao diện
+
+> Ảnh chụp từ chế độ demo với dữ liệu mẫu.
+
+### 🕸️ Workflow graph & Timeline
+
+Cột đầu là **Orchestrator** (Claude Code). Các cột sau là skill, agent, MCP server mà nó gọi, rồi tới những gì từng agent gọi bên trong. Số trên mũi tên là thứ tự gọi; mũi tên vàng chuyển động là đang chạy, đỏ là lỗi. Tool thường (Read, Bash…) được gộp vào node cha thành các chip như `Bash ×2`.
+
+- **Phóng to** mở graph toàn màn hình, vẫn cập nhật realtime (Esc để đóng).
+- **Timeline** cho luồng dọc chi tiết: agent chạy song song được xếp thành lane riêng, tool liền nhau gộp thành cụm.
+- **Focus mode** chỉ giữ skill, agent và MCP.
+- Bấm vào bất kỳ node nào để xem input, output và lỗi.
+
+| Graph toàn màn hình | Timeline |
+|---|---|
+| ![Workflow graph toàn màn hình](docs/screenshots/graph-fullscreen.png) | ![Workflow timeline](docs/screenshots/timeline.png) |
+
+Trạng thái: **đang cook** (đang chạy) · **xong** · **toang** (lỗi) · **bị ngắt**.
+
+### ⚔️ Ra chiến trường
+
+Ra lệnh cho Claude Code ngay trên web.
+
+1. Chọn project trên thanh trên cùng (đó là **chiến trường**: Claude chạy trong thư mục này).
+2. Chọn **chiến thuật**, tức mức quyền của Claude, xếp từ an toàn tới liều:
+
+   | Chiến thuật | Claude được làm gì |
+   |---|---|
+   | Chỉ đọc | Chặn mọi thao tác cần xin quyền |
+   | Trinh sát *(mặc định)* | Đọc code và lên kế hoạch, không sửa file |
+   | Sửa file | Sửa file, tạo thư mục; lệnh shell lạ vẫn bị chặn |
+   | Auto | Tự quyết, có bộ phân loại duyệt từng bước |
+
+3. Gõ mệnh lệnh và bấm **Dứt** (hoặc `⌘/Ctrl + Enter`). Câu trả lời stream về khung **Tình báo viên trả lời**, kèm thời gian, chi phí, số lượt.
+
+Mẹo:
+- Gõ `/` ở đầu để chọn skill, dùng **Tab** để điền.
+- Bật **Combo đánh tiếp** để Claude nhớ các lệnh trước trong cùng session.
+- **Chiến hào** cho biết nhánh git và số file chưa commit.
+- **Rút quân** để dừng giữa chừng.
 
 ![Ra chiến trường và Tình báo viên trả lời](docs/screenshots/ra-chien-truong.png)
 
-### Phòng tác chiến (ý tưởng → PRD → duyệt → thực thi)
-Nơi thảo luận những chiến lược xạo lìn nhất quả đất. Hội đồng 4 vai đọc codebase rồi soạn Phương án tác chiến (PRD). Bạn duyệt từng phần trước khi giao cho Claude làm.
+### 🧠 Phòng tác chiến: từ ý tưởng tới PRD
 
-| Hội đồng họp | Duyệt từng phần |
+*"Nơi thảo luận những chiến lược xạo lìn nhất quả đất."* Bấm **Phòng tác chiến** trên thanh trên cùng, rồi đi qua 4 bước:
+
+| Bước | Chuyện gì xảy ra |
 |---|---|
-| ![Phòng tác chiến: hội đồng đang họp và đọc codebase](docs/screenshots/phong-tac-chien-hop.png) | ![Phòng tác chiến: duyệt, sửa, bàn lại từng phần của phương án](docs/screenshots/phong-tac-chien-duyet.png) |
+| **1. Ý tưởng** | Bạn mô tả tính năng muốn làm, thêm bối cảnh hoặc ràng buộc nếu có |
+| **2. Hội họp** | 4 thành viên hội đồng (Quân sư/PM, Tướng kỹ thuật/Tech Lead, Trinh sát/QA, Hoạ sĩ/UX) **chỉ đọc** code của project rồi viết phương án gồm 10 phần, kèm các câu hỏi mở |
+| **3. Duyệt phương án** | Với từng phần: **Duyệt**, **Sửa** trực tiếp, hoặc **Bàn lại** (ghi góp ý, hội đồng viết lại riêng phần đó). Trả lời câu hỏi mở. Không làm nữa thì **Huỷ bỏ**, có thể **Khôi phục** sau |
+| **4. Xuất quân** | Khi mọi phần đã duyệt: lưu PRD thành `docs/prd/<ngày>-<tên>.md` trong repo (có thể tắt), chọn chiến thuật, rồi nạp mệnh lệnh sang Ra chiến trường. **Bạn vẫn là người bấm Dứt.** |
 
-### Kho mìn (skills, agents, MCP)
-Xem toàn bộ skill, agent, MCP server và plugin đang có, kèm scope của từng cái. Đặt mìn (cài) và Gỡ mìn (gỡ) ngay trên UI.
+| 1. Ý tưởng | 2. Hội họp |
+|---|---|
+| ![Phòng tác chiến: nhập ý tưởng](docs/screenshots/phong-tac-chien-y-tuong.png) | ![Phòng tác chiến: hội đồng đang họp và đọc code](docs/screenshots/phong-tac-chien-hop.png) |
+| **3. Duyệt phương án** | **4. Xuất quân** |
+| ![Phòng tác chiến: duyệt từng phần của phương án](docs/screenshots/phong-tac-chien-duyet.png) | ![Phòng tác chiến: chọn chiến thuật, kiểm tra trước giờ G và xuất quân](docs/screenshots/xuat-quan.png) |
 
-| Skills | MCP: scope và thứ tự ưu tiên |
+Mọi thay đổi tự lưu vào `data/prd/`. Các phương án cũ mở lại được từ danh sách ở góc trên.
+
+### 🧨 Kho mìn: skills, agents, MCP
+
+Bấm **Kho mìn** để xem mọi skill, agent, MCP server và plugin đang có, kèm **scope** của từng cái (cá nhân, project, local, plugin…). Bản bị một bản cùng tên ưu tiên cao hơn đè lên sẽ bị làm mờ.
+
+- **Đặt mìn** để cài skill/agent mới, hoặc thêm MCP server (qua lệnh chính thức `claude mcp add`).
+- **Gỡ mìn** để gỡ: skill/agent được chuyển vào `~/.claude/ccflow-trash/` (lấy lại được), MCP gỡ qua `claude mcp remove`.
+- Giá trị secret của MCP (biến môi trường, header, token) **không bao giờ** hiện trên giao diện.
+
+| Skills | MCP và thứ tự ưu tiên |
 |---|---|
 | ![Kho mìn: danh sách skills theo scope](docs/screenshots/kho-min.png) | ![Kho mìn: MCP server, bản bị đè được làm mờ](docs/screenshots/kho-min-mcp.png) |
 
-### Projects và session
-Gom session theo thư mục project, lọc theo project, và chuyển session bằng dropdown.
+### 📁 Projects, ⏱️ Vibe clock, 🔋 Quota
 
-![Projects và dropdown session](docs/screenshots/projects-sessions.png)
+- **Projects** (panel trái): mỗi thư mục bạn mở Claude Code là một project. Bấm để lọc graph và số liệu theo project đó.
+- **Vibe clock** (thanh trên cùng): giờ gõ prompt đầu tiên hôm nay, tổng giờ làm thực (nghỉ quá 10 phút không tính), chuỗi làm liên tục đổi màu theo độ dài. Làm 1–2 tiếng không nghỉ sẽ có lời nhắc đi giãn gân cốt.
+- **Quota** (panel phải): **Mana đang dứt** (phiên 5 giờ) và **Nhớt tuần này** (7 ngày) hiện phần **còn lại**, kèm đồng hồ đếm ngược tới lúc reset. Cần status line của cc/flow và gói Pro/Max.
 
-### Vibe clock, tài khoản và quota
+| Projects và session | Vibe clock | Tài khoản và quota |
+|---|---|---|
+| ![Projects và dropdown session](docs/screenshots/projects-sessions.png) | ![Vibe clock](docs/screenshots/vibe-clock.png) | ![Tài khoản và quota](docs/screenshots/account-quota.png) |
 
-| Vibe clock | Tài khoản & quota |
-|---|---|
-| ![Vibe clock: giờ bắt đầu, tổng giờ làm, chuỗi liên tục](docs/screenshots/vibe-clock.png) | ![Tài khoản và quota Mana đang dứt, Nhớt tuần này](docs/screenshots/account-quota.png) |
+### 📱 Trên điện thoại
 
-### Mobile
+Giao diện co giãn tới màn hình 390px, không cuộn ngang.
 
 <img src="docs/screenshots/mobile.png" alt="cc/flow trên điện thoại" width="320">
 
+---
+
+## Lỗi thường gặp
+
+| Triệu chứng | Cách xử lý |
+|---|---|
+| Gõ prompt trong Claude Code nhưng cc/flow không hiện gì | 1. Server còn chạy không? 2. Đã chạy `tools/setup_hooks.py` chưa? 3. Mở **session Claude Code mới**, session cũ không nhận hooks. 4. Chạy `python3 tools/replay.py`: nếu graph hiện ra thì lỗi nằm ở hooks |
+| `Address already in use` khi bật server | Cổng 7777 đang bị chiếm. Dùng cổng khác: `CCFLOW_PORT=8080 python3 server.py` và `python3 tools/setup_hooks.py --port 8080` |
+| Quota (Mana / Nhớt) trống | Cần status line của cc/flow (chạy `setup_hooks.py`, hoặc `--force-statusline` nếu bạn đã có status line riêng). Quota chỉ có với gói Pro/Max và chỉ hiện sau câu trả lời đầu tiên của phiên |
+| Ra chiến trường báo không tìm thấy `claude` | Lệnh `claude` không có trong PATH của terminal chạy server. Chỉ đường: `CCFLOW_CLAUDE_BIN=/đường/dẫn/tới/claude python3 server.py` |
+| Claude báo "thao tác bị chặn" | Chiến thuật đang chọn không cho phép thao tác đó. Chọn mức cao hơn (ví dụ Sửa file) rồi Dứt lại |
+| Giao diện hiện chữ "DEMO MODE" | Trang không kết nối được server: kiểm tra server còn chạy và bạn đang mở đúng `http://127.0.0.1:<cổng>` |
+| Muốn tắt cc/flow | Tắt server (`Ctrl + C`) là đủ: Claude Code vẫn chạy bình thường khi hook không gửi được. Gỡ hẳn: `python3 tools/setup_hooks.py --remove` |
+
+---
+
+## Cấu hình
+
+Tất cả đều là biến môi trường, đặt trước lệnh chạy server, ví dụ `CCFLOW_PORT=8080 python3 server.py`. Trên Windows (PowerShell): `$env:CCFLOW_PORT=8080; python server.py`.
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `CCFLOW_PORT` | `7777` | Cổng của server |
+| `CCFLOW_HOST` | `127.0.0.1` | Nên giữ localhost vì dữ liệu hook chứa prompt và nội dung code |
+| `CCFLOW_TOKEN` | — | Bắt buộc header `Authorization: Bearer <token>` khi gửi hook |
+| `CCFLOW_LOG` | `data/events.jsonl` | Nơi lưu lịch sử sự kiện (nạp lại khi khởi động) |
+| `CCFLOW_MAX_EVENTS` | `20000` | Số sự kiện tối đa giữ lại |
+| `CCFLOW_PRD_DIR` | `data/prd` | Nơi lưu các phương án của Phòng tác chiến |
+| `CCFLOW_CLAUDE_BIN` | `claude` trong PATH | Đường dẫn tới lệnh `claude` |
+| `CCFLOW_ENABLE_RUN` | `1` | `0` để tắt Ra chiến trường và Phòng tác chiến |
+| `CCFLOW_RUN_ROOTS` | — | Chỉ cho Claude chạy trong các thư mục này (phân tách bằng `:`) |
+| `CCFLOW_ALLOW_BYPASS` | — | `1` để cho phép chế độ `bypassPermissions` (mặc định bị khoá) |
+| `CCFLOW_ENABLE_ARSENAL` | `1` | `0` để tắt cài/gỡ trong Kho mìn |
+| `CCFLOW_ACCOUNT_NAME` / `CCFLOW_ACCOUNT_EMAIL` | — | Ghi đè tên và email hiển thị |
+
+---
+
+## An toàn và dữ liệu
+
+- **Chỉ chạy trên máy bạn.** Server nghe ở `127.0.0.1`. Các thao tác có tác động (chạy Claude, cài/gỡ skill, ghi PRD) chỉ nhận request từ chính trang cc/flow: kiểm tra `Host`, `Origin` và header riêng `X-CCFlow`, chống trang web lạ và DNS rebinding.
+- **Không đụng tới credential.** Thông tin tài khoản chỉ lấy tên, email, tổ chức, loại gói từ `~/.claude.json`, không đọc token.
+- **Dữ liệu nằm trong `data/`** (lịch sử prompt, PRD) và đã được `.gitignore`, không bao giờ bị commit.
+- **Không làm hỏng Claude Code.** Nếu server tắt, hook chỉ hết thời gian chờ (2 giây) và Claude Code chạy tiếp như thường.
+
+---
+
+## Cấu trúc thư mục
+
+```
+cc-flow/
+├── server.py                    # server HTTP + SSE (chỉ dùng thư viện chuẩn Python)
+├── runner.py                    # chạy `claude -p` cho Ra chiến trường
+├── prd.py                       # Phòng tác chiến: họp, bàn lại, xuất PRD
+├── arsenal.py                   # Kho mìn: đọc/cài/gỡ skill, agent, MCP; thông tin git
+├── statusline.py                # status line: gửi quota về server, in dòng trạng thái gọn
+├── ui/index.html                # toàn bộ giao diện (một file, không build)
+├── tools/
+│   ├── setup_hooks.py           # nối / gỡ Claude Code với cc/flow
+│   └── replay.py                # bắn sự kiện giả để kiểm tra
+├── claude-settings.example.json # mẫu settings để tự sửa tay
+└── data/                        # lịch sử & PRD (tự tạo, không commit)
+```
+
 ```
 Claude Code ──(HTTP hooks)──▶ server.py ──(SSE)──▶ ui/index.html
-   PreToolUse / PostToolUse        lưu events.jsonl      workflow + stats
-   SubagentStart / Stop …          127.0.0.1:7777
+   PreToolUse / PostToolUse      lưu data/events.jsonl    workflow + thống kê
+   SubagentStart / Stop …        127.0.0.1:7777
 ```
 
-Không cần cài gì: chỉ dùng Python 3 stdlib. Hook loại `http` của Claude Code tự POST JSON vào server, nên không cần script hook.
+---
 
-## Chạy
+<details>
+<summary><b>Chi tiết kỹ thuật</b> (cách nhận diện, lệnh chạy, scope, quota…)</summary>
 
-```bash
-python3 server.py                     # mở http://127.0.0.1:7777
-python3 tools/replay.py               # (tuỳ chọn) bắn một chuỗi event giả để test pipeline
-```
-
-Merge `claude-settings.example.json` vào `.claude/settings.json` của project (hoặc `~/.claude/settings.json` để track mọi project), sửa đường dẫn `statusLine` thành đường dẫn tuyệt đối tới `statusline.py`, rồi dùng Claude Code như bình thường.
-
-Mở `http://127.0.0.1:7777/?demo` để xem dữ liệu mô phỏng. Nếu không tìm thấy server, UI cũng tự chuyển sang demo.
-
-## Cách nhận diện
+### Cách nhận diện từ hook
 
 | Hiển thị | Lấy từ hook |
 |---|---|
 | **Prompt** | `UserPromptSubmit` → kết thúc ở `Stop` |
-| **Skill** | `PreToolUse` có `tool_name == "Skill"` (`tool_input.skill`). Nếu gõ trực tiếp `/skill-name` thì không có PreToolUse, nên tracker nhận diện qua prompt bắt đầu bằng `/` |
-| **Agent** | `PreToolUse` có `tool_name == "Agent"` (bản cũ là `Task`), `tool_input.subagent_type`. Gắn với `SubagentStart/SubagentStop` qua `agent_id` |
-| **Bước con của agent** | tool event có `agent_id` → lồng vào bên trong agent đó |
+| **Skill** | `PreToolUse` có `tool_name == "Skill"` (`tool_input.skill`). Gõ thẳng `/skill-name` thì không có PreToolUse, nên nhận diện qua prompt bắt đầu bằng `/` |
+| **Agent** | `PreToolUse` có `tool_name == "Agent"` (bản cũ là `Task`), `tool_input.subagent_type`, ghép với `SubagentStart/SubagentStop` qua `agent_id` |
+| **Bước con của agent** | Tool event có `agent_id` được lồng vào agent đó |
 | **MCP** | `tool_name` dạng `mcp__<server>__<tool>` |
 | **Trạng thái** | `đang cook` (chưa có Post) · `xong` (PostToolUse) · `toang` (PostToolUseFailure) · `bị ngắt` (`is_interrupt`) |
 
-Workflow có 2 chế độ (nút **Graph / Timeline**):
-
-**Graph** (mặc định) vẽ dạng node-canvas:
-- Cột 1 là **Orchestrator** (Claude Code, luồng chính). Các cột sau là skill, agent và MCP server mà nó gọi, rồi tới những gì từng agent gọi bên trong.
-- Tool thường không thành node riêng mà được tính vào **observed activities** của node cha, kèm chip như `Bash ×2` và `Read`.
-- Lời gọi MCP được gộp theo server, mỗi server một node.
-- Số trên mũi tên là thứ tự được gọi. Mũi tên vàng chuyển động khi đang chạy, đỏ khi lỗi.
-- Mỗi card ghi trạng thái, số hook event và thời gian chạy.
-- Có zoom (− / + / Vừa khung) và kéo chuột để di chuyển. Nút **Phóng to** mở graph trong pop-up toàn màn hình: graph tự vừa khung, vẫn cập nhật realtime, bấm Esc để đóng. Màn hình hẹp hơn 700px tự chuyển sang dạng cây dọc.
-
-**Timeline** là luồng dọc chi tiết từng bước, theo các quy tắc:
-- Các tool thường đứng liền nhau được gộp thành một cụm (bấm để mở ra).
-- Các agent có thời gian chạy chồng lên nhau được xếp thành lane **song song**.
-- Agent chạy nền (PostToolUse trả về trước khi agent xong) vẫn giữ trạng thái `đang cook` cho tới `SubagentStop`.
-- **Focus mode** chỉ hiện skill, agent và MCP; tool thường thu lại thành một dòng đếm.
-- Bấm vào bất kỳ node nào để xem input, response, lỗi, `tool_use_id` và `agent_id`.
-
-## Ra chiến trường (gửi prompt từ UI)
-
-Chọn project hoặc session trên top bar (đó là **chiến trường**: Claude chạy trong thư mục của project đó), chọn chiến thuật, gõ mệnh lệnh rồi bấm **Dứt** (hoặc ⌘/Ctrl + Enter). Server sẽ chạy:
+### Lệnh mà Ra chiến trường chạy
 
 ```
 claude -p --output-format stream-json --verbose --include-partial-messages \
        --permission-mode <chiến thuật> --permission-prompts none [--resume <session>]
 ```
 
-- Lệnh chạy trong thư mục bạn chọn. Prompt được gửi qua stdin, nên không bao giờ bị hiểu nhầm thành flag.
-- Câu trả lời stream về khung **Tình báo viên trả lời** từng chữ một. Khung có các chip tool đang chạy, và khi xong thì hiện thời gian, chi phí ước tính, số lượt, session và model. Có nút **Copy câu trả lời** và **Xem workflow** (nhảy tới graph của session đó).
-- Hook của project vẫn chạy như khi bạn dùng terminal, nên graph, Projects và Vibe clock cập nhật luôn.
-- Công tắc **Combo đánh tiếp** sẽ thêm `--resume <id>` để nối vào đúng session đang xem (nếu nó cùng chiến trường): Claude nhớ hết các mệnh lệnh trước, và nhãn `xN` cho biết đây là mệnh lệnh thứ mấy của combo.
-- **Chiến hào** hiện git branch của thư mục đang chọn, kèm số file chưa commit và số commit lệch (↑/↓) so với upstream. Chip tự cập nhật khi đổi thư mục và sau mỗi trận.
-- **Gõ `/` ở đầu mệnh lệnh** để hiện danh sách skill khả dụng của project: skill cá nhân, project, plugin (`/plugin:skill`), lệnh cũ trong `.claude/commands`, và các lệnh có sẵn dùng được với `-p` (`/model`, `/effort`, `/config`…). Bản bị đè hoặc có `user-invocable: false` sẽ bị ẩn. Dùng ↑/↓ để chọn, **Tab** hoặc Enter để điền, Esc để đóng.
-- **Rút quân** gửi SIGINT để Claude kết thúc lượt gọn gàng. Sau 6 giây mà chưa dừng thì server gửi SIGTERM.
+Prompt được gửi qua stdin nên không bao giờ bị hiểu nhầm thành flag. Chiến thuật ứng với `--permission-mode`: Chỉ đọc = `dontAsk`, Trinh sát = `plan`, Sửa file = `acceptEdits`, Auto = `auto`. **Rút quân** gửi SIGINT, sau 6 giây chưa dừng thì gửi SIGTERM. Phòng tác chiến họp bằng `claude -p --permission-mode dontAsk --append-system-prompt <đề bài hội đồng>`; Bàn lại dùng `--resume` để giữ ngữ cảnh cuộc họp.
 
-Chiến thuật xếp theo độ liều tăng dần:
+### Scope trong Kho mìn
 
-| Chiến thuật | `--permission-mode` | Độ liều | Ý nghĩa |
-|---|---|---|---|
-| Chỉ đọc | `dontAsk` | 0 | Chặn mọi thao tác cần xin quyền |
-| Trinh sát | `plan` | 1 | Chỉ đọc code và lên kế hoạch, không sửa gì (mặc định) |
-| Sửa file | `acceptEdits` | 2 | Được sửa file và chạy lệnh file cơ bản. Lệnh shell khác vẫn cần `permissions.allow` |
-| Auto | `auto` | 3 | Bộ phân loại tự duyệt từng thao tác |
-
-Vì không có ai bấm duyệt quyền, thao tác nào cần quyền mà chiến thuật không cho phép sẽ bị chặn, và khung trả lời báo số thao tác bị chặn. `bypassPermissions` bị tắt, chỉ bật khi đặt `CCFLOW_ALLOW_BYPASS=1`.
-
-**An toàn.** Endpoint `/api/run` khởi chạy Claude Code trên máy bạn, nên server chỉ nhận request khi:
-- `Host` đúng là `127.0.0.1:<port>`, `localhost:<port>` hoặc `[::1]:<port>` (chặn DNS rebinding);
-- `Origin` (nếu có) khớp với chính server;
-- có header `X-CCFlow: 1` và body JSON. Trang web lạ không gửi được loại request này nếu không qua CORS preflight, mà server không bao giờ duyệt preflight.
-
-| Env | Mặc định | |
+| Loại | Thứ tự ưu tiên khi trùng tên | Nơi lưu |
 |---|---|---|
-| `CCFLOW_ENABLE_RUN` | `1` | Đặt `0` để tắt hẳn tính năng |
-| `CCFLOW_RUN_ROOTS` | — | Chỉ cho chạy trong các thư mục này (phân tách bằng `:`) |
-| `CCFLOW_CLAUDE_BIN` | `claude` trong PATH | Đường dẫn tới lệnh `claude` |
-| `CCFLOW_ALLOW_BYPASS` | — | `1` để cho phép `bypassPermissions` |
-
-## Phòng tác chiến (PRD trước khi code)
-
-Bấm **Phòng tác chiến** trên top bar. Phòng biến một ý tưởng thành **Phương án tác chiến** (PRD), để Claude Code implement đúng ý, không phải đoán.
-
-1. **Ý tưởng:** nhập concept và bối cảnh/ràng buộc (không bắt buộc). Chiến trường là project đang chọn trên top bar.
-2. **Hội họp:** server chạy `claude -p --permission-mode dontAsk --append-system-prompt <đề bài của hội đồng>` trong thư mục project. Hội đồng 4 vai (Quân sư/PM, Tướng kỹ thuật/Tech Lead, Trinh sát/QA, Hoạ sĩ/UX) **chỉ đọc** code để hiểu bối cảnh, rồi trả về một khối JSON gồm 10 phần: mục tiêu, người dùng, phạm vi làm/không làm, user stories, yêu cầu chức năng, yêu cầu phi chức năng, thiết kế kỹ thuật (đúng tên file trong repo), tiêu chí nghiệm thu (checklist), rủi ro, kế hoạch. Kèm theo là các câu hỏi mở. Trong lúc họp, UI hiện các file đang được đọc. Có nút **Giải tán hội đồng** để dừng.
-3. **Duyệt phương án:** với từng phần, bạn có thể
-   - **Sửa** trực tiếp (Markdown);
-   - **Bàn lại**: ghi góp ý, hội đồng viết lại *riêng phần đó*, có `--resume` để giữ ngữ cảnh cuộc họp;
-   - quay về **Bản gốc**;
-   - **Duyệt**.
-
-   Sửa nội dung một phần đã duyệt sẽ tự bỏ duyệt phần đó. Bạn trả lời các câu hỏi mở để Claude khỏi phải đoán. Mọi thay đổi được tự lưu vào `data/prd/<id>.json`, và có thể mở lại các phương án cũ ở danh sách góc trên.
-
-   Không làm nữa thì bấm **Huỷ bỏ** (góc dưới bên trái). Bạn xác nhận và ghi lý do nếu muốn. Phương án chuyển sang trạng thái *Đã huỷ*: các lượt bàn lại đang chạy bị dừng, Claude không thực hiện gì, và server từ chối sửa hay xuất quân hồ sơ này. Hồ sơ vẫn nằm trong kho, bấm **Khôi phục phương án** để duyệt tiếp từ chỗ cũ (các phần đã duyệt được giữ nguyên).
-4. **Xuất quân:** chỉ mở khoá khi **mọi phần đã được duyệt** (server cũng kiểm tra lại). Phương án được ghi thành `docs/prd/<ngày>-<tên>.md` trong repo (có thể tắt, hoặc đổi đường dẫn, nhưng phải nằm trong project và không ghi đè file có sẵn). Mệnh lệnh *"Thực thi Phương án tác chiến trong file …"* được nạp vào **Ra chiến trường** cùng chiến thuật bạn chọn. **Bạn vẫn là người bấm Dứt.**
-
-Các lượt họp và bàn lại có cùng các lớp bảo vệ với Ra chiến trường, và không chiếm khung Tình báo viên.
-
-## Kho mìn (Đặt mìn / Gỡ mìn)
-
-Bấm **Kho mìn** trên top bar để mở danh sách skill, agent, MCP server và plugin. Chọn project ở góc trên để xem thêm scope project/local của project đó.
-
-| Loại | Scope (ưu tiên cao → thấp khi trùng tên) | Nơi lưu |
-|---|---|---|
-| Skills | managed → cá nhân (user) → project · plugin không bao giờ trùng (`/plugin:skill`) · đồng bộ từ claude.ai | `~/.claude/skills/<tên>/SKILL.md`, `.claude/skills/<tên>/SKILL.md` (+ lệnh cũ `.claude/commands/*.md`) |
-| Agents | managed → project → cá nhân (user) → plugin · và 7 agent có sẵn | `.claude/agents/*.md`, `~/.claude/agents/*.md` |
+| Skills | managed → cá nhân → project · plugin luôn có tiền tố `plugin:skill` | `~/.claude/skills/<tên>/SKILL.md`, `.claude/skills/<tên>/SKILL.md`, lệnh cũ `.claude/commands/*.md` |
+| Agents | managed → project → cá nhân → plugin · và 7 agent có sẵn | `.claude/agents/*.md`, `~/.claude/agents/*.md` |
 | MCP | local → project → user → plugin | local và user: `~/.claude.json` · project: `.mcp.json` |
-| Plugins | bật/tắt qua `enabledPlugins` trong settings | `~/.claude/plugins/` |
+| Plugins | bật/tắt qua `enabledPlugins` | `~/.claude/plugins/` |
 
-- Bản nào bị một bản cùng tên có độ ưu tiên cao hơn đè lên sẽ bị làm mờ và có ghi chú "bị đè".
-- **Đặt mìn**
-  - Skill/agent: tạo `SKILL.md` hoặc `<tên>.md` có frontmatter ở scope cá nhân hoặc project.
-  - MCP: chạy lệnh chính thức `claude mcp add --scope local|project|user` (stdio kèm biến môi trường, hoặc http/sse kèm header).
-- **Gỡ mìn** (bấm 2 lần để xác nhận)
-  - Skill/agent không bị xoá hẳn mà được **chuyển vào** `~/.claude/ccflow-trash/<thời điểm>/`, nên lấy lại được.
-  - MCP: chạy `claude mcp remove <tên> --scope <scope>`.
-- Mục plugin, có sẵn, managed và đồng bộ chỉ để xem. UI ghi rõ cách gỡ từng loại, ví dụ `/plugin uninstall`.
-- **Không bao giờ lộ secret:** với MCP, UI chỉ hiện *tên* biến môi trường và header, không hiện giá trị. Token trong URL cũng được che.
-- Có cùng các lớp bảo vệ như Ra chiến trường (Host, Origin, header `X-CCFlow`). Đặt `CCFLOW_ENABLE_ARSENAL=0` để tắt hẳn.
-- Sau khi đặt mìn, mở session Claude Code mới (hoặc chạy `/reload-skills`) để Claude nhận skill mới.
+Sau khi đặt mìn, mở session Claude Code mới để Claude nhận skill mới.
 
-## Vibe clock (top bar)
+### Quota và status line
 
-- **Vibe từ** là giờ bạn gõ prompt đầu tiên trong ngày, tính trên mọi project. Thông báo tự động như `<task-notification>` không được tính.
-- **Hôm nay** là thời gian làm việc thực. cc/flow gom các hook event trong ngày thành từng đoạn liên tục. Hễ quá `BREAK_GAP` (10 phút) không có hoạt động thì tính là nghỉ, nên giờ ngồi không bị cộng vào.
-- **Liên tục X** là chuỗi làm không nghỉ hiện tại. Màu đổi theo độ dài chuỗi: dưới 1 giờ xanh lime, 1 giờ vàng, 1 giờ 30 cam, từ 2 giờ đỏ và nhấp nháy. Khi đang nghỉ, widget hiện "đang nghỉ X".
-- Mỗi khi chuỗi chạm mốc 60, 90, 120, 150, 180 hoặc 240 phút, một toast nhắc nghỉ bật lên một lần. Câu nhắc thay đổi theo mốc (sửa trong mảng `VIBE_MSGS`).
-- Bấm vào widget để mở chi tiết: giờ prompt đầu tiên, tổng giờ làm, chuỗi hiện tại, chuỗi dài nhất, số lần nghỉ, biểu đồ số phút làm việc theo từng giờ, và một câu tổng kết ngày (mảng `DAY_MSGS`).
+Claude Code đẩy JSON phiên làm việc vào status line, gồm `rate_limits.five_hour` và `rate_limits.seven_day`. `statusline.py` chuyển phần này về `POST /usage` (timeout 0,4 giây, lỗi thì bỏ qua) và in một dòng gọn: `Opus · ctx 31% · mana còn 63% · nhớt còn 86%`. Muốn số liệu cập nhật cả lúc Claude rảnh, thêm `"refreshInterval": 30` vào `statusLine`. Câu bình luận vui theo từng mức quota nằm trong mảng `MOODS` của `ui/index.html`; câu nhắc nghỉ nằm trong `VIBE_MSGS`.
 
-## Projects (panel bên trái)
+### Mở rộng
 
-- Một **project** là thư mục bạn mở Claude Code. Nếu status line đã cấu hình, cc/flow lấy `workspace.project_dir` cùng tên repo git (`owner/name`) và worktree từ đó. Nếu chưa, nó dùng `cwd` đầu tiên mà hook gửi lên trong session.
-- Danh sách project xếp theo lần hoạt động gần nhất. Mỗi project hiện số session, số prompt, thời gian hoạt động gần nhất, và một chấm vàng khi đang có prompt chạy.
-- Bấm một project để lọc: dropdown session, số liệu thống kê và workflow chỉ còn của project đó. Tính năng "bám theo prompt mới" cũng chỉ nhảy trong project đang chọn. Bấm **Tất cả project** để bỏ lọc.
-- Đầu khung Workflow có thanh project: tên, đường dẫn (thư mục home rút gọn thành `~`), repo, worktree, thư mục con đang làm việc nếu khác thư mục gốc, model và session id. Nút **Copy path** để copy đường dẫn project.
+- Theo dõi thêm event (ví dụ `PreCompact`): thêm vào settings, rồi thêm một `case` trong `ingest()` ở `ui/index.html`.
+- Gửi sự kiện sang hệ thống khác (OpenTelemetry, Kafka…): thay `Hub.publish()` trong `server.py`.
 
-## Tài khoản & Quota (panel bên phải)
+### Design system
 
-- **Tài khoản**: server đọc tên, email, tổ chức và loại gói từ khối `oauthAccount` mà Claude Code lưu trong `~/.claude.json` (hoặc `$CLAUDE_CONFIG_DIR/.claude.json`). Server **chỉ** lấy các trường định danh này, không đọc token hay credential. Có thể ghi đè bằng `CCFLOW_ACCOUNT_NAME` / `CCFLOW_ACCOUNT_EMAIL`.
-- **Quota**: Claude Code đẩy JSON phiên làm việc vào script status line, trong đó có `rate_limits.five_hour` (Current session) và `rate_limits.seven_day` (This week). Mỗi cửa sổ gồm `used_percentage` và `resets_at`. `statusline.py` chuyển dữ liệu này về `POST /usage` (timeout 0.4s, lỗi thì bỏ qua) và in ra một status line gọn: `Opus · ctx 31% · 5h 63% · 7d 86%`.
-- Dữ liệu quota chỉ có với gói Pro, Max hoặc Ultra (hoặc khi đi qua gateway có spend limit), và chỉ xuất hiện sau phản hồi đầu tiên của phiên. Status line chạy theo sự kiện. Muốn số liệu cập nhật cả lúc Claude đang rảnh thì thêm `"refreshInterval": 30`.
-- Hai thanh được đặt tên **Mana đang dứt** (phiên 5 giờ) và **Nhớt tuần này** (7 ngày). Thanh thể hiện phần **còn lại** (100% − đã dùng) nên **giảm dần** khi dùng. Màu đổi theo phần còn lại: trên 50% xanh lime, 21–50% vàng, từ 20% trở xuống đỏ và nhấp nháy. Mỗi thanh có thang trạng thái riêng, khoảng mỗi 10% đổi một câu và hai thanh không trùng câu nào: **Mana** theo phong cách game thủ, **Nhớt** theo kiểu dân chạy xe máy, spend limit thì nói chuyện cái ví. Khi đổi mức, dòng trạng thái lắc nhẹ. Muốn sửa câu thì sửa mảng `MOODS` trong `ui/index.html`. Thanh có vạch mốc 50% và 20%, đồng hồ đếm ngược tới lúc reset, và chạy hiệu ứng từ giá trị cũ sang giá trị mới.
+Theo skill ui-ux-pro-max: phong cách **Neubrutalism** trên nền tối kiểu dev-tool. Font Space Grotesk (tiêu đề), DM Sans (nội dung), JetBrains Mono (code). Màu theo loại node: skill `#C6FF3D` · agent `#FF4FA3` · MCP `#3DE8FF` · tool `#B9B9FF` · prompt `#FFE14D`. Trạng thái luôn có icon và chữ, vùng chạm tối thiểu 44px, có focus ring, tôn trọng `prefers-reduced-motion`.
 
-## Cấu hình
-
-| Env | Mặc định | |
-|---|---|---|
-| `CCFLOW_PORT` | `7777` | |
-| `CCFLOW_HOST` | `127.0.0.1` | Giữ localhost: payload hook chứa prompt, đường dẫn và output |
-| `CCFLOW_TOKEN` | — | Nếu đặt, `/hook` yêu cầu header `Authorization: Bearer <token>`. Thêm `"headers": {"Authorization": "Bearer $CCFLOW_TOKEN"}, "allowedEnvVars": ["CCFLOW_TOKEN"]` vào từng hook |
-| `CCFLOW_LOG` | `data/events.jsonl` | Lịch sử được nạp lại khi khởi động |
-| `CCFLOW_MAX_EVENTS` | `20000` | |
-
-Server chỉ giữ các trường cần thiết và cắt các field lớn (khoảng 2 KB) trước khi lưu.
-
-## An toàn khi server tắt
-
-Hook `http` lỗi hoặc timeout (`timeout: 2`) thì Claude Code vẫn chạy tiếp, trừ khi bạn đặt `onFailure: "block"`. Tắt tracker không làm hỏng phiên làm việc.
-
-## Design system (ui-ux-pro-max)
-
-- Style: **Neubrutalism** (style mà data của skill gắn tag "Gen Z") trên nền **Dark Mode dev-tool** (palette "Developer Tool / IDE")
-- Font: Space Grotesk (heading) + DM Sans (body) + JetBrains Mono (code/label)
-- Màu theo loại node: skill `#C6FF3D` · agent `#FF4FA3` · MCP `#3DE8FF` · tool `#B9B9FF` · prompt `#FFE14D`
-- Theo các rule của skill: trạng thái luôn có icon và chữ (không chỉ dựa vào màu), icon SVG thay cho emoji, vùng chạm ≥44px, có focus ring, tôn trọng `prefers-reduced-motion`, mobile-first và không cuộn ngang
-
-## Mở rộng
-
-- Thêm event (ví dụ `TaskCreated`, `PreCompact`): thêm vào settings, rồi thêm một `case` trong `ingest()` ở `ui/index.html`.
-- Gửi về backend khác (OTel, Kafka…): thay `Hub.publish()` trong `server.py`.
+</details>
