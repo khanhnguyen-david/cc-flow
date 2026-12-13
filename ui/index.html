@@ -628,6 +628,38 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .pin figcaption b{display:block;font:700 14.5px/1.2 var(--f-head)} .pin figcaption small{font:700 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d675a}
 .pin blockquote{margin:0;font:500 14px/1.5 var(--f-body);color:#2a2720;position:relative;padding-left:14px;border-left:3px solid var(--pc)}
 .pin blockquote code{font:600 12.5px var(--f-mono);background:rgba(0,0,0,.08);padding:0 3px;border-radius:3px}
+/* export step: tactic cards + preflight */
+.wrgrid.x2 > .wrcard.col > .xopt{flex:1;display:flex;flex-direction:column;gap:12px}
+.xfoot{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding-top:4px}
+.xfoot .wrnote{flex:1 1 220px;margin:0}
+.xfoot .warerr{flex-basis:100%;order:-1}
+.xfoot .wract{margin:0}
+.xtac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.xtac{grid-template-columns:minmax(0,1fr)}}
+.xt{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;padding:8px 12px;min-height:44px;border-radius:14px;cursor:pointer;color:var(--ink);font:inherit;
+  border:var(--bw) solid var(--line);background:var(--surface-2);transition:transform .12s var(--ease),border-color .2s,box-shadow .2s,background .2s}
+.xt:hover{transform:translate(-1px,-1px);border-color:var(--mc)}
+.xt:focus-visible{outline:3px solid var(--mc);outline-offset:2px}
+.xt .ti{grid-row:1/3;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 22%,transparent);color:var(--mc);border:2px solid var(--mc)}
+.xt .xb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.xt .xb b{font:700 15px var(--f-head)}
+.xt .risk{flex:0 1 auto}
+.xt .xd{grid-column:2;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.xt.on{border-color:var(--hard);background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 24%,transparent),transparent 70%),var(--surface-2);box-shadow:4px 4px 0 var(--mc)}
+.xt.on .ti{background:var(--mc);color:var(--on-accent);border-color:var(--hard);animation:tiPop .45s cubic-bezier(.3,1.8,.5,1)}
+.xck{position:absolute;top:-9px;right:-9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--mc);color:var(--on-accent);border:2px solid var(--hard);animation:comboPop .4s cubic-bezier(.3,1.8,.5,1) both}
+.preflight{list-style:none;margin:0;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1.5px dashed var(--line);border-radius:14px;background:rgba(0,0,0,.18)}
+@media(max-width:520px){.preflight{grid-template-columns:minmax(0,1fr)}}
+.pf{display:flex;align-items:center;gap:10px;min-width:0;padding:6px 8px;border-radius:10px;background:var(--surface-2)}
+.pfi{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--muted);font:800 15px var(--f-head)}
+.pf.ok .pfi{background:var(--ok);border-color:var(--hard);color:#0B0B12}
+.pf.warn .pfi{background:var(--warn);border-color:var(--hard);color:#0B0B12}
+.pf.warn{box-shadow:inset 3px 0 0 var(--warn)}
+.pft{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.pfk{font:700 10.5px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pfv{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf.warn .pfv{color:var(--warn)}
+.pfv code{font:500 12.5px var(--f-mono)}
 /* abort (cancel the whole plan) */
 .btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
 .btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -718,7 +750,8 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .wrwrap.full{max-width:none;width:100%}
 .wrgrid.x2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:900px){.wrgrid.x2{grid-template-columns:minmax(0,1fr)}}
-.wrgrid.x2 .mdprev.grow{flex:1;max-height:calc(100vh - 360px);min-height:240px}
+.wrgrid.x2 .mdprev.grow{flex:1 1 0;max-height:none;min-height:240px}
+.wrgrid.x2 > .wrcard.col{min-height:0}
 .combo.vault{max-width:none;flex:none;width:100%}
 .combo.vault.on .cx{background:var(--agent);color:#0B0B12}
 .wrgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--s4);align-items:start}
@@ -2474,7 +2507,7 @@ function wrStep4(p){
   WR.x ||= {write:true, path:(p.exported&&p.exported.path)||`docs/prd/${ymd}-${wrSlug(p.title)}.md`, mode:"acceptEdits"};
   const done=p.status==="exported";
   return `<div class="wrwrap full"><div class="wrgrid eq x2">
-    <div class="wrcard"><h3>${svg("i-sword","i sm")}${done?"Đã xuất quân":"Xuất quân"}</h3>
+    <div class="wrcard col"><h3>${svg("i-sword","i sm")}${done?"Đã xuất quân":"Xuất quân"}</h3>
       ${done&&p.exported?.path?`<p class="wrnote" style="margin-bottom:12px">Phương án đã lưu ở <code>${esc(p.exported.path)}</code>.</p>`:""}
       <div class="xopt">
         <label class="combo vault${WR.x.write?" on":" ready"}">
@@ -2484,13 +2517,31 @@ function wrStep4(p){
           <span class="cx" aria-hidden="true">${WR.x.write?"+1 .md":""}</span>
         </label>
         <label class="fld"${WR.x.write?"":" hidden"}><span class="vk">Đường dẫn trong project</span><input class="inp mono" id="wr-path" value="${esc(WR.x.path)}"></label>
-        <label class="fld"><span class="vk">Chiến thuật khi thực thi</span><select class="inp" id="wr-mode">${WAR_MODES.map(([k,l,, , ,risk,word])=>`<option value="${k}"${k===WR.x.mode?" selected":""}>${esc(l)} · ${esc(word)}</option>`).join("")}</select></label>
-        <p class="wrnote">Bấm Xuất quân để nạp mệnh lệnh vào <b>Ra chiến trường</b>. Bạn vẫn là người bấm <b>Dứt</b> cuối cùng.</p>
+        <div class="fld"><span class="vk" id="wr-mode-l">Chiến thuật khi thực thi</span>
+          <div class="xtac" role="radiogroup" aria-labelledby="wr-mode-l">${WAR_MODES.filter(([k])=>W.cfg.modes.includes(k)).map(([k,l,,ic,c,risk,word,ex])=>{ const on=k===WR.x.mode;
+            return `<button type="button" class="xt${on?" on":""}" role="radio" aria-checked="${on}" data-xmode="${k}" style="--mc:${c}">
+              <span class="ti">${svg(ic,"i sm")}</span>
+              <span class="xb"><b>${esc(l)}</b><span class="risk"><span class="bars">${[1,2,3,4].map(i=>`<i class="${i<=risk?"on":""}"></i>`).join("")}</span><small>${esc(word)}</small></span></span>
+              <span class="xd">${esc(ex)}</span>${on?`<span class="xck" aria-hidden="true">${svg("i-check","i sm")}</span>`:""}</button>`; }).join("")}</div></div>
+        ${wrPreflight(p)}
+        <div class="xfoot"><p class="wrnote">Lệnh được nạp vào <b>Ra chiến trường</b>, bạn vẫn là người bấm <b>Dứt</b>.</p>
         <p class="warerr" id="wr-err" hidden></p>
-        <div class="wract"><button class="btn" id="wr-back">${svg("i-undo","i sm")}Quay lại duyệt</button><button class="btn btn-go" id="wr-export">${svg("i-sword","i sm")}${done?"Nạp lại vào Ra chiến trường":"Xuất quân"}</button></div>
+        <div class="wract"><button class="btn" id="wr-back">${svg("i-undo","i sm")}Quay lại duyệt</button><button class="btn btn-go" id="wr-export">${svg("i-sword","i sm")}${done?"Nạp lại vào Ra chiến trường":"Xuất quân"}</button></div></div>
       </div></div>
     <div class="wrcard col"><h3>${svg("i-doc","i sm")}Phương án sẽ giao cho Claude</h3><div class="mdprev secb grow">${mdLite(wrMarkdown(p))}</div></div>
   </div></div>`;
+}
+function wrPreflight(p){
+  const secs=p.sections||[], ok=secs.filter(s=>s.approved).length, qs=p.questions||[], qo=qs.filter(q=>!(q.answer||"").trim()).length;
+  const g=GIT.cwd===p.cwd?GIT.info:null;
+  const row=(st,ic,k,v)=>`<li class="pf ${st}"><span class="pfi">${st==="warn"?"<b>!</b>":svg(st==="ok"?"i-check":ic,"i sm")}</span><span class="pft"><span class="pfk">${k}</span><span class="pfv" title="${v.replace(/<[^>]+>/g,"").replace(/"/g,"&quot;")}">${v}</span></span></li>`;
+  return `<div class="fld"><span class="vk">Kiểm tra trước giờ G</span><ul class="preflight">
+    ${row(ok===secs.length?"ok":"warn","i-doc","Phương án",`${ok}/${secs.length} mục đã duyệt`)}
+    ${qs.length?row(qo?"warn":"ok","i-eye","Câu hỏi mở",qo?`${qo} chưa trả lời · Claude tự chọn phương án hợp lý`:"Đã trả lời hết"):""}
+    ${row("ok","i-folder","Chiến trường",`<code>${esc(shortPath(p.cwd||""))}</code>`)}
+    ${g&&g.repo?row(g.dirty?"warn":"ok","i-git","Chiến hào",`<code>${esc(g.branch)}</code>${g.dirty?` · ${g.dirty} file chưa commit`:" · sạch sẽ"}`):""}
+    ${row(WR.x.write?"ok":"mu","i-lock","Hồ sơ",WR.x.write?`<code id="wr-pfpath">${esc(WR.x.path)}</code>`:"Không lưu file")}
+  </ul></div>`;
 }
 function wrMarkdown(p){
   const out=[`# Phương án tác chiến: ${p.title}`,""]; if(p.summary) out.push("> "+p.summary,"");
@@ -2505,7 +2556,7 @@ $("#wroom").addEventListener("input",e=>{
   const p=wrPrd(), t=e.target;
   if(t.id==="wr-idea"){ WR.draft.idea=t.value; return; }
   if(t.id==="wr-ctx"){ WR.draft.context=t.value; return; }
-  if(t.id==="wr-path"){ WR.x.path=t.value; return; }
+  if(t.id==="wr-path"){ WR.x.path=t.value; const c=$("#wr-pfpath"); if(c) c.textContent=t.value; return; }
   if(!p) return;
   if(t.id==="wr-title"){ p.title=t.value; $("#wr-t").textContent=t.value; wrSave(); }
   else if(t.id==="wr-sum"){ p.summary=t.value; wrSave(); }
@@ -2513,7 +2564,7 @@ $("#wroom").addEventListener("input",e=>{
   else if(t.dataset.q!==undefined){ p.questions[+t.dataset.q].answer=t.value; wrSave(); }
 });
 $("#wroom").addEventListener("change",e=>{ const t=e.target;
-  if(t.id==="wr-write"){ WR.x.write=t.checked; wrDraw(); } else if(t.id==="wr-mode"){ WR.x.mode=t.value; } });
+  if(t.id==="wr-write"){ WR.x.write=t.checked; wrDraw(); } else if(t.id==="wr-path"){ WR.x.path=t.value; } });
 $("#wroom").addEventListener("keydown",e=>{ if(e.key==="Escape"&&WR.abort){ e.preventDefault(); e.stopPropagation(); WR.abort=false; wrDraw(); $("#wr-cancel")?.focus(); return; }
   if(e.key==="Enter"&&e.target.id==="wr-abwhy"){ e.preventDefault(); $("#wr-abyes")?.click(); return; }
   if(e.key==="Tab"&&WR.abort){ const f=[...document.querySelectorAll(".abort input,.abort button")]; const i=f.indexOf(document.activeElement);
@@ -2563,6 +2614,7 @@ $("#wroom").addEventListener("click",async e=>{
   if(t.id==="wr-allok"){ const all=p.sections.every(s=>s.approved); p.sections.forEach(s=>s.approved=!all); WR.editing.clear(); wrSave(); wrDraw(); return; }
   if(t.id==="wr-next"){ WR.toStep4=true; wrDraw(); $("#wr-body").scrollTop=0; return; }
   if(t.id==="wr-back"){ WR.toStep4=false; if(p.status==="exported") p.status="review"; wrDraw(); return; }
+  if(t.dataset.xmode){ WR.x.mode=t.dataset.xmode; wrDraw(); $(`[data-xmode="${WR.x.mode}"]`)?.focus(); return; }
   if(t.id==="wr-export"){
     t.disabled=true;
     try{
