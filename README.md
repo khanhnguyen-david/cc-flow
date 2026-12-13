@@ -94,7 +94,7 @@ Workflow có 2 chế độ (nút **Graph / Timeline**):
 
 ## Ra chiến trường (gửi prompt từ UI)
 
-Gõ mệnh lệnh, chọn thư mục project và chiến thuật, rồi bấm **Dứt** (hoặc ⌘/Ctrl + Enter). Server sẽ chạy:
+Chọn project hoặc session trên top bar (đó là **chiến trường**: Claude chạy trong thư mục của project đó), chọn chiến thuật, gõ mệnh lệnh rồi bấm **Dứt** (hoặc ⌘/Ctrl + Enter). Server sẽ chạy:
 
 ```
 claude -p --output-format stream-json --verbose --include-partial-messages \
@@ -109,12 +109,14 @@ claude -p --output-format stream-json --verbose --include-partial-messages \
 - **Gõ `/` ở đầu mệnh lệnh** để hiện danh sách skill khả dụng của project: skill cá nhân, project, plugin (`/plugin:skill`), lệnh cũ trong `.claude/commands`, và các lệnh có sẵn dùng được với `-p` (`/model`, `/effort`, `/config`…). Bản bị đè hoặc có `user-invocable: false` sẽ bị ẩn. Dùng ↑/↓ để chọn, **Tab** hoặc Enter để điền, Esc để đóng.
 - **Rút quân** gửi SIGINT để Claude kết thúc lượt gọn gàng. Sau 6 giây mà chưa dừng thì server gửi SIGTERM.
 
-| Chiến thuật | `--permission-mode` | Ý nghĩa |
-|---|---|---|
-| Trinh sát | `plan` | Chỉ đọc code và lên kế hoạch, không sửa gì (mặc định) |
-| Sửa file | `acceptEdits` | Được sửa file và chạy lệnh file cơ bản. Lệnh shell khác vẫn cần `permissions.allow` |
-| Auto | `auto` | Bộ phân loại tự duyệt từng thao tác |
-| Chỉ đọc | `dontAsk` | Chặn mọi thao tác cần xin quyền |
+Chiến thuật xếp theo độ liều tăng dần:
+
+| Chiến thuật | `--permission-mode` | Độ liều | Ý nghĩa |
+|---|---|---|---|
+| Chỉ đọc | `dontAsk` | 0 | Chặn mọi thao tác cần xin quyền |
+| Trinh sát | `plan` | 1 | Chỉ đọc code và lên kế hoạch, không sửa gì (mặc định) |
+| Sửa file | `acceptEdits` | 2 | Được sửa file và chạy lệnh file cơ bản. Lệnh shell khác vẫn cần `permissions.allow` |
+| Auto | `auto` | 3 | Bộ phân loại tự duyệt từng thao tác |
 
 Vì không có ai bấm duyệt quyền, thao tác nào cần quyền mà chiến thuật không cho phép sẽ bị chặn, và khung trả lời báo số thao tác bị chặn. `bypassPermissions` bị tắt, chỉ bật khi đặt `CCFLOW_ALLOW_BYPASS=1`.
 
