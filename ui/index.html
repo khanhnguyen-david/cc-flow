@@ -560,6 +560,62 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .mform .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .mempty{grid-column:1/-1;text-align:center;color:var(--muted);padding:var(--s6) 0}
 /* ---------- Phòng tác chiến ---------- */
+/* dossier (review header) */
+.dossier{position:relative;border-radius:16px;overflow:hidden;border:var(--bw) solid var(--hard);box-shadow:6px 6px 0 var(--hard);
+  background:radial-gradient(ellipse at 80% 0%,rgba(255,180,67,.10),transparent 55%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 4px),#17161f}
+.dtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px 8px 0;background:#0B0B12;border-bottom:var(--bw) solid var(--hard)}
+.dtop .cls{align-self:stretch;display:flex;align-items:center;padding:0 14px;margin:-8px 0;font:800 11.5px var(--f-mono);letter-spacing:.16em;color:#0B0B12;
+  background:var(--prompt) repeating-linear-gradient(-45deg,transparent 0 8px,rgba(0,0,0,.14) 8px 16px)}
+.dmeta{font:600 11.5px var(--f-mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.dbody{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:var(--s4);padding:var(--s4)}
+@media(max-width:760px){.dbody{grid-template-columns:minmax(0,1fr)}}
+.dmain{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dl{font:700 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--warn)}
+.dtitle{width:100%;background:transparent;border:0;border-bottom:2px dashed var(--line);color:var(--ink);font:700 clamp(22px,2.6vw,32px)/1.15 var(--f-head);letter-spacing:-.01em;padding:2px 0 8px;margin-bottom:8px}
+.dtitle:focus{outline:none;border-bottom-color:var(--warn)}
+.dsum{width:100%;resize:vertical;min-height:84px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:#E9E6DA;font:15px/1.7 var(--f-body);
+  background:linear-gradient(transparent 0 calc(1.7em - 1px),rgba(255,255,255,.05) calc(1.7em - 1px) 1.7em) 0 12px/100% 1.7em,#121118}
+.dsum:focus{outline:none;border-color:var(--warn);box-shadow:3px 3px 0 var(--warn)}
+.stampx{position:absolute;right:4px;top:-2px;padding:4px 12px;border:3px solid var(--err);border-radius:8px;color:var(--err);font:800 15px var(--f-mono);letter-spacing:.18em;
+  transform:rotate(9deg);opacity:.85;mix-blend-mode:screen;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,92,92,.25)}
+@media(max-width:760px){.stampx{font-size:11px;top:-6px}}
+.dgauge{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;border:1.5px dashed var(--line);border-radius:14px}
+.dgauge svg{width:118px;height:118px;transform:rotate(-90deg)}
+.dgauge .trk{fill:none;stroke:var(--surface-3);stroke-width:9}
+.dgauge .val{fill:none;stroke:var(--gc);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--gc) 60%,transparent))}
+.gnum{position:absolute;top:12px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gnum b{font:700 26px/1 var(--f-head);color:var(--gc)} .gnum small{font:700 9.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.glbl{font:700 12px var(--f-head);color:var(--gc);text-align:center}
+@media(max-width:760px){.dgauge{flex-direction:row;justify-content:flex-start;gap:14px}.dgauge svg{width:84px;height:84px}.gnum{top:auto;left:12px;width:84px;height:84px}.gnum b{font-size:20px}}
+/* investigation board */
+.board{border-top:var(--bw) solid var(--hard);padding:var(--s4);background:
+  radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px) 0 0/14px 14px,#1c1a22}
+.bh{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.bh span{font:800 12px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--err)}
+.bh small{font:600 11px var(--f-mono);color:var(--muted)}
+.pins{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:8px}
+@media(max-width:1000px){.pins{grid-template-columns:repeat(2,minmax(0,1fr))}.pins .string{display:none}}
+@media(max-width:520px){.pins{grid-template-columns:minmax(0,1fr)}}
+.string{position:absolute;left:0;top:0;width:100%;height:26px;overflow:visible;z-index:2;pointer-events:none}
+.string path{fill:none;stroke:#E23B3B;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.pin{position:relative;margin:0;padding:14px 14px 16px;background:#F3EFE3;color:#1d1b16;border-radius:4px;transform:rotate(var(--rot));
+  box-shadow:0 10px 18px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.25);border-top:6px solid var(--pc);transition:transform .2s var(--ease)}
+.pin:hover{transform:rotate(0) translateY(-3px) scale(1.02);z-index:3}
+.tack{position:absolute;top:-12px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 35%,#ff8a8a,#c41f1f 60%,#7a0f0f);box-shadow:0 3px 4px rgba(0,0,0,.5)}
+.pin figcaption{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pav{width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden;background:var(--pc);border:2px solid #1d1b16}
+.pav svg{display:block;width:100%;height:100%}
+.pin figcaption b{display:block;font:700 14.5px/1.2 var(--f-head)} .pin figcaption small{font:700 10px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6d675a}
+.pin blockquote{margin:0;font:500 14px/1.5 var(--f-body);color:#2a2720;position:relative;padding-left:14px;border-left:3px solid var(--pc)}
+.pin blockquote code{font:600 12.5px var(--f-mono);background:rgba(0,0,0,.08);padding:0 3px;border-radius:3px}
+/* section codes + approval stamp */
+.mcode2{font:700 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.okstamp{position:absolute;top:14px;right:16px;z-index:2;padding:4px 10px;border:3px solid var(--ok);border-radius:8px;color:var(--ok);font:800 12px var(--f-mono);letter-spacing:.14em;
+  transform:rotate(-8deg);opacity:.9;pointer-events:none;background:rgba(11,11,18,.6)}
+.okstamp.fresh{animation:stampDown .45s cubic-bezier(.3,1.7,.5,1) both}
+.sec.ok .sech .chip{display:none}
+@keyframes stampDown{0%{transform:scale(2.6) rotate(-25deg);opacity:0}70%{transform:scale(.92) rotate(-8deg);opacity:1}100%{transform:rotate(-8deg)}}
 /* mission map stepper (HUD) */
 .wrsteps{position:relative;list-style:none;margin:0;padding:16px max(var(--s4),calc((100% - 860px)/2)) 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;
   border-bottom:var(--bw) solid var(--line);
@@ -2164,11 +2220,7 @@ function wrStep3(p){
     <div class="wract"><button class="btn btn-go" id="wr-retry">${svg("i-council","i sm")}Họp lại với ý tưởng này</button></div></div></div>`;
   const n=p.sections.length, ok=p.sections.filter(s=>s.approved).length;
   return `<div class="wrwrap">
-    <div class="wrcard rvhead"><div class="grow">
-      <label class="fld"><span class="vk">Tên phương án</span><input id="wr-title" class="inp rvtitle" value="${esc(p.title)}"></label>
-      <label class="fld"><span class="vk">Tóm tắt</span><textarea id="wr-sum" class="inp ta sm" style="min-height:64px">${esc(p.summary||"")}</textarea></label>
-      ${p.council?.length?`<div class="notes">${p.council.map(c=>`<span class="chip"><b>${esc(c.role)}:</b>&nbsp;${esc(c.note)}</span>`).join("")}</div>`:""}
-    </div></div>
+    ${wrDossier(p,ok,n)}
     <div class="rvlay">
       <nav class="rvnav" aria-label="Các phần">${p.sections.map((s,i)=>`<a href="#sec-${esc(s.id)}" class="${s.approved?"ok":""}" data-jump="${esc(s.id)}"><span class="dot">${s.approved?"✓":i+1}</span>${esc(s.title)}</a>`).join("")}
         ${p.questions?.length?`<a href="#sec-questions" data-jump="questions"><span class="dot">?</span>Câu hỏi mở</a>`:""}</nav>
@@ -2182,10 +2234,42 @@ function wrStep3(p){
       <button class="btn btn-go" id="wr-next"${ok===n?"":" disabled"} title="${ok===n?"":"Duyệt hết các phần trước đã"}">${svg("i-sword","i sm")}Sang xuất quân</button></div>
   </div>`;
 }
+const ROLE_AV={"quân sư":["qs","var(--prompt)"],"tướng kỹ thuật":["tk","var(--mcp)"],"trinh sát":["ts","var(--agent)"],"hoạ sĩ":["hs","var(--skill)"],"họa sĩ":["hs","var(--skill)"]};
+function wrDossier(p,ok,n){
+  const pct=n?ok/n:0, R=34, C=2*Math.PI*R, col=pct>=1?"var(--ok)":pct>=.5?"var(--prompt)":"var(--agent)";
+  const qOpen=(p.questions||[]).filter(q=>!(q.answer||"").trim()).length;
+  const when=new Date((p.created||Date.now()/1000)*1000).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const notes=(p.council||[]).map((c,i)=>{ const [av,cc]=ROLE_AV[String(c.role).toLowerCase().trim()]||["qs","var(--tool)"];
+    return `<figure class="pin" style="--pc:${cc};--rot:${[-2.5,1.8,-1.2,2.4][i%4]}deg">
+      <span class="tack" aria-hidden="true"></span>
+      <figcaption><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${av}"/></svg></span><span><b>${esc(c.role)}</b><small>${esc(({qs:"Product Manager",tk:"Tech Lead",ts:"QA",hs:"UX Designer"})[av])}</small></span></figcaption>
+      <blockquote>${esc(c.note).replace(/`([^`]+)`/g,"<code>$1</code>")}</blockquote></figure>`; }).join("");
+  return `<section class="dossier" aria-label="Hồ sơ tác chiến">
+    <div class="dtop"><span class="cls">TUYỆT MẬT</span>
+      <span class="dmeta">HỒ SƠ #${esc(p.id.slice(0,6).toUpperCase())} · LẬP ${esc(when)} · CHIẾN TRƯỜNG ${esc(shortPath(p.cwd||""))}</span></div>
+    <div class="dbody">
+      <div class="dmain">
+        <span class="stampx" aria-hidden="true">TUYỆT MẬT</span>
+        <label class="dl" for="wr-title">Mật danh chiến dịch</label>
+        <input id="wr-title" class="dtitle" value="${esc(p.title)}" spellcheck="false">
+        <label class="dl" for="wr-sum">Tóm tắt nhiệm vụ</label>
+        <textarea id="wr-sum" class="dsum" rows="3">${esc(p.summary||"")}</textarea>
+      </div>
+      <div class="dgauge" style="--gc:${col}">
+        <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" class="trk"/><circle cx="42" cy="42" r="${R}" class="val" style="stroke-dasharray:${C};stroke-dashoffset:${C*(1-pct)}"/></svg>
+        <div class="gnum"><b>${ok}/${n}</b><small>sẵn sàng</small></div>
+        <span class="glbl">${pct>=1?"Sẵn sàng xuất quân":qOpen?`${qOpen} câu hỏi chưa trả lời`:"Đang duyệt"}</span>
+      </div>
+    </div>
+    ${notes?`<div class="board"><div class="bh"><span>Biên bản họp kín</span><small>${(p.council||[]).length} ý kiến</small></div>
+      <div class="pins"><svg class="string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 2Q25 9 37.5 2Q50 9 62.5 2Q75 9 87.5 2"/></svg>${notes}</div></div>`:""}
+  </section>`;
+}
 function wrSec(s,i){
   const ed=WR.editing.has(s.id), fb=WR.fbOpen===s.id, changed=s.content!==s.original, last=s.revisions&&s.revisions[s.revisions.length-1];
   return `<section class="sec${s.approved?" ok":""}${s.revising?" busy":""}" id="sec-${esc(s.id)}">
-    <div class="sech"><span class="no">${s.approved?"✓":i+1}</span><h4>${esc(s.title)}</h4>
+    ${s.approved?`<span class="okstamp${WR.justOk===s.id?" fresh":""}" aria-hidden="true">ĐÃ PHÊ DUYỆT</span>`:""}
+    <div class="sech"><span class="no">${s.approved?"✓":String(i+1).padStart(2,"0")}</span><span class="mcode2">Mục ${String(i+1).padStart(2,"0")}</span><h4>${esc(s.title)}</h4>
       ${changed?`<span class="chip" style="color:var(--mcp)">đã chỉnh</span>`:""}${s.approved?`<span class="chip" style="color:var(--ok)">đã duyệt</span>`:`<span class="chip mu">chờ duyệt</span>`}</div>
     <div class="secb">${ed?`<textarea class="inp ta ed" id="wr-ed-${esc(s.id)}" data-ed="${esc(s.id)}" aria-label="Sửa ${esc(s.title)}">${esc(s.content)}</textarea>`:mdLite(s.content)}</div>
     ${last&&last.note?`<div class="revnote">${svg("i-council","i sm")} Hội đồng đã bàn lại: ${esc(last.note)}</div>`:""}
@@ -2258,7 +2342,7 @@ $("#wroom").addEventListener("click",async e=>{
   if(!p) return;
   if(t.id==="wr-stop"){ if(S.mode==="demo"){ p.status="failed"; p.error="Hội đồng giải tán giữa chừng."; WR.demoStop=p.id; wrDraw(); return; }
     try{ await fetch("/api/run/stop",{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify({run_id:p.run_id})}); }catch{} return; }
-  if(t.dataset.ok){ const s=p.sections.find(x=>x.id===t.dataset.ok); s.approved=!s.approved; WR.editing.delete(s.id); wrSave(); wrDraw(); return; }
+  if(t.dataset.ok){ const s=p.sections.find(x=>x.id===t.dataset.ok); s.approved=!s.approved; WR.justOk=s.approved?s.id:null; WR.editing.delete(s.id); wrSave(); wrDraw(); WR.justOk=null; return; }
   if(t.dataset.edit){ const id=t.dataset.edit; WR.editing.has(id)?WR.editing.delete(id):WR.editing.add(id); wrDraw(); if(WR.editing.has(id)) document.getElementById("wr-ed-"+id)?.focus(); return; }
   if(t.dataset.fb){ WR.fbOpen=t.dataset.fb; wrDraw(); document.getElementById("wr-fb-"+t.dataset.fb)?.focus(); return; }
   if(t.dataset.fbclose){ WR.fbOpen=null; wrDraw(); return; }
