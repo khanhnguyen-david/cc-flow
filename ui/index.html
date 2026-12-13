@@ -665,6 +665,29 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .pfv{font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf.warn .pfv{color:var(--warn)}
 .pfv code{font:500 12.5px var(--f-mono)}
+/* markdown tables */
+.mdt{margin:10px 0 14px;max-width:100%;overflow-x:auto;border:var(--bw) solid var(--hard);border-radius:12px;box-shadow:4px 4px 0 var(--hard);background:var(--surface-2)}
+.mdt:focus-visible{outline:3px solid var(--skill);outline-offset:2px}
+.mdt table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.mdt th{position:sticky;top:0;text-align:left;padding:9px 14px;background:var(--surface-3);color:var(--skill);font:800 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;border-bottom:var(--bw) solid var(--hard)}
+.mdt th code{font-size:11px}
+.mdt td{padding:10px 14px;vertical-align:top;border-top:1px dashed var(--line);min-width:120px;overflow-wrap:anywhere}
+.mdt tbody tr:first-child td{border-top:0}
+.mdt tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.mdt tbody tr:hover td{background:color-mix(in srgb,var(--skill) 7%,transparent)}
+.mdt td:first-child{font-weight:700;color:var(--ink);min-width:140px}
+.mdt td + td{border-left:1px dashed var(--line)}
+.mdt th + th{border-left:1px solid rgba(0,0,0,.25)}
+/* narrow screens: each row becomes a card */
+@media(max-width:560px){
+  .mdt{overflow:visible;border:0;box-shadow:none;background:none}
+  .mdt thead{display:none}
+  .mdt table,.mdt tbody,.mdt tr,.mdt td{display:block;width:100%}
+  .mdt tr{margin-bottom:10px;border:var(--bw) solid var(--hard);border-radius:12px;background:var(--surface-2);box-shadow:3px 3px 0 var(--hard);overflow:hidden}
+  .mdt td{text-align:left!important;min-width:0;border-left:0!important;border-top:1px dashed var(--line);padding:8px 12px;background:none!important}
+  .mdt td::before{content:attr(data-l);display:block;font:800 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--skill);margin-bottom:2px}
+  .mdt td:first-child{border-top:0;background:var(--surface-3)!important}
+}
 /* abort (cancel the whole plan) */
 .btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
 .btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -845,8 +868,8 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .sech .chip{font-size:10.5px}
 .secb{font-size:14.5px;line-height:1.6;word-break:break-word}
 .secb p{margin:0 0 8px}.secb ul,.secb ol{margin:0 0 8px;padding-left:22px}.secb h4{font:700 15px var(--f-head);margin:10px 0 4px}
-.secb{overflow-wrap:anywhere}
-.secb code{word-break:break-all;font:13px var(--f-mono);background:var(--bg);padding:1px 5px;border-radius:6px;color:var(--skill)}
+.secb{overflow-wrap:break-word}
+.secb code{font:13px var(--f-mono);background:var(--bg);padding:1px 5px;border-radius:6px;color:var(--skill)}
 .secb .ed{min-height:170px;font:13.5px/1.55 var(--f-mono)}
 .secf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .secf .btn{min-height:40px;font-size:13px;box-shadow:2px 2px 0 var(--hard)}
@@ -1836,17 +1859,45 @@ const WAR_MODES=[ // ordered by severity: least to most autonomy
   ["auto","Auto","Bộ phân loại tự duyệt từng thao tác","i-skill","var(--warn)",3,"liều ăn nhiều","Thả Claude tự quyết, có bộ phân loại duyệt từng bước. Nhanh, ít kiểm soát.","i-rocket"]];
 const W={runs:new Map(), sel:null, cfg:{enabled:true, claude:true, modes:WAR_MODES.map(m=>m[0])}, mode:"plan", t0:0};
 try{ W.mode = localStorage.getItem("ccflow.mode") || "plan"; }catch{}
+const MD_SEP=/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/;
+function mdCells(line){
+  // split on pipes that are not escaped and not inside `code`
+  let s=line.trim(); if(s.startsWith("|")) s=s.slice(1); if(s.endsWith("|")&&!s.endsWith("\\|")) s=s.slice(0,-1);
+  const cells=[]; let cur="", code=false;
+  for(let i=0;i<s.length;i++){ const ch=s[i];
+    if(ch==="\\"&&s[i+1]==="|"){ cur+="|"; i++; continue; }
+    if(ch==="`") code=!code;
+    if(ch==="|"&&!code){ cells.push(cur.trim()); cur=""; continue; }
+    cur+=ch; }
+  cells.push(cur.trim()); return cells;
+}
+function mdTable(head,aligns,rows,inline){
+  const n=head.length, al=i=>aligns[i]?` style="text-align:${aligns[i]}"`:"";
+  const lab=head.map(h=>esc(h.replace(/[`*]/g,"")));
+  return `<div class="mdt" role="region" tabindex="0" aria-label="Bảng: ${lab.join(", ")}"><table>
+    <thead><tr>${head.map((h,i)=>`<th${al(i)}>${inline(h)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${Array.from({length:n},(_,i)=>`<td data-l="${lab[i]}"${al(i)}>${inline(r[i]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
 function mdLite(src){
   const parts=String(src||"").split(/```/);
   return parts.map((seg,i)=>{
     if(i%2){ const nl=seg.indexOf("\n"); const code=nl>=0?seg.slice(nl+1):seg; return `<pre><code>${esc(code.replace(/\n$/,""))}</code></pre>`; }
-    const inline=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+    const inline=s=>esc(s).replace(/`([^`]+)`/g,(m,c)=>`<code>${c.replace(/([._/])(?=\w)/g,"$1<wbr>")}</code>`).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
       .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(m,a,h)=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`);
     const out=[]; let list=null, para=[];
     const flush=()=>{ if(para.length){ out.push(`<p>${para.map(inline).join("<br>")}</p>`); para=[]; } if(list){ out.push(`<${list.t}>${list.items.map(x=>`<li>${inline(x)}</li>`).join("")}</${list.t}>`); list=null; } };
-    for(const line of seg.split("\n")){
-      let m;
+    const lines=seg.split("\n");
+    for(let li=0; li<lines.length; li++){
+      const line=lines[li]; let m;
       if(!line.trim()){ flush(); continue; }
+      if(line.includes("|") && li+1<lines.length && MD_SEP.test(lines[li+1])){
+        const head=mdCells(line), aligns=mdCells(lines[li+1]).map(c=>/^:-+:$/.test(c)?"center":/-+:$/.test(c)?"right":"");
+        if(head.length>=2 && head.length===aligns.length){
+          flush(); const rows=[]; li+=2;
+          while(li<lines.length && lines[li].trim() && lines[li].includes("|")) rows.push(mdCells(lines[li++]));
+          li--; out.push(mdTable(head,aligns,rows,inline)); continue;
+        }
+      }
       if((m=/^#{1,6}\s+(.*)/.exec(line))){ flush(); out.push(`<h4>${inline(m[1])}</h4>`); continue; }
       if((m=/^>\s?(.*)/.exec(line))){ flush(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); continue; }
       if((m=/^\s*[-*•]\s+(.*)/.exec(line))){ if(para.length) flush(); if(!list||list.t!=="ul"){ flush(); list={t:"ul",items:[]}; } list.items.push(m[1]); continue; }
