@@ -2042,7 +2042,7 @@ function wrDraw(){
     return `<li class="wp ${st}" style="--wc:${c};--wn:${(STEPS[i+1]||STEPS[i])[2]}"${st==="now"?' aria-current="step"':""}>
       <span class="wpn">${st==="now"?'<span class="ping"></span><span class="ping"></span>':""}<span class="hex"></span>${svg(st==="done"?"i-check":ic)}${st==="todo"?`<span class="lock">${svg("i-lock")}</span>`:""}</span>
       ${st==="done"?'<span class="stamp">ĐÃ XONG</span>':""}
-      <span class="lbl"><small>Giai đoạn ${n}</small><b>${l}</b></span>
+      <span class="lbl"><b>${l}</b></span>
       <span class="sr">${st==="done"?"đã xong":st==="now"?"đang ở bước này":"chưa tới"}</span></li>`; }).join("")
     + `<span class="mcode" aria-hidden="true">Chiến dịch ${p?"#"+esc(p.id.slice(0,6)):"mới"}</span>`;
   // keep focus, caret and scroll across re-renders
