@@ -23,6 +23,13 @@ Gửi prompt tới Claude Code ngay trên UI, chọn chiến thuật (mức quy�
 
 ![Ra chiến trường và Tình báo viên trả lời](docs/screenshots/ra-chien-truong.png)
 
+### Phòng tác chiến (ý tưởng → PRD → duyệt → thực thi)
+Nơi thảo luận những chiến lược xạo lìn nhất quả đất. Hội đồng 4 vai đọc codebase rồi soạn Phương án tác chiến (PRD). Bạn duyệt từng phần trước khi giao cho Claude làm.
+
+| Hội đồng họp | Duyệt từng phần |
+|---|---|
+| ![Phòng tác chiến: hội đồng đang họp và đọc codebase](docs/screenshots/phong-tac-chien-hop.png) | ![Phòng tác chiến: duyệt, sửa, bàn lại từng phần của phương án](docs/screenshots/phong-tac-chien-duyet.png) |
+
 ### Kho mìn (skills, agents, MCP)
 Xem toàn bộ skill, agent, MCP server và plugin đang có, kèm scope của từng cái. Đặt mìn (cài) và Gỡ mìn (gỡ) ngay trên UI.
 
@@ -131,6 +138,23 @@ Vì không có ai bấm duyệt quyền, thao tác nào cần quyền mà chiế
 | `CCFLOW_RUN_ROOTS` | — | Chỉ cho chạy trong các thư mục này (phân tách bằng `:`) |
 | `CCFLOW_CLAUDE_BIN` | `claude` trong PATH | Đường dẫn tới lệnh `claude` |
 | `CCFLOW_ALLOW_BYPASS` | — | `1` để cho phép `bypassPermissions` |
+
+## Phòng tác chiến (PRD trước khi code)
+
+Bấm **Phòng tác chiến** trên top bar. Phòng biến một ý tưởng thành **Phương án tác chiến** (PRD), để Claude Code implement đúng ý, không phải đoán.
+
+1. **Ý tưởng:** nhập concept và bối cảnh/ràng buộc (không bắt buộc). Chiến trường là project đang chọn trên top bar.
+2. **Hội họp:** server chạy `claude -p --permission-mode dontAsk --append-system-prompt <đề bài của hội đồng>` trong thư mục project. Hội đồng 4 vai (Quân sư/PM, Tướng kỹ thuật/Tech Lead, Trinh sát/QA, Hoạ sĩ/UX) **chỉ đọc** code để hiểu bối cảnh, rồi trả về một khối JSON gồm 10 phần: mục tiêu, người dùng, phạm vi làm/không làm, user stories, yêu cầu chức năng, yêu cầu phi chức năng, thiết kế kỹ thuật (đúng tên file trong repo), tiêu chí nghiệm thu (checklist), rủi ro, kế hoạch. Kèm theo là các câu hỏi mở. Trong lúc họp, UI hiện các file đang được đọc. Có nút **Giải tán hội đồng** để dừng.
+3. **Duyệt phương án:** với từng phần, bạn có thể
+   - **Sửa** trực tiếp (Markdown);
+   - **Bàn lại**: ghi góp ý, hội đồng viết lại *riêng phần đó*, có `--resume` để giữ ngữ cảnh cuộc họp;
+   - quay về **Bản gốc**;
+   - **Duyệt**.
+
+   Sửa nội dung một phần đã duyệt sẽ tự bỏ duyệt phần đó. Bạn trả lời các câu hỏi mở để Claude khỏi phải đoán. Mọi thay đổi được tự lưu vào `data/prd/<id>.json`, và có thể mở lại các phương án cũ ở danh sách góc trên.
+4. **Xuất quân:** chỉ mở khoá khi **mọi phần đã được duyệt** (server cũng kiểm tra lại). Phương án được ghi thành `docs/prd/<ngày>-<tên>.md` trong repo (có thể tắt, hoặc đổi đường dẫn, nhưng phải nằm trong project và không ghi đè file có sẵn). Mệnh lệnh *"Thực thi Phương án tác chiến trong file …"* được nạp vào **Ra chiến trường** cùng chiến thuật bạn chọn. **Bạn vẫn là người bấm Dứt.**
+
+Các lượt họp và bàn lại có cùng các lớp bảo vệ với Ra chiến trường, và không chiếm khung Tình báo viên.
 
 ## Kho mìn (Đặt mìn / Gỡ mìn)
 

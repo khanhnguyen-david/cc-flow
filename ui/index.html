@@ -559,6 +559,88 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .mform .ta{min-height:120px;font:14px/1.5 var(--f-mono)}
 .mform .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .mempty{grid-column:1/-1;text-align:center;color:var(--muted);padding:var(--s6) 0}
+/* ---------- Phòng tác chiến ---------- */
+.btn-room{background:var(--tool);color:var(--on-accent);border-color:var(--hard)}
+.gfb.wrb{background:var(--tool)}
+.wrh{flex:1;min-width:0;display:flex;flex-direction:column}
+.wrh h2{margin:0;font:700 18px/1.25 var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrh small{font-size:12.5px;color:var(--muted);font-style:italic}
+.wrsteps{list-style:none;margin:0;padding:12px var(--s4);display:flex;gap:8px;flex-wrap:wrap;border-bottom:var(--bw) solid var(--line);background:var(--surface)}
+.wrsteps li{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:var(--bw) solid var(--line);color:var(--muted);font:700 13px var(--f-head)}
+.wrsteps li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--ink);font:700 12px var(--f-mono)}
+.wrsteps li.done{border-color:var(--ok);color:var(--ok)} .wrsteps li.done b{background:var(--ok);color:var(--on-accent)}
+.wrsteps li.now{border-color:var(--hard);background:var(--tool);color:var(--on-accent);box-shadow:3px 3px 0 var(--hard)} .wrsteps li.now b{background:var(--on-accent);color:var(--tool)}
+.wrbody{flex:1;min-height:0;overflow:auto;padding:var(--s4)}
+.wrwrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s4)}
+.wrgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--s4);align-items:start}
+@media(max-width:900px){.wrgrid{grid-template-columns:minmax(0,1fr)}}
+.wrcard{background:var(--surface);border:var(--bw) solid var(--line);border-radius:16px;padding:var(--s4)}
+.wrcard h3{margin:0 0 var(--s3);font:700 17px var(--f-head);display:flex;align-items:center;gap:8px}
+.wrcard .ta{min-height:180px}
+.wrcard .ta.sm{min-height:90px}
+.wrnote{font-size:13px;color:var(--muted);margin:6px 0 0}
+.wract{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-top:var(--s3)}
+.council{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:1100px){.council.wide{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.council{grid-template-columns:minmax(0,1fr)}}
+.mem{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:var(--surface-2);border:var(--bw) solid var(--hard);box-shadow:4px 4px 0 var(--mc)}
+.mem .av{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:var(--mc);color:var(--on-accent);border:var(--bw) solid var(--hard);font:700 20px var(--f-head);transform:rotate(-4deg)}
+.mem .nm{font:700 15px var(--f-head)} .mem .rl{font:600 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.mem .say{position:relative;font-size:13px;line-height:1.4;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:56px}
+.mem .say::before{content:"";position:absolute;top:-7px;left:18px;width:12px;height:12px;background:var(--bg);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
+.meeting .mem .av{animation:talk 1.6s ease-in-out infinite}
+.meeting .mem:nth-child(2) .av{animation-delay:.4s}.meeting .mem:nth-child(3) .av{animation-delay:.8s}.meeting .mem:nth-child(4) .av{animation-delay:1.2s}
+.meeting .say{animation:tIn .35s var(--ease)}
+@keyframes talk{0%,100%{transform:rotate(-4deg)}25%{transform:rotate(3deg) translateY(-3px)}50%{transform:rotate(-2deg)}}
+.mtools{display:flex;gap:6px;flex-wrap:wrap}
+.mtools .chip{color:var(--tool)}
+.mtools .chip.run{color:var(--prompt)}
+.rvhead{display:flex;gap:var(--s4);flex-wrap:wrap;align-items:flex-start}
+.rvhead .grow{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.rvtitle{font:700 20px var(--f-head)!important}
+.prog{display:flex;align-items:center;gap:10px;font:700 13px var(--f-mono)}
+.prog .bar{flex:1;height:14px;border-radius:999px;background:var(--surface-3);border:var(--bw) solid var(--hard);overflow:hidden;min-width:120px}
+.prog .bar i{display:block;height:100%;background:var(--skill);transition:width .4s var(--ease)}
+.notes{display:flex;gap:8px;flex-wrap:wrap}
+.notes .chip{display:block;max-width:100%;white-space:normal;line-height:1.4;color:var(--tool);border-radius:12px;padding:6px 10px}
+.secb blockquote,.ibody blockquote{margin:0 0 10px;padding:6px 12px;border-left:4px solid var(--tool);background:var(--bg);border-radius:0 10px 10px 0;color:var(--muted)}
+@media(max-width:699px){.wrsteps{flex-wrap:nowrap;overflow-x:auto;padding:10px var(--s4)}.wrsteps li{flex:none;font-size:12px}.wrh small{display:none}}
+.rvlay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--s4);align-items:start}
+@media(max-width:900px){.rvlay{grid-template-columns:minmax(0,1fr)}.rvnav{display:none!important}}
+.rvnav{position:sticky;top:0;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:var(--bw) solid var(--line);border-radius:14px;padding:8px}
+.rvnav a{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:13.5px;min-height:40px}
+.rvnav a:hover{background:var(--surface-2)}
+.rvnav .dot{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font:700 10px var(--f-mono)}
+.rvnav a.ok .dot{background:var(--ok);border-color:var(--hard);color:var(--on-accent)}
+.secs{display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.sec{position:relative;background:var(--surface);border:var(--bw) solid var(--line);border-radius:16px;padding:var(--s4);scroll-margin-top:8px;transition:border-color .2s,box-shadow .2s}
+.sec.ok{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.sec.busy{border-color:var(--prompt)}
+.sech{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sech .no{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface-3);font:700 13px var(--f-mono)}
+.sec.ok .sech .no{background:var(--ok);color:var(--on-accent)}
+.sech h4{margin:0;font:700 17px var(--f-head);flex:1;min-width:0}
+.sech .chip{font-size:10.5px}
+.secb{font-size:14.5px;line-height:1.6;word-break:break-word}
+.secb p{margin:0 0 8px}.secb ul,.secb ol{margin:0 0 8px;padding-left:22px}.secb h4{font:700 15px var(--f-head);margin:10px 0 4px}
+.secb code{font:13px var(--f-mono);background:var(--bg);padding:1px 5px;border-radius:6px;color:var(--skill)}
+.secb .ed{min-height:170px;font:13.5px/1.55 var(--f-mono)}
+.secf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.secf .btn{min-height:40px;font-size:13px;box-shadow:2px 2px 0 var(--hard)}
+.btn-ok{background:transparent;border-color:var(--ok);color:var(--ok)}
+.btn-ok[aria-pressed="true"]{background:var(--ok);color:var(--on-accent);border-color:var(--hard)}
+.fb{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fb .inp{flex:1 1 260px}
+.fb .btn{min-height:44px}
+.sec .busyov{position:absolute;inset:0;border-radius:14px;background:rgba(11,11,18,.72);display:grid;place-items:center;font:700 14px var(--f-head);color:var(--prompt)}
+.serr{color:var(--err);font-size:13px;margin-top:8px}
+.revnote{font-size:12.5px;color:var(--mcp);margin-top:8px;display:flex;gap:6px;align-items:center}
+.qs{display:flex;flex-direction:column;gap:12px}
+.qs label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.stickybar{position:sticky;bottom:calc(-1*var(--s4));z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px var(--s4);margin:0 calc(-1*var(--s4)) calc(-1*var(--s4));background:rgba(21,21,31,.97);border-top:var(--bw) solid var(--line)}
+.stickybar .prog{flex:1 1 240px}
+.xopt{display:flex;flex-direction:column;gap:12px}
+.mdprev{max-height:55vh;overflow:auto;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes stripes{to{background-position:28px 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -609,6 +691,9 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
   <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 6l4 4M3 21l9-9M12.5 4.5l7 7-2 2-7-7zM9 4h5l2 2"/></symbol>
   <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+  <symbol id="i-council" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M1.5 19a3.5 3.5 0 0 1 4-3.4M22.5 19a3.5 3.5 0 0 0-4-3.4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -635,6 +720,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
       </button>
       <div class="ddpop" id="sesspop" role="listbox" aria-label="Chọn session" tabindex="-1" hidden></div>
     </div>
+    <button id="warroom" class="btn btn-room" title="Biến ý tưởng thành phương án tác chiến (PRD) trước khi cho Claude làm"><svg class="i sm"><use href="#i-council"/></svg>Phòng tác chiến</button>
     <button id="mines" class="btn btn-mine" title="Xem, cài và gỡ skills, agents, MCP"><svg class="i sm"><use href="#i-bomb"/></svg>Kho mìn</button>
     <button id="focus" class="btn" aria-pressed="false" title="Chỉ hiện skills, agents và MCP"><svg class="i sm"><use href="#i-eye"/></svg>Focus<span class="lbl-m">&nbsp;mode</span></button>
     <button id="demo" class="btn" aria-pressed="false" title="Chạy dữ liệu mô phỏng"><svg class="i sm"><use href="#i-play"/></svg>Demo</button>
@@ -733,6 +819,17 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   </aside>
 </main>
 
+<dialog id="wroom" class="gfull wroom" aria-labelledby="wr-t">
+  <div class="gfh">
+    <span class="gfb wrb"><svg class="i sm"><use href="#i-council"/></svg>Phòng tác chiến</span>
+    <div class="wrh"><h2 id="wr-t">Phòng tác chiến</h2><small>Nơi thảo luận những chiến lược xạo lìn nhất quả đất</small></div>
+    <label class="sr" for="wr-hist">Phương án</label>
+    <select id="wr-hist" class="inp mproj"></select>
+    <button class="btn" id="wr-x" aria-label="Đóng"><svg class="i sm"><use href="#i-x"/></svg>Đóng</button>
+  </div>
+  <ol class="wrsteps" id="wr-steps" aria-label="Các bước"></ol>
+  <div class="wrbody" id="wr-body"></div>
+</dialog>
 <dialog id="mdlg" class="gfull mdlg" aria-labelledby="m-t">
   <div class="gfh">
     <span class="gfb mb"><svg class="i sm"><use href="#i-bomb"/></svg>Kho mìn</span>
@@ -1457,6 +1554,7 @@ function mdLite(src){
       let m;
       if(!line.trim()){ flush(); continue; }
       if((m=/^#{1,6}\s+(.*)/.exec(line))){ flush(); out.push(`<h4>${inline(m[1])}</h4>`); continue; }
+      if((m=/^>\s?(.*)/.exec(line))){ flush(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); continue; }
       if((m=/^\s*[-*•]\s+(.*)/.exec(line))){ if(para.length) flush(); if(!list||list.t!=="ul"){ flush(); list={t:"ul",items:[]}; } list.items.push(m[1]); continue; }
       if((m=/^\s*\d+[.)]\s+(.*)/.exec(line))){ if(para.length) flush(); if(!list||list.t!=="ol"){ flush(); list={t:"ol",items:[]}; } list.items.push(m[1]); continue; }
       if(list) flush();
@@ -1468,7 +1566,7 @@ function mdLite(src){
 function applyRun(ev){
   let r=W.runs.get(ev.run_id);
   switch(ev.kind){
-    case "start": W.runs.set(ev.run_id, {...ev.run}); W.sel=ev.run_id; break;
+    case "start": W.runs.set(ev.run_id, {...ev.run}); if(isWarRun(ev.run)) W.sel=ev.run_id; break;
     case "init": if(r){ r.session_id=ev.session_id||r.session_id; r.model=ev.model; } break;
     case "delta": if(r) r.text=(r.text||"")+ev.text; break;
     case "tool": if(r) (r.tools||=[]).push(ev.tool); break;
@@ -1479,9 +1577,11 @@ function applyRun(ev){
     case "end": W.runs.set(ev.run_id, {...(r||{}), ...ev.run, text: (ev.run.text||r?.text||"")}); setTimeout(()=>loadGit(true),300); break;
   }
   drawWar();
+  if(typeof wrOnRun==="function") wrOnRun(ev);
 }
+const isWarRun = r => !r.purpose || r.purpose==="run";   // council/revise runs belong to Phòng tác chiến
 function curRun(){ return W.runs.get(W.sel); }
-function running(){ return [...W.runs.values()].find(r=>r.status==="running"); }
+function running(){ return [...W.runs.values()].find(r=>r.status==="running" && isWarRun(r)); }
 function warStatus(){
   const el=$("#war-st"), off=!W.cfg.enabled||!W.cfg.claude, run=running();
   el.className="pill "+(S.mode==="demo"?"demo":off?"off":run?"demo":"live");
@@ -1538,7 +1638,7 @@ function drawWar(){
   const el=(r.ended||Date.now()/1000)-r.started;
   const tools=r.tools||[], shown=tools.slice(-8);
   const denied=res.permission_denials||0;
-  const hist=[...W.runs.values()].slice(-6).reverse();
+  const hist=[...W.runs.values()].filter(isWarRun).slice(-6).reverse();
   $("#intel").innerHTML = `<div class="intel s-${st}">
     <div class="ih"><span class="ibadge">${svg("i-radio","i sm")}Tình báo viên trả lời</span>
       <span class="ist">${st==="running"?svg("i-load","i sm"):""} ${esc(stLbl)}</span><span class="spacer"></span>
@@ -1864,6 +1964,241 @@ function demoInstall(b){
 }
 function demoRemove(it){ for(const k of ["skills","agents","mcp"]) M.inv[k]=M.inv[k].filter(x=>x!==it); }
 
+/* ================= Phòng tác chiến ================= */
+const WR={prds:new Map(), cur:null, draft:{idea:"",context:""}, editing:new Set(), fbOpen:null, saveT:null, toStep4:false, sayT:null, x:null};
+const COUNCIL=[["Quân sư","Product Manager","QS","var(--prompt)",["Khách hàng thật sự cần gì ở đây?","Cắt bớt phạm vi đi, đừng ôm cả thế giới.","Ưu tiên cái làm ra tiền trước.","Ai là người dùng chính, nói rõ ra coi."]],
+  ["Tướng kỹ thuật","Tech Lead","TK","var(--mcp)",["Để tôi lục codebase xem đụng file nào…","Cái này cần migration database đó nha.","Đừng phát minh lại bánh xe, repo có sẵn hàm rồi.","Kiến trúc này chịu tải được, yên tâm."]],
+  ["Trinh sát","QA","TS","var(--agent)",["Thế nếu user bấm 2 lần thì sao?","Tiêu chí nghiệm thu phải đo được nha.","Case biên: hết chỗ, trùng giờ, mất mạng.","Không có test là toang."]],
+  ["Hoạ sĩ","UX Designer","HS","var(--skill)",["Luồng này 3 cú click là đủ rồi.","Trạng thái loading với lỗi để đâu?","Mobile trước, desktop sau.","Nút này phải to, màu phải rực."]]];
+function wrApi(action, body){ return fetch("/api/prd/"+action,{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify(body)})
+  .then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; }); }
+function wrCwd(){ const ss=S.sessions.get(S.current); const P=ss?projKey(ss):(projects()[0]?.path||""); return P&&P[0]!=="("?P:""; }
+function wrSlug(s){ return String(s||"").replace(/đ/g,"d").replace(/Đ/g,"D").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"phuong-an"; }
+function wrPrd(){ return WR.prds.get(WR.cur); }
+function wrStep(p){ if(!p) return 1; if(p.status==="meeting") return 2; if(p.status==="exported"||WR.toStep4) return 4; return 3; }
+function openRoom(){ $("#wroom").showModal(); wrDraw(); }
+$("#warroom").onclick=openRoom;
+$("#wr-x").onclick=()=>$("#wroom").close();
+$("#wroom").addEventListener("close",()=>clearInterval(WR.sayT));
+$("#wr-hist").onchange=e=>{ WR.cur=e.target.value||null; WR.toStep4=false; WR.x=null; WR.editing.clear(); WR.fbOpen=null; wrDraw(); };
+function wrTakePrd(p){
+  if(!p||!p.id) return;
+  const old=WR.prds.get(p.id);
+  if(old && WR.editing.size){ // keep what the user is typing right now
+    for(const s of p.sections||[]){ if(WR.editing.has(s.id)){ const o=(old.sections||[]).find(x=>x.id===s.id); if(o) s.content=o.content; } }
+  }
+  WR.prds.set(p.id,p);
+  if($("#wroom").open) wrDraw();
+}
+function wrOnRun(ev){ const p=wrPrd(); if(p && p.status==="meeting" && ev.run_id===p.run_id && $("#wroom").open) wrDrawMeetingTools(); }
+function wrDraw(){
+  const p=wrPrd(), step=wrStep(p);
+  const list=[...WR.prds.values()].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created));
+  const stLbl={meeting:"đang họp",review:"chờ duyệt",failed:"họp hỏng",exported:"đã xuất quân"};
+  $("#wr-hist").innerHTML=`<option value="">+ Phương án mới</option>`+list.map(x=>`<option value="${esc(x.id)}"${x.id===WR.cur?" selected":""}>${esc(x.title)} · ${esc(stLbl[x.status]||x.status)}</option>`).join("");
+  $("#wr-t").textContent = p ? p.title : "Phòng tác chiến";
+  $("#wr-steps").innerHTML=["Ý tưởng","Hội họp","Duyệt phương án","Xuất quân"].map((l,i)=>`<li class="${i+1<step?"done":i+1===step?"now":""}"${i+1===step?' aria-current="step"':""}><b>${i+1<step?"✓":i+1}</b>${l}</li>`).join("");
+  // keep focus, caret and scroll across re-renders
+  const a=document.activeElement, aid=a&&a.id&&$("#wroom").contains(a)?a.id:null, sel=aid&&typeof a.selectionStart==="number"?[a.selectionStart,a.selectionEnd]:null, sc=$("#wr-body").scrollTop;
+  $("#wr-body").innerHTML = step===1 ? wrStep1() : step===2 ? wrStep2(p) : step===3 ? wrStep3(p) : wrStep4(p);
+  $("#wr-body").scrollTop=sc;
+  if(aid){ const n=document.getElementById(aid); if(n){ n.focus({preventScroll:true}); if(sel) try{ n.setSelectionRange(sel[0],sel[1]); }catch{} } }
+  clearInterval(WR.sayT); if(step===2){ WR.sayT=setInterval(wrSay,2600); wrDrawMeetingTools(); }
+}
+function councilHTML(wide){
+  return `<div class="council${wide?" wide":""}">${COUNCIL.map(([n,r,ini,c,lines],i)=>`<div class="mem" style="--mc:${c}">
+    <div style="display:flex;gap:10px;align-items:center"><span class="av" aria-hidden="true">${ini}</span><span><span class="nm">${esc(n)}</span><br><span class="rl">${esc(r)}</span></span></div>
+    <div class="say" id="say-${i}">${esc(lines[0])}</div></div>`).join("")}</div>`;
+}
+function wrStep1(){
+  const cwd=wrCwd();
+  return `<div class="wrwrap"><div class="wrgrid">
+    <div class="wrcard"><h3>${svg("i-msg","i sm")}Chỉ huy trình bày ý tưởng</h3>
+      <label class="fld"><span class="vk">Ý tưởng / concept</span><textarea id="wr-idea" class="inp ta" placeholder="Ví dụ: Cho khách đặt chỗ workshop ngay trong booking flow. Mỗi workshop có giới hạn chỗ, khách nhận email xác nhận, admin xem danh sách người tham gia…">${esc(WR.draft.idea)}</textarea></label>
+      <label class="fld" style="margin-top:12px"><span class="vk">Bối cảnh, ràng buộc (không bắt buộc)</span><textarea id="wr-ctx" class="inp ta sm" placeholder="Deadline, công nghệ bắt buộc, thứ KHÔNG được đụng vào…">${esc(WR.draft.context)}</textarea></label>
+      <p class="wrnote">Chiến trường: ${cwd?`<code>${esc(shortPath(cwd))}</code> (project đang chọn trên top bar). Hội đồng chỉ <b>đọc</b> code để hiểu bối cảnh, không sửa gì.`:`<b style="color:var(--err)">chưa chọn project</b>. Chọn session hoặc project trên top bar trước.`}</p>
+      <p class="warerr" id="wr-err" hidden></p>
+      <div class="wract"><button class="btn btn-go" id="wr-go"${cwd?"":" disabled"}>${svg("i-council","i sm")}Triệu tập hội đồng</button></div>
+    </div>
+    <div class="wrcard"><h3>${svg("i-council","i sm")}Hội đồng hôm nay</h3>${councilHTML(false)}
+      <p class="wrnote">Hội đồng soạn Phương án tác chiến gồm 10 phần: mục tiêu, người dùng, phạm vi, user stories, yêu cầu chức năng và phi chức năng, thiết kế kỹ thuật, tiêu chí nghiệm thu, rủi ro, kế hoạch. Bạn duyệt từng phần trước khi cho Claude làm.</p></div>
+  </div></div>`;
+}
+function wrStep2(p){
+  return `<div class="wrwrap meeting">
+    <div class="wrcard"><h3>${svg("i-load","i sm")}Hội đồng đang họp kín… <span class="vk" style="margin-left:auto"><span data-start="${p.created}">${fmtDur((Date.now()/1000-p.created)*1000)}</span></span></h3>
+      <p class="wrnote" style="margin:0 0 14px"><b>Ý tưởng:</b> ${esc(p.idea.slice(0,300))}${p.idea.length>300?"…":""}</p>
+      ${councilHTML(true)}
+      <h3 style="margin-top:18px">${svg("i-eye","i sm")}Tướng kỹ thuật đang lục hồ sơ dự án</h3><div class="mtools" id="wr-tools"></div>
+      <div class="wract"><button class="btn btn-defuse" id="wr-stop">${svg("i-stop","i sm")}Giải tán hội đồng</button></div></div></div>`;
+}
+function wrDrawMeetingTools(){
+  const p=wrPrd(), r=p&&W.runs.get(p.run_id), el=$("#wr-tools"); if(!el) return;
+  const tools=(r&&r.tools)||[];
+  el.innerHTML = tools.length ? tools.slice(-12).map(tl=>`<span class="chip ${tl.status==="running"?"run":""}">${svg(tl.status==="running"?"i-load":"i-check","i sm")}${esc(tl.name)}${tl.brief?": "+esc(tl.brief.slice(0,40)):""}</span>`).join("") : `<span class="wrnote">Đang mở hồ sơ dự án…</span>`;
+}
+function wrSay(){ COUNCIL.forEach(([, , , ,lines],i)=>{ const el=$("#say-"+i); if(el && Math.random()<.6){ el.textContent=lines[Math.floor(Math.random()*lines.length)]; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; } }); wrDrawMeetingTools(); }
+function wrStep3(p){
+  if(p.status==="failed") return `<div class="wrwrap"><div class="wrcard"><h3 style="color:var(--err)">${svg("i-x","i sm")}Họp hỏng rồi</h3>
+    <p>${esc(p.error||"Không rõ lý do.")}</p>${p.raw?`<details><summary>Biên bản thô</summary><pre>${esc(p.raw)}</pre></details>`:""}
+    <p class="warerr" id="wr-err" hidden></p>
+    <div class="wract"><button class="btn btn-go" id="wr-retry">${svg("i-council","i sm")}Họp lại với ý tưởng này</button></div></div></div>`;
+  const n=p.sections.length, ok=p.sections.filter(s=>s.approved).length;
+  return `<div class="wrwrap">
+    <div class="wrcard rvhead"><div class="grow">
+      <label class="fld"><span class="vk">Tên phương án</span><input id="wr-title" class="inp rvtitle" value="${esc(p.title)}"></label>
+      <label class="fld"><span class="vk">Tóm tắt</span><textarea id="wr-sum" class="inp ta sm" style="min-height:64px">${esc(p.summary||"")}</textarea></label>
+      ${p.council?.length?`<div class="notes">${p.council.map(c=>`<span class="chip"><b>${esc(c.role)}:</b>&nbsp;${esc(c.note)}</span>`).join("")}</div>`:""}
+    </div></div>
+    <div class="rvlay">
+      <nav class="rvnav" aria-label="Các phần">${p.sections.map((s,i)=>`<a href="#sec-${esc(s.id)}" class="${s.approved?"ok":""}" data-jump="${esc(s.id)}"><span class="dot">${s.approved?"✓":i+1}</span>${esc(s.title)}</a>`).join("")}
+        ${p.questions?.length?`<a href="#sec-questions" data-jump="questions"><span class="dot">?</span>Câu hỏi mở</a>`:""}</nav>
+      <div class="secs">${p.sections.map((s,i)=>wrSec(s,i)).join("")}
+        ${p.questions?.length?`<section class="sec" id="sec-questions"><div class="sech"><span class="no">?</span><h4>Câu hỏi mở của hội đồng</h4><span class="chip mu">nên trả lời</span></div>
+          <div class="qs">${p.questions.map((q,i)=>`<label>${esc(q.q)}<input class="inp" id="wr-q-${i}" data-q="${i}" value="${esc(q.answer||"")}" placeholder="Trả lời để Claude khỏi phải đoán…"></label>`).join("")}</div></section>`:""}
+      </div>
+    </div>
+    <div class="stickybar"><div class="prog"><span>Đã duyệt ${ok}/${n}</span><span class="bar"><i style="width:${n?ok/n*100:0}%"></i></span></div>
+      <button class="btn" id="wr-allok">${svg("i-check","i sm")}${ok===n?"Bỏ duyệt tất cả":"Duyệt tất cả"}</button>
+      <button class="btn btn-go" id="wr-next"${ok===n?"":" disabled"} title="${ok===n?"":"Duyệt hết các phần trước đã"}">${svg("i-sword","i sm")}Sang xuất quân</button></div>
+  </div>`;
+}
+function wrSec(s,i){
+  const ed=WR.editing.has(s.id), fb=WR.fbOpen===s.id, changed=s.content!==s.original, last=s.revisions&&s.revisions[s.revisions.length-1];
+  return `<section class="sec${s.approved?" ok":""}${s.revising?" busy":""}" id="sec-${esc(s.id)}">
+    <div class="sech"><span class="no">${s.approved?"✓":i+1}</span><h4>${esc(s.title)}</h4>
+      ${changed?`<span class="chip" style="color:var(--mcp)">đã chỉnh</span>`:""}${s.approved?`<span class="chip" style="color:var(--ok)">đã duyệt</span>`:`<span class="chip mu">chờ duyệt</span>`}</div>
+    <div class="secb">${ed?`<textarea class="inp ta ed" id="wr-ed-${esc(s.id)}" data-ed="${esc(s.id)}" aria-label="Sửa ${esc(s.title)}">${esc(s.content)}</textarea>`:mdLite(s.content)}</div>
+    ${last&&last.note?`<div class="revnote">${svg("i-council","i sm")} Hội đồng đã bàn lại: ${esc(last.note)}</div>`:""}
+    ${s.error?`<div class="serr">${esc(s.error)}</div>`:""}
+    ${fb?`<div class="fb"><input class="inp" id="wr-fb-${esc(s.id)}" placeholder="Góp ý cho hội đồng, ví dụ: giới hạn 20 chỗ mỗi workshop, bỏ phần thanh toán…"><button class="btn btn-go" data-fbsend="${esc(s.id)}">${svg("i-council","i sm")}Gửi hội đồng</button><button class="btn" data-fbclose="1">Huỷ</button></div>`:""}
+    <div class="secf">
+      <button class="btn btn-ok" data-ok="${esc(s.id)}" aria-pressed="${!!s.approved}">${svg("i-check","i sm")}${s.approved?"Đã duyệt":"Duyệt phần này"}</button>
+      <button class="btn" data-edit="${esc(s.id)}">${svg(ed?"i-eye":"i-pen","i sm")}${ed?"Xem":"Sửa"}</button>
+      <button class="btn" data-fb="${esc(s.id)}"${s.revising?" disabled":""}>${svg("i-council","i sm")}Bàn lại</button>
+      ${changed?`<button class="btn" data-reset="${esc(s.id)}" title="Quay về bản hội đồng viết lần đầu">${svg("i-undo","i sm")}Bản gốc</button>`:""}
+    </div>
+    ${s.revising?`<div class="busyov"><span>${svg("i-load","i sm")} Hội đồng đang bàn lại phần này…</span></div>`:""}
+  </section>`;
+}
+function wrStep4(p){
+  const d=new Date(), ymd=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+  WR.x ||= {write:true, path:(p.exported&&p.exported.path)||`docs/prd/${ymd}-${wrSlug(p.title)}.md`, mode:"acceptEdits"};
+  const done=p.status==="exported";
+  return `<div class="wrwrap"><div class="wrgrid">
+    <div class="wrcard"><h3>${svg("i-sword","i sm")}${done?"Đã xuất quân":"Xuất quân"}</h3>
+      ${done&&p.exported?.path?`<p class="wrnote" style="margin-bottom:12px">Phương án đã lưu ở <code>${esc(p.exported.path)}</code>.</p>`:""}
+      <div class="xopt">
+        <label class="chk" style="color:var(--ink)"><input type="checkbox" id="wr-write"${WR.x.write?" checked":""}> Lưu phương án thành file trong repo, để team review và commit cùng code</label>
+        <label class="fld"${WR.x.write?"":" hidden"}><span class="vk">Đường dẫn trong project</span><input class="inp mono" id="wr-path" value="${esc(WR.x.path)}"></label>
+        <label class="fld"><span class="vk">Chiến thuật khi thực thi</span><select class="inp" id="wr-mode">${WAR_MODES.map(([k,l,, , ,risk,word])=>`<option value="${k}"${k===WR.x.mode?" selected":""}>${esc(l)} · ${esc(word)}</option>`).join("")}</select></label>
+        <p class="wrnote">Bấm Xuất quân để nạp mệnh lệnh vào <b>Ra chiến trường</b>. Bạn vẫn là người bấm <b>Dứt</b> cuối cùng.</p>
+        <p class="warerr" id="wr-err" hidden></p>
+        <div class="wract"><button class="btn" id="wr-back">${svg("i-undo","i sm")}Quay lại duyệt</button><button class="btn btn-go" id="wr-export">${svg("i-sword","i sm")}${done?"Nạp lại vào Ra chiến trường":"Xuất quân"}</button></div>
+      </div></div>
+    <div class="wrcard"><h3>${svg("i-doc","i sm")}Phương án sẽ giao cho Claude</h3><div class="mdprev secb">${mdLite(wrMarkdown(p))}</div></div>
+  </div></div>`;
+}
+function wrMarkdown(p){
+  const out=[`# Phương án tác chiến: ${p.title}`,""]; if(p.summary) out.push("> "+p.summary,"");
+  out.push("## Ý tưởng gốc","",p.idea,""); for(const s of p.sections) out.push("## "+s.title,"",s.content,"");
+  const qs=(p.questions||[]); if(qs.length){ out.push("## Câu hỏi mở",""); for(const q of qs) out.push(`- **${q.q}** ${q.answer?.trim()?"Trả lời: "+q.answer.trim():"(chưa trả lời: dùng phương án hợp lý nhất)"}`); }
+  return out.join("\n");
+}
+function wrPayload(p){ return {id:p.id,title:p.title,summary:p.summary,sections:p.sections.map(s=>({id:s.id,content:s.content,approved:!!s.approved})),questions:(p.questions||[]).map(q=>({answer:q.answer||""}))}; }
+function wrSave(){ const p=wrPrd(); if(!p) return; clearTimeout(WR.saveT);
+  WR.saveT=setTimeout(()=>{ if(S.mode==="demo") return; wrApi("save",wrPayload(p)).catch(x=>toast("Chưa lưu được: "+x.message)); },500); }
+$("#wroom").addEventListener("input",e=>{
+  const p=wrPrd(), t=e.target;
+  if(t.id==="wr-idea"){ WR.draft.idea=t.value; return; }
+  if(t.id==="wr-ctx"){ WR.draft.context=t.value; return; }
+  if(t.id==="wr-path"){ WR.x.path=t.value; return; }
+  if(!p) return;
+  if(t.id==="wr-title"){ p.title=t.value; $("#wr-t").textContent=t.value; wrSave(); }
+  else if(t.id==="wr-sum"){ p.summary=t.value; wrSave(); }
+  else if(t.dataset.ed){ const s=p.sections.find(x=>x.id===t.dataset.ed); s.content=t.value; const was=s.approved; s.approved=false; wrSave(); if(was) wrDraw(); }
+  else if(t.dataset.q!==undefined){ p.questions[+t.dataset.q].answer=t.value; wrSave(); }
+});
+$("#wroom").addEventListener("change",e=>{ const t=e.target;
+  if(t.id==="wr-write"){ WR.x.write=t.checked; wrDraw(); } else if(t.id==="wr-mode"){ WR.x.mode=t.value; } });
+$("#wroom").addEventListener("keydown",e=>{ if(e.target.id&&e.target.id.startsWith("wr-fb-")&&e.key==="Enter"){ e.preventDefault(); $(`[data-fbsend="${e.target.id.slice(6)}"]`)?.click(); } });
+$("#wroom").addEventListener("click",async e=>{
+  const t=e.target.closest("button,a[data-jump]"); if(!t || !$("#wr-body").contains(t)) return;
+  const p=wrPrd(), err=$("#wr-err"); if(err) err.hidden=true;
+  const fail=x=>{ const el=$("#wr-err"); if(el){ el.textContent=x.message; el.hidden=false; } else toast(x.message); };
+  if(t.dataset.jump){ e.preventDefault(); document.getElementById("sec-"+t.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(t.id==="wr-go"||t.id==="wr-retry"){
+    const retry=t.id==="wr-retry", idea=retry?p.idea:WR.draft.idea.trim(), context=retry?p.context:WR.draft.context.trim(), cwd=retry?p.cwd:wrCwd();
+    if(idea.length<10) return fail(new Error("Kể thêm chút về ý tưởng cho hội đồng có cái mà họp."));
+    t.disabled=true;
+    try{ const np = S.mode==="demo" ? demoCouncil(idea,context,cwd) : await wrApi("create",{idea,context,cwd});
+      WR.prds.set(np.id,np); WR.cur=np.id; WR.toStep4=false; WR.x=null; WR.editing.clear(); if(!retry) WR.draft={idea:"",context:""}; wrDraw(); }
+    catch(x){ t.disabled=false; fail(x); }
+    return;
+  }
+  if(!p) return;
+  if(t.id==="wr-stop"){ if(S.mode==="demo"){ p.status="failed"; p.error="Hội đồng giải tán giữa chừng."; WR.demoStop=p.id; wrDraw(); return; }
+    try{ await fetch("/api/run/stop",{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify({run_id:p.run_id})}); }catch{} return; }
+  if(t.dataset.ok){ const s=p.sections.find(x=>x.id===t.dataset.ok); s.approved=!s.approved; WR.editing.delete(s.id); wrSave(); wrDraw(); return; }
+  if(t.dataset.edit){ const id=t.dataset.edit; WR.editing.has(id)?WR.editing.delete(id):WR.editing.add(id); wrDraw(); if(WR.editing.has(id)) document.getElementById("wr-ed-"+id)?.focus(); return; }
+  if(t.dataset.fb){ WR.fbOpen=t.dataset.fb; wrDraw(); document.getElementById("wr-fb-"+t.dataset.fb)?.focus(); return; }
+  if(t.dataset.fbclose){ WR.fbOpen=null; wrDraw(); return; }
+  if(t.dataset.fbsend){ const id=t.dataset.fbsend, fb=document.getElementById("wr-fb-"+id).value.trim(); if(!fb) return;
+    const s=p.sections.find(x=>x.id===id); s.revising=true; s.error=null; WR.fbOpen=null; WR.editing.delete(id); wrDraw();
+    try{ if(S.mode==="demo") demoRevise(p,id,fb); else{ clearTimeout(WR.saveT); await wrApi("save",wrPayload(p)); wrTakePrd(await wrApi("revise",{id:p.id,section_id:id,feedback:fb})); } }
+    catch(x){ s.revising=false; s.error=x.message; wrDraw(); } return; }
+  if(t.dataset.reset){ const s=p.sections.find(x=>x.id===t.dataset.reset); s.content=s.original; s.approved=false; WR.editing.delete(s.id); wrSave(); wrDraw(); return; }
+  if(t.id==="wr-allok"){ const all=p.sections.every(s=>s.approved); p.sections.forEach(s=>s.approved=!all); WR.editing.clear(); wrSave(); wrDraw(); return; }
+  if(t.id==="wr-next"){ WR.toStep4=true; wrDraw(); $("#wr-body").scrollTop=0; return; }
+  if(t.id==="wr-back"){ WR.toStep4=false; if(p.status==="exported") p.status="review"; wrDraw(); return; }
+  if(t.id==="wr-export"){
+    t.disabled=true;
+    try{
+      let res;
+      if(S.mode==="demo") res={prompt:WR.x.write?`Thực thi Phương án tác chiến trong file \`${WR.x.path}\`.\n1. Đọc kỹ toàn bộ file trước khi làm.\n2. Làm đúng phạm vi đã ghi.\n3. Đạt hết Tiêu chí nghiệm thu, chạy test liên quan.\n4. Báo cáo từng tiêu chí: đạt hay chưa, kèm bằng chứng.`:"Thực thi Phương án tác chiến dưới đây…\n\n"+wrMarkdown(p), path:WR.x.write?WR.x.path:null, prd:{...p,status:"exported",exported:{ts:Date.now()/1000,path:WR.x.write?WR.x.path:null}}};
+      else{ clearTimeout(WR.saveT); await wrApi("save",wrPayload(p)); res=await wrApi("export",{id:p.id,path:WR.x.path,write_file:WR.x.write}); }
+      wrTakePrd(res.prd); WR.toStep4=false;
+      $("#war-prompt").value=res.prompt; W.mode=WR.x.mode; try{localStorage.setItem("ccflow.mode",W.mode);}catch{} drawModes();
+      $("#war").classList.remove("collapsed"); $("#wroom").close();
+      $("#war").scrollIntoView({behavior:"smooth",block:"start"}); $("#war-prompt").focus({preventScroll:true});
+      toast(res.path?`Đã lưu ${res.path}. Xem lại mệnh lệnh rồi bấm Dứt để thực thi.`:"Mệnh lệnh đã nạp vào Ra chiến trường. Bấm Dứt để thực thi.");
+    }catch(x){ t.disabled=false; fail(x); }
+    return;
+  }
+});
+/* demo: a canned council so the whole flow can be tried without a server */
+function demoCouncil(idea,context,cwd){
+  const id=Array.from({length:12},()=>"0123456789abcdef"[Math.floor(Math.random()*16)]).join(""), run="sim"+id.slice(0,6), now=Date.now()/1000;
+  const p={id,status:"meeting",idea,context,cwd,created:now,updated:now,title:"Hội đồng đang họp…",summary:"",council:[],sections:[],questions:[],run_id:run};
+  applyRun({run_id:run,kind:"start",run:{run_id:run,purpose:"council",prompt:idea,cwd,mode:"dontAsk",status:"running",started:now,text:"",tools:[]}});
+  const steps=[["Read","README.md"],["Glob","src/**/*.ts"],["Read","src/booking/flow.ts"],["Grep","createBooking"],["Read","prisma/schema.prisma"]];
+  steps.forEach(([n,b],i)=>setTimeout(()=>{ if(WR.demoStop===id) return; applyRun({run_id:run,kind:"tool",tool:{id:run+i,name:n,brief:b,status:"running"}}); setTimeout(()=>applyRun({run_id:run,kind:"tool_done",id:run+i,status:"done"}),700); },600+i*900));
+  setTimeout(()=>{
+    if(WR.demoStop===id) return;
+    const S2=[["goal","Mục tiêu & vấn đề",`Khách đang phải nhắn tin để giữ chỗ workshop, admin ghi tay vào sheet nên hay **overbook**.\n\nMục tiêu: ${idea.slice(0,160)}`],
+      ["users","Người dùng & bối cảnh","- **Khách**: đặt chỗ trên mobile, thường trong giờ nghỉ trưa\n- **Admin**: quản lý workshop và danh sách người tham gia trên desktop"],
+      ["scope","Phạm vi: làm / không làm","**Làm**\n- Danh sách workshop sắp tới, đặt chỗ, huỷ chỗ\n- Email xác nhận\n\n**Không làm**\n- Thanh toán online (giai đoạn sau)\n- Waitlist"],
+      ["stories","User stories","1. Là khách, tôi muốn thấy workshop còn chỗ để đặt nhanh\n2. Là khách, tôi muốn huỷ chỗ trước 24 giờ\n3. Là admin, tôi muốn xuất danh sách người tham gia"],
+      ["functional","Yêu cầu chức năng","- Mỗi workshop có `capacity`, không cho đặt khi đã đầy\n- Một khách chỉ giữ 1 chỗ mỗi workshop\n- Gửi email xác nhận trong 1 phút"],
+      ["nonfunctional","Yêu cầu phi chức năng","- Đặt chỗ phải chống race condition (transaction + unique index)\n- Trang danh sách tải dưới 1 giây trên 4G"],
+      ["tech","Thiết kế kỹ thuật đề xuất","- Thêm bảng `Workshop`, `WorkshopBooking` trong `prisma/schema.prisma`\n- Mở rộng `src/booking/flow.ts` với `bookWorkshop()`\n- API: `POST /api/workshops/:id/book`, `DELETE /api/workshops/:id/book`"],
+      ["acceptance","Tiêu chí nghiệm thu","- [ ] Không thể đặt quá `capacity` khi có 50 request đồng thời\n- [ ] Huỷ trước 24 giờ thì trả chỗ\n- [ ] Email xác nhận gửi kèm lịch .ics\n- [ ] Có test e2e cho luồng đặt và huỷ"],
+      ["risks","Rủi ro","- Overbook do race condition: khoá dòng bằng `SELECT … FOR UPDATE`\n- Email vào spam: cấu hình SPF/DKIM"],
+      ["plan","Kế hoạch triển khai","1. Migration database\n2. API đặt và huỷ\n3. UI danh sách và đặt chỗ\n4. Email xác nhận\n5. Test e2e"]];
+    Object.assign(p,{status:"review",title:"Đặt chỗ workshop trong booking flow",summary:"Cho khách tự đặt và huỷ chỗ workshop có giới hạn số lượng, nhận email xác nhận; admin xem danh sách người tham gia.",
+      council:[{role:"Quân sư",note:"Làm đặt/huỷ trước, thanh toán để sau."},{role:"Tướng kỹ thuật",note:"Phải chống overbook ngay ở tầng database."},{role:"Trinh sát",note:"Cần test 50 request đồng thời."},{role:"Hoạ sĩ",note:"Nút đặt chỗ hiện số chỗ còn lại."}],
+      sections:S2.map(([sid,title,content])=>({id:sid,title,content,original:content,approved:false,revisions:[]})),
+      questions:[{q:"Có cho đặt nhiều hơn 1 chỗ mỗi lần không?",answer:""},{q:"Hạn huỷ là 24 giờ hay 48 giờ?",answer:""}],updated:Date.now()/1000});
+    applyRun({run_id:run,kind:"end",run:{run_id:run,purpose:"council",status:"done",ended:Date.now()/1000}});
+    wrTakePrd(p);
+  },600+steps.length*900+800);
+  return p;
+}
+function demoRevise(p,id,fb){
+  setTimeout(()=>{ const s=p.sections.find(x=>x.id===id); s.revisions.push({ts:Date.now()/1000,feedback:fb,before:s.content,note:"Đã thêm theo góp ý: "+fb.slice(0,60)});
+    s.content=s.content+`\n\n**Theo góp ý của chỉ huy:** ${fb}`; s.revising=false; s.approved=false; wrTakePrd(p); },2200);
+}
+
 /* ================= detail dialog ================= */
 function findNode(key){ for(const ss of S.sessions.values()){ const n=ss.nodes.get(key); if(n) return n; } }
 function openDetail(key){
@@ -1940,9 +2275,10 @@ function connect(){
   es = new EventSource("/api/stream");
   es.addEventListener("snapshot", e=>{ opened=true; stopDemo(true); resetState(); JSON.parse(e.data).forEach(ingest); setConn("live"); render(); });
   const takeUsage = u=>{ S.usage=u; if(u && u.session_id && u.workspace) S.ws[u.session_id]=u.workspace; };
-  es.onmessage = e=>{ const ev=JSON.parse(e.data); if(ev.hook_event_name==="__run__"){ applyRun(ev); return; } if(ev.hook_event_name==="__usage__") takeUsage(ev.usage); else ingest(ev); render(); };
+  es.addEventListener("prds", e=>{ for(const p of JSON.parse(e.data)) WR.prds.set(p.id,p); if($("#wroom").open) wrDraw(); });
+  es.onmessage = e=>{ const ev=JSON.parse(e.data); if(ev.hook_event_name==="__prd__"){ if(ev.prd) wrTakePrd(ev.prd); else if(ev.error) toast(ev.error); return; } if(ev.hook_event_name==="__run__"){ applyRun(ev); return; } if(ev.hook_event_name==="__usage__") takeUsage(ev.usage); else ingest(ev); render(); };
   es.addEventListener("runs", e=>{ const j=JSON.parse(e.data); W.cfg={enabled:j.enabled,claude:j.claude,modes:j.modes}; W.runs=new Map(j.runs.map(r=>[r.run_id,r]));
-    if(!W.sel && j.runs.length) W.sel=j.runs[j.runs.length-1].run_id; if(!W.cfg.modes.includes(W.mode)) W.mode="plan"; drawModes(); drawWar(); });
+    { const own=j.runs.filter(isWarRun); if(!W.sel && own.length) W.sel=own[own.length-1].run_id; } if(!W.cfg.modes.includes(W.mode)) W.mode="plan"; drawModes(); drawWar(); });
   es.addEventListener("account", e=>{ S.account=JSON.parse(e.data); render(); });
   es.addEventListener("usage", e=>{ takeUsage(JSON.parse(e.data)); render(); });
   es.onerror = ()=>{ if(!opened){ es.close(); es=null; startDemo(true); } else setConn("off"); };

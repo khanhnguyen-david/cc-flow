@@ -26,6 +26,7 @@ from pathlib import Path
 
 from runner import MODES, Runs, claude_bin
 import arsenal
+import prd
 
 HOST = os.environ.get("CCFLOW_HOST", "127.0.0.1")
 PORT = int(os.environ.get("CCFLOW_PORT", "7777"))
@@ -256,6 +257,28 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, json.JSONDecodeError, OSError) as e:
                 return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
             return self._send(200, json.dumps(out, ensure_ascii=False).encode())
+        if self.path.startswith("/api/prd/"):
+            action = self.path.rsplit("/", 1)[1]
+            if action not in ("create", "save", "revise", "export"):
+                return self._send(404, b'{"error":"not found"}')
+            err = self._run_guard() if action in ("create", "revise") else self._local_guard()
+            if err:
+                return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
+            try:
+                b = self._json_body()
+                if action == "create":
+                    out = prd.create(RUNS, HUB.broadcast, b.get("idea", ""), b.get("context", ""), b.get("cwd", ""))
+                elif action == "save":
+                    out = prd.save(b)
+                    HUB.broadcast({"hook_event_name": "__prd__", "prd": out, "ts": time.time()})
+                elif action == "revise":
+                    out = prd.revise(RUNS, HUB.broadcast, str(b.get("id", "")), str(b.get("section_id", "")), b.get("feedback", ""))
+                else:
+                    out = prd.export(str(b.get("id", "")), b.get("path"), bool(b.get("write_file", True)), bool(b.get("overwrite")))
+                    HUB.broadcast({"hook_event_name": "__prd__", "prd": out["prd"], "ts": time.time()})
+            except (ValueError, json.JSONDecodeError, OSError) as e:
+                return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
+            return self._send(200, json.dumps(out, ensure_ascii=False).encode())
         if self.path in ("/api/arsenal/install", "/api/arsenal/remove"):
             err = None if ARSENAL_ENABLED else "Kho mìn đang tắt (CCFLOW_ENABLE_ARSENAL=0)."
             err = err or self._local_guard()
@@ -325,6 +348,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b"event: runs\ndata: " + json.dumps(
                 {"runs": RUNS.snapshot(), "enabled": RUN_ENABLED, "claude": bool(claude_bin()), "modes": sorted(MODES)},
                 ensure_ascii=False).encode() + b"\n\n")
+            self.wfile.write(b"event: prds\ndata: " + json.dumps(prd.all_prds(), ensure_ascii=False).encode() + b"\n\n")
             if HUB.usage:
                 self.wfile.write(b"event: usage\ndata: " + json.dumps(HUB.usage, ensure_ascii=False).encode() + b"\n\n")
             self.wfile.flush()

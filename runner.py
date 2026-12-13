@@ -44,6 +44,7 @@ class Runs:
         self.publish = publish          # callable(dict) -> None, broadcasts to SSE clients
         self.runs: dict[str, dict] = {}  # run_id -> public state
         self.procs: dict[str, subprocess.Popen] = {}
+        self.on_end: dict = {}  # run_id -> callback(final_state), e.g. parse a PRD when the council is done
         self.lock = threading.Lock()
 
     # ---------- public API ----------
@@ -51,7 +52,8 @@ class Runs:
         with self.lock:
             return [dict(r) for r in self.runs.values()]
 
-    def start(self, prompt: str, cwd: str, mode: str, resume: str | None, model: str | None) -> dict:
+    def start(self, prompt: str, cwd: str, mode: str, resume: str | None, model: str | None,
+              append_system_prompt: str | None = None, purpose: str = "run", on_end=None) -> dict:
         exe = claude_bin()
         if not exe:
             raise ValueError("Không tìm thấy lệnh `claude` trong PATH. Đặt CCFLOW_CLAUDE_BIN=/đường/dẫn/claude.")
@@ -75,9 +77,11 @@ class Runs:
             args += ["--resume", str(resume)[:100]]
         if model:
             args += ["--model", str(model)[:60]]
+        if append_system_prompt:
+            args += ["--append-system-prompt", append_system_prompt]
 
         run_id = uuid.uuid4().hex[:12]
-        state = {"run_id": run_id, "prompt": prompt, "cwd": str(path), "mode": mode, "resume": resume,
+        state = {"run_id": run_id, "purpose": purpose, "prompt": prompt, "cwd": str(path), "mode": mode, "resume": resume,
                  "status": "running", "started": time.time(), "ended": None, "session_id": resume, "model": None,
                  "text": "", "tools": [], "result": None}
         with self.lock:
@@ -91,6 +95,8 @@ class Runs:
                                 stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
                                 start_new_session=True)
         self.procs[run_id] = proc
+        if on_end:
+            self.on_end[run_id] = on_end
         try:
             proc.stdin.write(prompt)
             proc.stdin.close()
@@ -215,3 +221,9 @@ class Runs:
                      stderr="\n".join(stderr_tail[-8:]) if status == "error" else "")
             final = dict(r)
         self._emit(run_id, "end", run=final)
+        cb = self.on_end.pop(run_id, None)
+        if cb:
+            try:
+                cb(final)
+            except Exception as e:  # never let a parser bug kill the pump thread silently
+                self.publish({"hook_event_name": "__prd__", "error": f"Lỗi xử lý kết quả: {e}", "ts": time.time()})
