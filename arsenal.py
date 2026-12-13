@@ -169,6 +169,7 @@ def inventory(project: str | None) -> dict:
                 nm = fm.get("name") or d.name
                 skills.append({"kind": "skill", "name": f"{plugin.split('@')[0]}:{nm}" if plugin else nm,
                                "description": fm.get("description", ""), "scope": scope, "where": _short(d),
+                               "invocable": str(fm.get("user-invocable", "true")).lower() != "false",
                                "plugin": plugin, "removable": scope in ("user", "project")})
 
     def add_agent_dir(base: Path, scope: str, plugin: str | None = None):
@@ -351,6 +352,41 @@ def remove(body: dict) -> dict:
         shutil.move(str(where), str(dest))
         return {"ok": True, "trash": _short(dest)}
     raise ValueError("Loại không hợp lệ.")
+
+
+def git_info(cwd: str | None) -> dict:
+    """Branch ("chiến hào") of a folder: name, dirty file count, ahead/behind its upstream."""
+    path = Path(os.path.expanduser(cwd or "")).resolve()
+    if not cwd or not path.is_dir():
+        return {"repo": False, "error": "Thư mục không tồn tại"}
+    git = shutil.which("git")
+    if not git:
+        return {"repo": False, "error": "Không có lệnh git"}
+
+    def run(*a):
+        r = subprocess.run([git, "-C", str(path), *a], capture_output=True, text=True, timeout=3)
+        return r.returncode, r.stdout.strip()
+    try:
+        code, branch = run("rev-parse", "--abbrev-ref", "HEAD")
+        if code != 0:
+            return {"repo": False}
+        out = {"repo": True, "branch": branch, "detached": branch == "HEAD"}
+        if out["detached"]:
+            out["branch"] = run("rev-parse", "--short", "HEAD")[1]
+        _, top = run("rev-parse", "--show-toplevel")
+        out["root"] = _short(top)
+        _, st = run("status", "--porcelain")
+        out["dirty"] = len([l for l in st.splitlines() if l.strip()])
+        code, up = run("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
+        if code == 0:
+            out["upstream"] = up
+            code, lr = run("rev-list", "--left-right", "--count", "@{u}...HEAD")
+            if code == 0 and lr:
+                behind, ahead = (int(x) for x in lr.split()[:2])
+                out.update(ahead=ahead, behind=behind)
+        return out
+    except (subprocess.TimeoutExpired, OSError):
+        return {"repo": False, "error": "git không phản hồi"}
 
 
 def _lines(v) -> list[str]:

@@ -281,6 +281,13 @@ class Handler(BaseHTTPRequestHandler):
             with HUB.lock:
                 body = json.dumps(HUB.events, ensure_ascii=False).encode()
             return self._send(200, body)
+        if self.path == "/api/git":
+            err = self._local_guard(need_json=False)
+            if err:
+                return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
+            from urllib.parse import parse_qs
+            cwd = (parse_qs(self.query).get("cwd") or [None])[0]
+            return self._send(200, json.dumps(arsenal.git_info(cwd), ensure_ascii=False).encode())
         if self.path == "/api/arsenal":
             err = None if ARSENAL_ENABLED else "Kho mìn đang tắt (CCFLOW_ENABLE_ARSENAL=0)."
             err = err or self._local_guard(need_json=False)

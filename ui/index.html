@@ -391,8 +391,27 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .inp:focus{outline:none;border-color:var(--agent);box-shadow:3px 3px 0 var(--agent)}
 .ta{resize:vertical;min-height:96px;max-height:50vh}
 #war-modes .segb{min-height:44px;font-size:12.5px}
-.whint{flex-basis:100%;font-size:12.5px;color:var(--muted);text-align:right;margin-top:-4px}
-@media(max-width:699px){.whint{text-align:left}}
+.wsub{flex-basis:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:-2px}
+.whint{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+@media(max-width:699px){.whint{margin-left:0;text-align:left}}
+.trench{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:34px}
+.trench:empty{display:none}
+.tr-main{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--surface-2);border:var(--bw) solid var(--mcp);box-shadow:3px 3px 0 var(--hard);font:600 13px var(--f-mono);max-width:100%}
+.tr-main .vk{color:var(--mcp)}
+.tr-main b{font:700 14px var(--f-mono);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46ch}
+.tr-main.none{border-color:var(--line);box-shadow:none;color:var(--muted)}
+.trench .chip.dirty{color:var(--warn)} .trench .chip.clean{color:var(--ok)} .trench .chip.sync{color:var(--tool)}
+.kbd{display:inline-block;padding:1px 6px;border-radius:6px;border:1.5px solid var(--line);font:700 11px var(--f-mono);color:var(--ink);text-transform:none;letter-spacing:0}
+.acwrap{position:relative}
+.acpop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;max-height:320px;overflow:auto;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--skill);padding:6px;animation:pop .14s var(--ease) both}
+.aco{display:flex;align-items:center;gap:10px;min-height:46px;padding:7px 10px;border-radius:10px;border:var(--bw) solid transparent;cursor:pointer}
+.aco.act{background:var(--skill);color:var(--on-accent);border-color:var(--hard)}
+.aco .an{font:700 14px var(--f-mono);white-space:nowrap}
+.aco .an mark{background:none;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.aco .ad{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aco.act .ad{color:inherit;opacity:.75}
+.aco .sbadge{font-size:9.5px;padding:3px 6px}
+.achint{display:flex;justify-content:space-between;gap:8px;padding:6px 10px 2px;font:600 11px var(--f-mono);color:var(--muted);border-top:1.5px dashed var(--line);margin-top:4px}
 .warfoot{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13.5px;color:var(--muted);cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--agent)}
@@ -583,10 +602,12 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
             <datalist id="war-cwds"></datalist></label>
           <div class="fld"><span class="vk" id="war-mode-l">Chiến thuật</span>
             <div class="seg" role="radiogroup" aria-labelledby="war-mode-l" id="war-modes"></div></div>
-          <span class="whint" id="war-hint"></span>
+          <div class="wsub"><span id="war-git" class="trench" aria-live="polite"></span><span class="whint" id="war-hint"></span></div>
         </div>
-        <label class="fld"><span class="vk">Mệnh lệnh</span>
-          <textarea id="war-prompt" class="inp ta" rows="3" placeholder="Ra lệnh cho Claude Code… (⌘/Ctrl + Enter để Dứt)" required></textarea></label>
+        <div class="fld acwrap"><label class="vk" for="war-prompt">Mệnh lệnh <span class="kbd">/</span> gọi skill · <span class="kbd">Tab</span> để chọn</label>
+          <textarea id="war-prompt" class="inp ta" rows="3" placeholder="Ra lệnh cho Claude Code… gõ / để gọi skill (⌘/Ctrl + Enter để Dứt)" required
+            role="combobox" aria-autocomplete="list" aria-controls="ac-pop" aria-expanded="false"></textarea>
+          <div id="ac-pop" class="acpop" role="listbox" aria-label="Skill khả dụng" hidden></div></div>
         <div class="warfoot">
           <label class="chk"><input type="checkbox" id="war-resume"><span id="war-resume-l">Đánh tiếp session đang xem</span></label>
           <span class="spacer"></span>
@@ -1373,7 +1394,7 @@ function applyRun(ev){
     case "result": if(r){ r.result=ev.result; r.session_id=ev.result.session_id||r.session_id; if(!r.text && ev.result.result) r.text=ev.result.result; } break;
     case "stopping": if(r) r.stopping=true; break;
     case "retry": if(r) r.retry=ev; break;
-    case "end": W.runs.set(ev.run_id, {...(r||{}), ...ev.run, text: (ev.run.text||r?.text||"")}); break;
+    case "end": W.runs.set(ev.run_id, {...(r||{}), ...ev.run, text: (ev.run.text||r?.text||"")}); setTimeout(()=>loadGit(true),300); break;
   }
   drawWar();
 }
@@ -1402,7 +1423,7 @@ function drawWar(){
   const plist=projects();
   $("#war-cwds").innerHTML = plist.map(P=>`<option value="${esc(P.path)}">${esc(P.name)}</option>`).join("");
   const inp=$("#war-cwd");
-  if(!inp.value && document.activeElement!==inp){ const ss=S.sessions.get(S.current); const P = ss ? projKey(ss) : plist[0]?.path; if(P && P[0]!=="(") inp.value=P; }
+  if(!inp.value && document.activeElement!==inp){ const ss=S.sessions.get(S.current); const P = ss ? projKey(ss) : plist[0]?.path; if(P && P[0]!=="("){ inp.value=P; warCwdChanged(); } }
   const rs=warSessionForCwd(), cb=$("#war-resume");
   cb.disabled=!rs; if(!rs) cb.checked=false;
   cb.parentElement.classList.toggle("off",!rs);
@@ -1463,7 +1484,86 @@ async function sendWar(e){
 }
 $("#war-form").addEventListener("submit",sendWar);
 $("#war-prompt").addEventListener("keydown",e=>{ if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); $("#war-form").requestSubmit(); } });
-$("#war-cwd").addEventListener("input",drawWar);
+$("#war-cwd").addEventListener("input",()=>{ drawWar(); warCwdChanged(); });
+
+/* ---------- Chiến hào: git branch of the battlefield folder ---------- */
+const GIT={cwd:null, info:null};
+async function loadGit(force){
+  const cwd=$("#war-cwd").value.trim(), el=$("#war-git");
+  if(!cwd){ el.innerHTML=""; return; }
+  if(!force && GIT.cwd===cwd && GIT.info) return drawGit();
+  GIT.cwd=cwd;
+  if(S.mode==="demo"){ GIT.info={repo:true,branch:/data-lab/.test(cwd)?"main":/yacht/.test(cwd)?"fix/timezone-itinerary":"feature/workshop-booking",dirty:/data-lab/.test(cwd)?0:3,upstream:"origin",ahead:2,behind:0}; return drawGit(); }
+  try{ const r=await fetch("/api/git?cwd="+encodeURIComponent(cwd),{headers:{"X-CCFlow":"1"}}); GIT.info=await r.json(); }
+  catch{ GIT.info={repo:false,error:"không hỏi được server"}; }
+  if(GIT.cwd===cwd) drawGit();
+}
+function drawGit(){
+  const g=GIT.info||{}, el=$("#war-git");
+  if(!g.repo){ el.innerHTML=`<span class="tr-main none">${svg("i-git","i sm")}<span class="vk">Chiến hào</span> không có${g.error?` · ${esc(g.error)}`:" (không phải git repo)"}</span>`; return; }
+  const chips=[];
+  chips.push(g.dirty?`<span class="chip dirty" title="File đã sửa hoặc chưa track">${g.dirty} file chưa commit</span>`:`<span class="chip clean">sạch sẽ</span>`);
+  if(g.upstream) chips.push(`<span class="chip sync" title="So với ${esc(g.upstream)}">↑${g.ahead||0} ↓${g.behind||0}</span>`);
+  else chips.push(`<span class="chip mu">chưa có upstream</span>`);
+  el.innerHTML=`<span class="tr-main" title="${esc(g.root||"")}">${svg("i-git","i sm")}<span class="vk">Chiến hào</span><b>${esc(g.branch)}</b>${g.detached?`<span class="chip dirty">detached</span>`:""}</span>${chips.join("")}`;
+}
+let cwdT; function warCwdChanged(){ clearTimeout(cwdT); cwdT=setTimeout(()=>{ loadGit(); loadSkills(); },400); }
+
+/* ---------- slash autocomplete: available skills for this project ---------- */
+const AC={items:[], cwd:null, list:[], idx:0, open:false};
+const BUILTIN_CMDS=[["model","Đổi model, ví dụ /model sonnet"],["effort","Đổi mức effort, ví dụ /effort high"],["config","Đổi setting: /config key=value"],["output-style","Đổi output style"],["mcp","Xem trạng thái MCP server"],["fast","Bật/tắt fast mode"]];
+async function loadSkills(){
+  const cwd=$("#war-cwd").value.trim();
+  if(AC.cwd===cwd && AC.items.length) return;
+  AC.cwd=cwd;
+  let skills=[];
+  try{
+    if(S.mode==="demo") skills=demoInventory().skills;
+    else{ const r=await fetch("/api/arsenal"+(cwd?"?project="+encodeURIComponent(cwd):""),{headers:{"X-CCFlow":"1"}}); if(r.ok) skills=(await r.json()).skills||[]; }
+  }catch{}
+  if(AC.cwd!==cwd) return;
+  AC.items=[...skills.filter(s=>!s.shadowed_by && s.invocable!==false).map(s=>({name:s.name,desc:s.description||"",scope:s.scope,legacy:s.legacy})),
+            ...BUILTIN_CMDS.map(([n,d])=>({name:n,desc:d,scope:"builtin"}))];
+  acUpdate();
+}
+function acTok(){ const ta=$("#war-prompt"); const m=/^\/([^\s]*)$/.exec(ta.value.slice(0,ta.selectionStart)); return m ? m[1].toLowerCase() : null; }
+function acRank(n,q){ n=n.toLowerCase(); if(!q) return 1; if(n.startsWith(q)) return 0; const tail=n.split(":").pop(); if(tail.startsWith(q)) return 1; return n.includes(q) ? 2 : 9; }
+function acUpdate(){
+  const q=acTok(); if(q===null || document.activeElement!==$("#war-prompt")) return acClose();
+  AC.list=AC.items.map(it=>[acRank(it.name,q),it]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0] || (a[1].scope==="builtin")-(b[1].scope==="builtin") || a[1].name.localeCompare(b[1].name)).slice(0,8).map(x=>x[1]);
+  if(AC.idx>=AC.list.length) AC.idx=0;
+  const pop=$("#ac-pop"), ta=$("#war-prompt");
+  if(!AC.items.length){ pop.innerHTML=`<div class="achint" style="border:0">Đang rà skill…</div>`; }
+  else if(!AC.list.length){ pop.innerHTML=`<div class="achint" style="border:0">Không có skill nào khớp “/${esc(q)}”</div>`; }
+  else{
+    const hl=n=>{ const i=n.toLowerCase().indexOf(q); return !q||i<0 ? esc(n) : esc(n.slice(0,i))+"<mark>"+esc(n.slice(i,i+q.length))+"</mark>"+esc(n.slice(i+q.length)); };
+    pop.innerHTML = AC.list.map((it,i)=>`<div class="aco${i===AC.idx?" act":""}" role="option" id="aco-${i}" aria-selected="${i===AC.idx}" data-ac="${i}">
+        <span class="an">/${hl(it.name)}</span><span class="ad">${esc(it.desc)}</span><span class="sbadge sc-${it.scope}">${esc(it.scope==="builtin"?"lệnh":SCOPE_VI[it.scope]||it.scope)}</span></div>`).join("")
+      + `<div class="achint"><span>↑↓ chọn · Tab/Enter điền · Esc đóng</span><span>${AC.items.length-BUILTIN_CMDS.length} skill khả dụng</span></div>`;
+  }
+  pop.hidden=false; AC.open=true; ta.setAttribute("aria-expanded","true"); ta.setAttribute("aria-activedescendant", AC.list.length?"aco-"+AC.idx:"");
+  $("#aco-"+AC.idx)?.scrollIntoView({block:"nearest"});
+}
+function acClose(){ AC.open=false; $("#ac-pop").hidden=true; const ta=$("#war-prompt"); ta.setAttribute("aria-expanded","false"); ta.removeAttribute("aria-activedescendant"); }
+function acPick(i){
+  const it=AC.list[i]; if(!it) return;
+  const ta=$("#war-prompt"), after=ta.value.slice(ta.selectionStart).replace(/^\S*/,"").replace(/^ /,"");
+  ta.value="/"+it.name+" "+after; const pos=it.name.length+2; ta.setSelectionRange(pos,pos); ta.focus(); acClose();
+}
+$("#war-prompt").addEventListener("input",acUpdate);
+$("#war-prompt").addEventListener("click",acUpdate);
+$("#war-prompt").addEventListener("focus",()=>{ loadSkills(); acUpdate(); });
+$("#war-prompt").addEventListener("blur",()=>setTimeout(acClose,120));
+$("#war-prompt").addEventListener("keydown",e=>{
+  if(!AC.open) return;
+  const n=AC.list.length;
+  if(e.key==="ArrowDown"&&n){ AC.idx=(AC.idx+1)%n; acUpdate(); e.preventDefault(); }
+  else if(e.key==="ArrowUp"&&n){ AC.idx=(AC.idx-1+n)%n; acUpdate(); e.preventDefault(); }
+  else if((e.key==="Tab"||(e.key==="Enter"&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey))&&n){ acPick(AC.idx); e.preventDefault(); e.stopImmediatePropagation(); }
+  else if(e.key==="Escape"){ acClose(); e.preventDefault(); e.stopPropagation(); }
+  else if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) setTimeout(acUpdate,0);
+});
+$("#ac-pop").addEventListener("mousedown",e=>{ e.preventDefault(); const o=e.target.closest("[data-ac]"); if(o) acPick(+o.dataset.ac); });
 $("#war-tg").addEventListener("click",()=>{ const w=$("#war"), c=!w.classList.contains("collapsed"); w.classList.toggle("collapsed",c);
   $("#war-tg").setAttribute("aria-expanded",!c); $("#war-tg").lastChild.textContent = c?"Mở ra":"Thu gọn"; });
 document.addEventListener("click",e=>{
