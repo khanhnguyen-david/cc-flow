@@ -383,21 +383,53 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .warh .subtoggle{margin:0}
 .war.collapsed #war-body{display:none}
 .warf{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s3)}
-.warrow{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:flex-end}
+.warrow{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:flex-start}
 .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
 .fld.grow{flex:1 1 260px}
 .inp{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:var(--bw) solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--f-body);transition:border-color .15s,box-shadow .15s}
 .inp.mono{font:500 14px var(--f-mono)}
 .inp:focus{outline:none;border-color:var(--agent);box-shadow:3px 3px 0 var(--agent)}
 .ta{resize:vertical;min-height:96px;max-height:50vh}
-#war-modes .segb{min-height:44px;font-size:12.5px}
-.wsub{flex-basis:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:-2px}
-.whint{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
-@media(max-width:699px){.whint{margin-left:0;text-align:left}}
-.trench{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:34px}
+/* tactic picker: buttons + fixed-size explainer card, so nothing below ever moves */
+.tfld{flex:0 1 auto;width:min(100%,460px)}
+.tseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.tseg .segb{flex-direction:column;justify-content:center;gap:3px;min-height:58px;padding:6px 4px;font-size:12.5px;position:relative;overflow:hidden;transition:background .2s,color .2s}
+.tseg .segb svg{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.tseg .segb:hover svg{transform:scale(1.2) rotate(-8deg)}
+.tseg .segb[aria-pressed="true"]{background:var(--mc);color:var(--on-accent)}
+.tseg .segb[aria-pressed="true"] svg{transform:scale(1.15)}
+.tcard{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;height:86px;margin-top:10px;padding:10px 12px;
+  border-radius:14px;border:var(--bw) solid var(--mc,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 16%,transparent),transparent 65%),var(--surface-2);
+  box-shadow:4px 4px 0 var(--hard);overflow:hidden;transition:border-color .25s,background .25s}
+.tcard::after{content:"";position:absolute;top:-10px;left:-30%;width:30%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg);opacity:0}
+.tcard.swap::after{animation:sweep .7s ease-out}
+.tcard .ti{grid-row:1/3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--mc);color:var(--on-accent);border:var(--bw) solid var(--hard);box-shadow:2px 2px 0 var(--hard)}
+.tcard .tt{display:flex;align-items:center;gap:8px;min-width:0}
+.tcard .tt b{font:700 15px/1.2 var(--f-head);white-space:nowrap}
+.tcard .td{font-size:12.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.7em}
+.risk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none}
+.risk small{font:700 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mc)}
+.risk i{display:block;width:7px;border-radius:2px;background:var(--surface-3);border:1px solid var(--hard)}
+.risk i:nth-child(1){height:6px}.risk i:nth-child(2){height:9px}.risk i:nth-child(3){height:12px}.risk i:nth-child(4){height:15px}
+.risk i.on{background:var(--mc)}
+.risk .bars{display:inline-flex;align-items:flex-end;gap:2px;height:15px}
+.tcard.swap .ti{animation:tiPop .45s cubic-bezier(.3,1.8,.5,1)}
+.tcard.swap .tt,.tcard.swap .td{animation:tIn .32s var(--ease) both}
+.tcard.swap .td{animation-delay:.05s}
+.tcard.swap .risk i.on{animation:barUp .4s cubic-bezier(.3,1.6,.5,1) both}
+.tcard.swap .risk i.on:nth-child(2){animation-delay:.06s}.tcard.swap .risk i.on:nth-child(3){animation-delay:.12s}.tcard.swap .risk i.on:nth-child(4){animation-delay:.18s}
+.tcard.m-auto .ti{animation:none}
+.tcard.m-auto.swap .ti{animation:tiPop .45s cubic-bezier(.3,1.8,.5,1),buzz .3s .45s 2}
+@keyframes tIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tiPop{0%{transform:scale(.4) rotate(-25deg)}100%{transform:none}}
+@keyframes barUp{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+@keyframes sweep{from{left:-30%;opacity:1}to{left:120%;opacity:1}}
+@keyframes buzz{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media(max-width:699px){.tfld{width:100%}}
+.trench{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:34px;margin-top:4px}
 .trench:empty{display:none}
 .tr-main{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--surface-2);border:var(--bw) solid var(--mcp);box-shadow:3px 3px 0 var(--hard);font:600 13px var(--f-mono);max-width:100%}
-.tr-main .vk{color:var(--mcp)}
+.tr-main .vk{color:var(--mcp);white-space:nowrap}
 .tr-main b{font:700 14px var(--f-mono);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46ch}
 .tr-main.none{border-color:var(--line);box-shadow:none;color:var(--muted)}
 .trench .chip.dirty{color:var(--warn)} .trench .chip.clean{color:var(--ok)} .trench .chip.sync{color:var(--tool)}
@@ -567,6 +599,8 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -627,12 +661,13 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
     <div id="war-body">
       <form id="war-form" class="warf" autocomplete="off">
         <div class="warrow">
-          <label class="fld grow"><span class="vk">Chiến trường</span>
+          <div class="fld grow"><label class="vk" for="war-cwd">Chiến trường</label>
             <input id="war-cwd" class="inp mono" list="war-cwds" placeholder="~/work/my-project" spellcheck="false" required>
-            <datalist id="war-cwds"></datalist></label>
-          <div class="fld"><span class="vk" id="war-mode-l">Chiến thuật</span>
-            <div class="seg" role="radiogroup" aria-labelledby="war-mode-l" id="war-modes"></div></div>
-          <div class="wsub"><span id="war-git" class="trench" aria-live="polite"></span><span class="whint" id="war-hint"></span></div>
+            <datalist id="war-cwds"></datalist>
+            <span id="war-git" class="trench" aria-live="polite"></span></div>
+          <div class="fld tfld"><span class="vk" id="war-mode-l">Chiến thuật</span>
+            <div class="seg tseg" role="radiogroup" aria-labelledby="war-mode-l" id="war-modes"></div>
+            <div class="tcard" id="war-hint" aria-live="polite"></div></div>
         </div>
         <div class="fld acwrap"><label class="vk" for="war-prompt">Mệnh lệnh <span class="kbd">/</span> gọi skill · <span class="kbd">Tab</span> để chọn</label>
           <textarea id="war-prompt" class="inp ta" rows="3" placeholder="Ra lệnh cho Claude Code… gõ / để gọi skill (⌘/Ctrl + Enter để Dứt)" required
@@ -1395,7 +1430,12 @@ let sideKey="";
 function drawSide(){ const k=JSON.stringify([S.account,S.usage]); if(k===sideKey) return; sideKey=k; drawAccount(); drawQuota(); }
 
 /* ================= Ra chiến trường (headless runs) ================= */
-const WAR_MODES=[["plan","Trinh sát","Chỉ đọc code và lên kế hoạch, không sửa gì"],["acceptEdits","Sửa file","Được sửa file và chạy lệnh file cơ bản"],["auto","Auto","Bộ phân loại tự duyệt từng thao tác"],["dontAsk","Chỉ đọc","Chặn mọi thao tác cần xin quyền"]];
+// [key, label, short description (tooltip), icon, colour, risk 0-4, risk word, explainer]
+const WAR_MODES=[
+  ["plan","Trinh sát","Chỉ đọc code và lên kế hoạch, không sửa gì","i-eye","var(--mcp)",1,"an toàn","Đi do thám: đọc code, lên kế hoạch. Không đụng vào file nào."],
+  ["acceptEdits","Sửa file","Được sửa file và chạy lệnh file cơ bản","i-pen","var(--skill)",2,"vừa phải","Xông vào sửa file, tạo thư mục. Lệnh shell lạ vẫn bị chặn ở cổng."],
+  ["auto","Auto","Bộ phân loại tự duyệt từng thao tác","i-skill","var(--warn)",3,"liều","Thả Claude tự quyết, có bộ phân loại duyệt từng bước. Nhanh, ít kiểm soát."],
+  ["dontAsk","Chỉ đọc","Chặn mọi thao tác cần xin quyền","i-lock","var(--tool)",0,"an toàn tuyệt đối","Khoá chặt cửa hầm: chặn mọi thao tác cần xin quyền."]];
 const W={runs:new Map(), sel:null, cfg:{enabled:true, claude:true, modes:WAR_MODES.map(m=>m[0])}, mode:"plan", t0:0};
 try{ W.mode = localStorage.getItem("ccflow.mode") || "plan"; }catch{}
 function mdLite(src){
@@ -1441,9 +1481,16 @@ function warStatus(){
   el.lastElementChild.textContent = S.mode==="demo" ? "mô phỏng" : !W.cfg.enabled ? "đang tắt" : !W.cfg.claude ? "thiếu lệnh claude" : run ? "đang đánh" : "sẵn sàng";
 }
 function drawModes(){
-  $("#war-modes").innerHTML = WAR_MODES.filter(([k])=>W.cfg.modes.includes(k)).map(([k,l,d])=>
-    `<button type="button" class="segb" role="radio" aria-checked="${W.mode===k}" aria-pressed="${W.mode===k}" data-mode="${k}" title="${esc(d)}">${esc(l)}</button>`).join("");
-  $("#war-hint").textContent = (WAR_MODES.find(m=>m[0]===W.mode)||[])[2]||"";
+  $("#war-modes").innerHTML = WAR_MODES.filter(([k])=>W.cfg.modes.includes(k)).map(([k,l,d,ic,c])=>
+    `<button type="button" class="segb" role="radio" aria-checked="${W.mode===k}" aria-pressed="${W.mode===k}" data-mode="${k}" title="${esc(d)}" style="--mc:${c}">${svg(ic,"i sm")}<span>${esc(l)}</span></button>`).join("");
+  const m=WAR_MODES.find(x=>x[0]===W.mode)||WAR_MODES[0], [k,l,,ic,c,risk,word,ex]=m, card=$("#war-hint");
+  const changed = card.dataset.mode && card.dataset.mode!==k;
+  card.dataset.mode=k; card.style.setProperty("--mc",c);
+  card.className="tcard m-"+k;
+  card.innerHTML=`<span class="ti">${svg(ic)}</span>
+    <span class="tt"><b>${esc(l)}</b><span class="risk" title="Độ liều ${risk}/4"><small>${esc(word)}</small><span class="bars">${[1,2,3,4].map(i=>`<i class="${i<=risk?"on":""}"></i>`).join("")}</span></span></span>
+    <span class="td">${esc(ex)}</span>`;
+  if(changed){ void card.offsetWidth; card.classList.add("swap"); }
 }
 function warSessionForCwd(){
   const ss=S.sessions.get(S.current), cwd=$("#war-cwd").value.trim();
