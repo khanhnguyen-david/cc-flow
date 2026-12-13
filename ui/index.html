@@ -347,7 +347,26 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .ddo.sel .dds{color:inherit;opacity:.7}
 .ddo.sel .dds b{color:inherit}
 .ddm{width:22px;flex:none;display:grid;place-items:center}
+.wrddb{min-width:260px;max-width:340px}
+.wrddb #wrbi{color:#0B0B12}
+.wrddb[aria-expanded="true"]{background:var(--surface-2);color:var(--ink);border-color:var(--warn);box-shadow:4px 4px 0 var(--warn)}
+.wrddb[aria-expanded="true"] .dds{color:var(--muted);opacity:1}
+.wrddb .dds,.wrpop .dds{font:500 12px/1.3 var(--f-body)}
+.wrddb .dds b{font-weight:700}
+.wrpop .ddgh{font:800 11px/1 var(--f-body);letter-spacing:.12em}
+.wrpop .ddgh small{font:500 11.5px var(--f-body);letter-spacing:0}
+.wrtag{font-family:var(--f-body)!important;font-weight:800!important}
+.wrpop{width:min(420px,calc(100vw - 32px));box-shadow:6px 6px 0 var(--warn)}
+.wrpop .ddgh{color:var(--err)}
+.wro .wrk{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--k);color:#0B0B12;border:1.5px solid var(--hard);transform:rotate(-4deg)}
+.wro.new{border:1.5px dashed color-mix(in srgb,var(--prompt) 55%,transparent);margin-bottom:4px}
+.wro.new .ddt{color:var(--prompt)}
+.wrtag{flex:none;font:700 9.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:5px;border:1.5px solid var(--k);color:var(--k);transform:rotate(-3deg)}
+.wro.sel{background:var(--surface-2);color:var(--ink);border-color:var(--warn);box-shadow:3px 3px 0 var(--warn)}
+.wro.sel .dds{opacity:1;color:var(--muted)}
+.wro.sel.new .ddt{color:var(--prompt)}
 @media(max-width:699px){.dd{flex:1 1 100%;min-width:0}.ddbtn{width:100%;max-width:none;min-width:0}.ddpop{left:0;right:auto;width:calc(100vw - 32px)}}
+@media(max-width:699px){#wrdd{flex:1 1 220px;min-width:0}.wrddb{min-width:0}}
 /* ---------- vibe clock ---------- */
 .vb{position:relative}
 .vibe{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 6px 4px 12px;border-radius:14px;border:var(--bw) solid var(--ink);background:var(--surface);box-shadow:3px 3px 0 var(--hard);text-align:left;transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
@@ -1019,8 +1038,14 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <div class="gfh">
     <span class="gfb wrb"><svg class="i sm"><use href="#i-council"/></svg>Phòng tác chiến</span>
     <div class="wrh"><h2 id="wr-t">Phòng tác chiến</h2><small>Nơi thảo luận những chiến lược xạo lìn nhất quả đất</small></div>
-    <label class="sr" for="wr-hist">Phương án</label>
-    <select id="wr-hist" class="inp mproj"></select>
+    <div class="dd" id="wrdd">
+      <button class="btn ddbtn wrddb" id="wrbtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="wrpop" aria-label="Chọn phương án">
+        <span class="ddi" id="wrbi"><svg class="i sm"><use href="#i-doc"/></svg></span>
+        <span class="ddl"><span class="ddt" id="wrbt">Phương án mới</span><span class="dds" id="wrbs"></span></span>
+        <svg class="i sm ddc" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <div class="ddpop wrpop" id="wrpop" role="listbox" aria-label="Hồ sơ phương án" tabindex="-1" hidden></div>
+    </div>
     <button class="btn" id="wr-x" aria-label="Đóng"><svg class="i sm"><use href="#i-x"/></svg>Đóng</button>
   </div>
   <ol class="wrsteps" id="wr-steps" aria-label="Các bước"></ol>
@@ -2176,7 +2201,49 @@ function openRoom(){ $("#wroom").showModal(); wrDraw(); }
 $("#warroom").onclick=openRoom;
 $("#wr-x").onclick=()=>$("#wroom").close();
 $("#wroom").addEventListener("close",()=>clearInterval(WR.sayT));
-$("#wr-hist").onchange=e=>{ WR.cur=e.target.value||null; WR.toStep4=false; WR.x=null; WR.editing.clear(); WR.fbOpen=null; wrDraw(); };
+/* plan picker: same custom listbox as the session dropdown */
+const WST={meeting:["Đang họp","var(--mcp)","i-council"],review:["Chờ duyệt","var(--prompt)","i-doc"],failed:["Họp hỏng","var(--err)","i-x"],exported:["Đã xuất quân","var(--ok)","i-sword"]};
+const WDD={open:false,idx:0,ids:[]};
+function wrPickList(){ return [""].concat([...WR.prds.values()].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created)).map(x=>x.id)); }
+function wrDrawBtn(){
+  const p=WR.cur&&WR.prds.get(WR.cur), st=p&&(WST[p.status]||["",""]);
+  $("#wrbt").textContent = p ? p.title : "Phương án mới";
+  $("#wrbs").innerHTML = p ? `#${esc(p.id.slice(0,6))} · <b style="color:${st[1]}">${esc(st[0]||p.status)}</b>` : (WR.prds.size?`${WR.prds.size} hồ sơ đã lập`:"Chưa có hồ sơ nào");
+  $("#wrbi").innerHTML = svg(p?(st[2]||"i-doc"):"i-plus","i sm"); $("#wrbi").style.background = p ? st[1] : "var(--prompt)";
+  if(WDD.open) wrDrawPop();
+}
+function wrDrawPop(){
+  WDD.ids=wrPickList(); const n=WDD.ids.length-1;
+  const opt=(id,i)=>{ const sel=(id||null)===(WR.cur||null), act=i===WDD.idx;
+    if(!id) return `<div class="ddo wro new${sel?" sel":""}${act?" act":""}" role="option" id="wro-${i}" aria-selected="${sel}" data-wr="">
+      <span class="wrk" style="--k:var(--prompt)">${svg("i-plus","i sm")}</span>
+      <span class="ddl"><span class="ddt">Phương án mới</span><span class="dds">Mở cuộc họp hội đồng mới</span></span></div>`;
+    const p=WR.prds.get(id), st=WST[p.status]||[p.status,"var(--tool)","i-doc"], ok=(p.sections||[]).filter(s=>s.approved).length, tot=(p.sections||[]).length;
+    return `<div class="ddo wro${sel?" sel":""}${act?" act":""}" role="option" id="wro-${i}" aria-selected="${sel}" data-wr="${esc(id)}">
+      <span class="wrk" style="--k:${st[1]}">${svg(sel?"i-check":st[2],"i sm")}</span>
+      <span class="ddl"><span class="ddt">${esc(p.title)}</span>
+        <span class="dds">#${esc(id.slice(0,6))} · ${esc(ago(p.updated||p.created))}${tot?` · ${ok}/${tot} mục`:""}</span></span>
+      <span class="wrtag" style="--k:${st[1]}">${esc(st[0])}</span></div>`; };
+  $("#wrpop").innerHTML = opt("",0) + (n ? `<div class="ddg"><div class="ddgh">${svg("i-lock","i sm")}<span>Hồ sơ mật đã lập</span><small style="direction:ltr">${n} hồ sơ</small></div>${WDD.ids.slice(1).map((id,k)=>opt(id,k+1)).join("")}</div>` : "");
+  $("#wrpop").setAttribute("aria-activedescendant","wro-"+WDD.idx);
+  $("#wro-"+WDD.idx)?.scrollIntoView({block:"nearest"});
+}
+function wrOpenDD(){ WDD.open=true; WDD.ids=wrPickList(); WDD.idx=Math.max(0,WDD.ids.indexOf(WR.cur||"")); $("#wrpop").hidden=false; $("#wrbtn").setAttribute("aria-expanded","true"); wrDrawPop(); $("#wrpop").focus(); }
+function wrCloseDD(focusBtn){ WDD.open=false; $("#wrpop").hidden=true; $("#wrbtn").setAttribute("aria-expanded","false"); if(focusBtn) $("#wrbtn").focus(); }
+function wrPick(id){ wrCloseDD(true); WR.cur=id||null; WR.toStep4=false; WR.x=null; WR.editing.clear(); WR.fbOpen=null; wrDraw(); $("#wr-body").scrollTop=0; }
+$("#wrbtn").addEventListener("click",()=> WDD.open ? wrCloseDD() : wrOpenDD());
+$("#wrbtn").addEventListener("keydown",e=>{ if(["ArrowDown","ArrowUp"].includes(e.key)){ e.preventDefault(); wrOpenDD(); } });
+$("#wrpop").addEventListener("keydown",e=>{ const n=WDD.ids.length;
+  if(e.key==="ArrowDown"){ WDD.idx=(WDD.idx+1)%n; wrDrawPop(); e.preventDefault(); }
+  else if(e.key==="ArrowUp"){ WDD.idx=(WDD.idx-1+n)%n; wrDrawPop(); e.preventDefault(); }
+  else if(e.key==="Home"){ WDD.idx=0; wrDrawPop(); e.preventDefault(); }
+  else if(e.key==="End"){ WDD.idx=n-1; wrDrawPop(); e.preventDefault(); }
+  else if(e.key==="Enter"||e.key===" "){ wrPick(WDD.ids[WDD.idx]); e.preventDefault(); }
+  else if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); wrCloseDD(true); }
+  else if(e.key==="Tab"){ wrCloseDD(); } });
+$("#wrpop").addEventListener("click",e=>{ const o=e.target.closest("[data-wr]"); if(o) wrPick(o.dataset.wr); });
+$("#wrpop").addEventListener("mousemove",e=>{ const o=e.target.closest(".wro"); if(!o) return; const k=+o.id.slice(4); if(k!==WDD.idx){ WDD.idx=k; $("#wrpop").querySelectorAll(".act").forEach(x=>x.classList.remove("act")); o.classList.add("act"); } });
+document.addEventListener("pointerdown",e=>{ if(WDD.open && !e.target.closest("#wrdd")) wrCloseDD(); });
 function wrTakePrd(p){
   if(!p||!p.id) return;
   const old=WR.prds.get(p.id);
@@ -2189,9 +2256,7 @@ function wrTakePrd(p){
 function wrOnRun(ev){ const p=wrPrd(); if(p && p.status==="meeting" && ev.run_id===p.run_id && $("#wroom").open) wrDrawMeetingTools(); }
 function wrDraw(){
   const p=wrPrd(), step=wrStep(p);
-  const list=[...WR.prds.values()].sort((a,b)=>(b.updated||b.created)-(a.updated||a.created));
-  const stLbl={meeting:"đang họp",review:"chờ duyệt",failed:"họp hỏng",exported:"đã xuất quân"};
-  $("#wr-hist").innerHTML=`<option value="">+ Phương án mới</option>`+list.map(x=>`<option value="${esc(x.id)}"${x.id===WR.cur?" selected":""}>${esc(x.title)} · ${esc(stLbl[x.status]||x.status)}</option>`).join("");
+  wrDrawBtn();
   $("#wr-t").textContent = p ? p.title : "Phòng tác chiến";
   const STEPS=[["Ý tưởng","i-msg","var(--prompt)"],["Hội họp","i-council","var(--mcp)"],["Duyệt phương án","i-doc","var(--agent)"],["Xuất quân","i-sword","var(--warn)"]];
   $("#wr-steps").innerHTML = STEPS.map(([l,ic,c],i)=>{ const n=i+1, st=n<step?"done":n===step?"now":"todo";
