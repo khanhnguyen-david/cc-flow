@@ -409,8 +409,8 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .tcard .tt{display:flex;align-items:center;gap:8px;min-width:0}
 .tcard .tt b{font:700 15px/1.2 var(--f-head);white-space:nowrap}
 .tcard .td{font-size:12.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.7em}
-.risk{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none}
-.risk small{font:700 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mc)}
+.risk{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.risk small{font:700 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.03em;color:var(--mc);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .risk i{display:block;width:7px;border-radius:2px;background:var(--surface-3);border:1px solid var(--hard)}
 .risk i:nth-child(1){height:6px}.risk i:nth-child(2){height:9px}.risk i:nth-child(3){height:12px}.risk i:nth-child(4){height:15px}
 .risk i.on{background:var(--mc)}
@@ -605,6 +605,10 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 6l4 4M3 21l9-9M12.5 4.5l7 7-2 2-7-7zM9 4h5l2 2"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -1435,10 +1439,10 @@ function drawSide(){ const k=JSON.stringify([S.account,S.usage]); if(k===sideKey
 /* ================= Ra chiến trường (headless runs) ================= */
 // [key, label, short description (tooltip), icon, colour, risk 0-4, risk word, explainer]
 const WAR_MODES=[ // ordered by severity: least to most autonomy
-  ["dontAsk","Chỉ đọc","Chặn mọi thao tác cần xin quyền","i-lock","var(--tool)",0,"an toàn tuyệt đối","Khoá chặt cửa hầm: chặn mọi thao tác cần xin quyền."],
-  ["plan","Trinh sát","Chỉ đọc code và lên kế hoạch, không sửa gì","i-eye","var(--mcp)",1,"an toàn","Đi do thám: đọc code, lên kế hoạch. Không đụng vào file nào."],
-  ["acceptEdits","Sửa file","Được sửa file và chạy lệnh file cơ bản","i-pen","var(--skill)",2,"vừa phải","Xông vào sửa file, tạo thư mục. Lệnh shell lạ vẫn bị chặn ở cổng."],
-  ["auto","Auto","Bộ phân loại tự duyệt từng thao tác","i-skill","var(--warn)",3,"liều","Thả Claude tự quyết, có bộ phân loại duyệt từng bước. Nhanh, ít kiểm soát."]];
+  ["dontAsk","Chỉ đọc","Chặn mọi thao tác cần xin quyền","i-lock","var(--tool)",0,"an toàn tuyệt đối","Khoá chặt cửa hầm: chặn mọi thao tác cần xin quyền.","i-shield"],
+  ["plan","Trinh sát","Chỉ đọc code và lên kế hoạch, không sửa gì","i-eye","var(--mcp)",1,"an toàn","Đi do thám: đọc code, lên kế hoạch. Không đụng vào file nào.","i-map"],
+  ["acceptEdits","Sửa file","Được sửa file và chạy lệnh file cơ bản","i-pen","var(--skill)",2,"vừa phải","Xông vào sửa file, tạo thư mục. Lệnh shell lạ vẫn bị chặn ở cổng.","i-hammer"],
+  ["auto","Auto","Bộ phân loại tự duyệt từng thao tác","i-skill","var(--warn)",3,"liều ăn nhiều","Thả Claude tự quyết, có bộ phân loại duyệt từng bước. Nhanh, ít kiểm soát.","i-rocket"]];
 const W={runs:new Map(), sel:null, cfg:{enabled:true, claude:true, modes:WAR_MODES.map(m=>m[0])}, mode:"plan", t0:0};
 try{ W.mode = localStorage.getItem("ccflow.mode") || "plan"; }catch{}
 function mdLite(src){
@@ -1486,12 +1490,13 @@ function warStatus(){
 function drawModes(){
   $("#war-modes").innerHTML = WAR_MODES.filter(([k])=>W.cfg.modes.includes(k)).map(([k,l,d,ic,c])=>
     `<button type="button" class="segb" role="radio" aria-checked="${W.mode===k}" aria-pressed="${W.mode===k}" data-mode="${k}" title="${esc(d)}" style="--mc:${c}">${svg(ic,"i sm")}<span>${esc(l)}</span></button>`).join("");
-  const m=WAR_MODES.find(x=>x[0]===W.mode)||WAR_MODES[0], [k,l,,ic,c,risk,word,ex]=m, card=$("#war-hint");
+  const m=WAR_MODES.find(x=>x[0]===W.mode)||WAR_MODES[0], [k,l,,,c,risk,word,ex,cardIc]=m, card=$("#war-hint");
   const changed = card.dataset.mode && card.dataset.mode!==k;
   card.dataset.mode=k; card.style.setProperty("--mc",c);
   card.className="tcard m-"+k;
-  card.innerHTML=`<span class="ti">${svg(ic)}</span>
-    <span class="tt"><b>${esc(l)}</b><span class="risk" title="Độ liều ${risk}/4"><small>${esc(word)}</small><span class="bars">${[1,2,3,4].map(i=>`<i class="${i<=risk?"on":""}"></i>`).join("")}</span></span></span>
+  card.setAttribute("aria-label", `${l}: độ liều ${risk}/4, ${word}. ${ex}`);
+  card.innerHTML=`<span class="ti" aria-hidden="true">${svg(cardIc)}</span>
+    <span class="tt"><span class="risk" title="Độ liều ${risk}/4"><span class="bars">${[1,2,3,4].map(i=>`<i class="${i<=risk?"on":""}"></i>`).join("")}</span><small>Liều: ${esc(word)}</small></span></span>
     <span class="td">${esc(ex)}</span>`;
   if(changed){ void card.offsetWidth; card.classList.add("swap"); }
 }
