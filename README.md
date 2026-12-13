@@ -104,7 +104,7 @@ claude -p --output-format stream-json --verbose --include-partial-messages \
 - Lệnh chạy trong thư mục bạn chọn. Prompt được gửi qua stdin, nên không bao giờ bị hiểu nhầm thành flag.
 - Câu trả lời stream về khung **Tình báo viên trả lời** từng chữ một. Khung có các chip tool đang chạy, và khi xong thì hiện thời gian, chi phí ước tính, số lượt, session và model. Có nút **Copy câu trả lời** và **Xem workflow** (nhảy tới graph của session đó).
 - Hook của project vẫn chạy như khi bạn dùng terminal, nên graph, Projects và Vibe clock cập nhật luôn.
-- **Đánh tiếp session đang xem** sẽ thêm `--resume <id>` để tiếp tục đúng session đang chọn, nếu nó cùng thư mục.
+- Công tắc **Combo đánh tiếp** sẽ thêm `--resume <id>` để nối vào đúng session đang xem (nếu nó cùng chiến trường): Claude nhớ hết các mệnh lệnh trước, và nhãn `xN` cho biết đây là mệnh lệnh thứ mấy của combo.
 - **Chiến hào** hiện git branch của thư mục đang chọn, kèm số file chưa commit và số commit lệch (↑/↓) so với upstream. Chip tự cập nhật khi đổi thư mục và sau mỗi trận.
 - **Gõ `/` ở đầu mệnh lệnh** để hiện danh sách skill khả dụng của project: skill cá nhân, project, plugin (`/plugin:skill`), lệnh cũ trong `.claude/commands`, và các lệnh có sẵn dùng được với `-p` (`/model`, `/effort`, `/config`…). Bản bị đè hoặc có `user-invocable: false` sẽ bị ẩn. Dùng ↑/↓ để chọn, **Tab** hoặc Enter để điền, Esc để đóng.
 - **Rút quân** gửi SIGINT để Claude kết thúc lượt gọn gàng. Sau 6 giây mà chưa dừng thì server gửi SIGTERM.

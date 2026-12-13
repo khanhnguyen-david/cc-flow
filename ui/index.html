@@ -413,6 +413,35 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .aco .sbadge{font-size:9.5px;padding:3px 6px}
 .achint{display:flex;justify-content:space-between;gap:8px;padding:6px 10px 2px;font:600 11px var(--f-mono);color:var(--muted);border-top:1.5px dashed var(--line);margin-top:4px}
 .warfoot{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+/* "Combo đánh tiếp" switch (resume the session) */
+.combo{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px 8px 8px;border-radius:16px;cursor:pointer;
+  background:var(--surface-2);border:var(--bw) dashed var(--line);flex:1 1 340px;max-width:560px;min-width:0;transition:background .2s,border-color .2s,box-shadow .2s,transform .12s var(--ease)}
+.combo:hover{transform:translate(-1px,-1px)}
+.combo-cb{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.combo:focus-within{outline:3px solid var(--skill);outline-offset:3px}
+.sw{position:relative;flex:none;width:64px;height:36px;border-radius:999px;background:var(--surface-3);border:var(--bw) solid var(--hard);box-shadow:inset 2px 2px 0 rgba(0,0,0,.35);transition:background .25s}
+.knob{position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--on-accent);border:var(--bw) solid var(--hard);
+  transition:left .3s cubic-bezier(.3,1.6,.5,1),transform .3s,background .25s}
+.ct{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.ct b{font:700 15px var(--f-head)}
+.ct small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx{flex:none;font:700 22px/1 var(--f-head);color:var(--on-accent);background:var(--prompt);border:var(--bw) solid var(--hard);border-radius:10px;padding:4px 8px;box-shadow:3px 3px 0 var(--hard);transform:rotate(-6deg)}
+.cx:empty{display:none}
+/* available, not on: invite the click */
+.combo.ready{border-style:solid;border-color:var(--agent);background:linear-gradient(90deg,rgba(255,79,163,.12),transparent 70%)}
+.combo.ready .sw{animation:nudge 2.4s var(--ease) infinite}
+.combo.ready .knob{background:var(--agent)}
+/* on: combo mode */
+.combo.on{border-style:solid;border-color:var(--hard);background:var(--skill);color:var(--on-accent);box-shadow:4px 4px 0 var(--agent)}
+.combo.on .ct small{color:inherit;opacity:.75}
+.combo.on .sw{background:var(--agent)}
+.combo.on .knob{left:30px;transform:rotate(360deg);background:var(--prompt)}
+.combo.on .cx{animation:comboPop .45s cubic-bezier(.3,1.8,.5,1) both}
+/* nothing to resume */
+.combo.off{cursor:not-allowed;opacity:.6}
+.combo.off:hover{transform:none}
+@keyframes nudge{0%,70%,100%{box-shadow:inset 2px 2px 0 rgba(0,0,0,.35),0 0 0 0 rgba(255,79,163,.55)}85%{box-shadow:inset 2px 2px 0 rgba(0,0,0,.35),0 0 0 8px rgba(255,79,163,0)}}
+@keyframes comboPop{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13.5px;color:var(--muted);cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--agent)}
 .chk.off{opacity:.5;cursor:not-allowed}
@@ -537,6 +566,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="i-bomb" viewBox="0 0 24 24"><circle cx="11" cy="14" r="7"/><path d="M15.5 9.5 18 7M18 7l1-1M18 7h2M18 7V5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -609,7 +639,12 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
             role="combobox" aria-autocomplete="list" aria-controls="ac-pop" aria-expanded="false"></textarea>
           <div id="ac-pop" class="acpop" role="listbox" aria-label="Skill khả dụng" hidden></div></div>
         <div class="warfoot">
-          <label class="chk"><input type="checkbox" id="war-resume"><span id="war-resume-l">Đánh tiếp session đang xem</span></label>
+          <label class="combo" id="war-combo">
+            <input type="checkbox" id="war-resume" role="switch" class="combo-cb">
+            <span class="sw" aria-hidden="true"><span class="knob"><svg class="i sm"><use href="#i-link"/></svg></span></span>
+            <span class="ct"><b id="war-resume-t">Trận mới toanh</b><small id="war-resume-l"></small></span>
+            <span class="cx" id="war-resume-n" aria-hidden="true"></span>
+          </label>
           <span class="spacer"></span>
           <button type="submit" class="btn btn-go" id="war-go"><svg class="i sm"><use href="#i-sword"/></svg><span>Dứt</span></button>
         </div>
@@ -1417,6 +1452,18 @@ function warSessionForCwd(){
   if(S.mode==="demo") return ss;
   return [k, shortPath(k), ss.cwd||""].some(p=>p && norm(p)===norm(cwd)) ? ss : null;
 }
+function drawCombo(){
+  const rs=warSessionForCwd(), cb=$("#war-resume"), box=$("#war-combo");
+  cb.disabled=!rs; if(!rs) cb.checked=false;
+  const on=cb.checked, n=rs ? rs.prompts.length : 0, last=rs && rs.prompts[n-1];
+  box.className="combo "+(!rs?"off":on?"on":"ready");
+  $("#war-resume-t").textContent = !rs ? "Trận mới toanh" : on ? `Combo x${n+1}: đánh tiếp trận cũ` : "Bật combo đánh tiếp?";
+  $("#war-resume-l").textContent = !rs ? "Chưa có session nào ở chiến trường này để nối combo"
+    : on ? `Nối vào session ${rs.id.slice(0,8)}, Claude nhớ hết ${n} mệnh lệnh trước`
+    : `Claude nhớ ${n} mệnh lệnh trước${last?` · lần cuối: “${promptShort(last).slice(0,48)}”`:""}`;
+  $("#war-resume-n").textContent = on ? "x"+(n+1) : "";
+  box.title = rs ? `Session ${rs.id}` : "";
+}
 function drawWar(){
   warStatus();
   // project suggestions
@@ -1424,10 +1471,7 @@ function drawWar(){
   $("#war-cwds").innerHTML = plist.map(P=>`<option value="${esc(P.path)}">${esc(P.name)}</option>`).join("");
   const inp=$("#war-cwd");
   if(!inp.value && document.activeElement!==inp){ const ss=S.sessions.get(S.current); const P = ss ? projKey(ss) : plist[0]?.path; if(P && P[0]!=="("){ inp.value=P; warCwdChanged(); } }
-  const rs=warSessionForCwd(), cb=$("#war-resume");
-  cb.disabled=!rs; if(!rs) cb.checked=false;
-  cb.parentElement.classList.toggle("off",!rs);
-  $("#war-resume-l").textContent = rs ? `Đánh tiếp session đang xem (${rs.id.slice(0,8)})` : "Đánh tiếp session đang xem (chọn session cùng thư mục)";
+  drawCombo();
   const run=running(), go=$("#war-go");
   go.classList.toggle("stop",!!run);
   go.innerHTML = run ? `${svg("i-stop","i sm")}<span>Rút quân</span>` : `${svg("i-sword","i sm")}<span>Dứt</span>`;
@@ -1483,6 +1527,7 @@ async function sendWar(e){
   }catch(x){ err.textContent="Không Dứt được: "+x.message; err.hidden=false; }
 }
 $("#war-form").addEventListener("submit",sendWar);
+$("#war-resume").addEventListener("change",drawCombo);
 $("#war-prompt").addEventListener("keydown",e=>{ if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); $("#war-form").requestSubmit(); } });
 $("#war-cwd").addEventListener("input",()=>{ drawWar(); warCwdChanged(); });
 
