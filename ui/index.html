@@ -615,6 +615,13 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .wrgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--s4);align-items:start}
 @media(max-width:900px){.wrgrid{grid-template-columns:minmax(0,1fr)}}
 .wrcard{background:var(--surface);border:var(--bw) solid var(--line);border-radius:16px;padding:var(--s4)}
+.wrgrid.eq{align-items:stretch}
+.wrcard.col{display:flex;flex-direction:column}
+.wrcard .fld.fill{flex:1;min-height:0}
+.wrcard .fld.fill .ta{flex:1}
+.wrmotto{margin:auto 0 0;padding-top:var(--s4);display:flex;flex-direction:column;gap:4px;text-align:center}
+.wrmotto b{font:700 17px/1.3 var(--f-head);background:linear-gradient(90deg,var(--prompt),var(--mcp),var(--agent),var(--skill));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrmotto span{font-size:13.5px;color:var(--muted)}
 .wrcard h3{margin:0 0 var(--s3);font:700 17px var(--f-head);display:flex;align-items:center;gap:8px}
 .wrcard .ta{min-height:180px}
 .wrcard .ta.sm{min-height:90px}
@@ -2124,16 +2131,16 @@ function councilHTML(wide){
 }
 function wrStep1(){
   const cwd=wrCwd();
-  return `<div class="wrwrap"><div class="wrgrid">
-    <div class="wrcard"><h3>${svg("i-msg","i sm")}Chỉ huy trình bày ý tưởng</h3>
-      <label class="fld"><span class="vk">Ý tưởng / concept</span><textarea id="wr-idea" class="inp ta" placeholder="Ví dụ: Cho khách đặt chỗ workshop ngay trong booking flow. Mỗi workshop có giới hạn chỗ, khách nhận email xác nhận, admin xem danh sách người tham gia…">${esc(WR.draft.idea)}</textarea></label>
+  return `<div class="wrwrap"><div class="wrgrid eq">
+    <div class="wrcard col"><h3>${svg("i-msg","i sm")}Chỉ huy trình bày ý tưởng</h3>
+      <label class="fld fill"><span class="vk">Ý tưởng / concept</span><textarea id="wr-idea" class="inp ta" placeholder="Ví dụ: Cho khách đặt chỗ workshop ngay trong booking flow. Mỗi workshop có giới hạn chỗ, khách nhận email xác nhận, admin xem danh sách người tham gia…">${esc(WR.draft.idea)}</textarea></label>
       <label class="fld" style="margin-top:12px"><span class="vk">Bối cảnh, ràng buộc (không bắt buộc)</span><textarea id="wr-ctx" class="inp ta sm" placeholder="Deadline, công nghệ bắt buộc, thứ KHÔNG được đụng vào…">${esc(WR.draft.context)}</textarea></label>
       <p class="wrnote">Chiến trường: ${cwd?`<code>${esc(shortPath(cwd))}</code> (project đang chọn trên top bar). Hội đồng chỉ <b>đọc</b> code để hiểu bối cảnh, không sửa gì.`:`<b style="color:var(--err)">chưa chọn project</b>. Chọn session hoặc project trên top bar trước.`}</p>
       <p class="warerr" id="wr-err" hidden></p>
       <div class="wract"><button class="btn btn-go" id="wr-go"${cwd?"":" disabled"}>${svg("i-council","i sm")}Triệu tập hội đồng</button></div>
     </div>
-    <div class="wrcard"><h3>${svg("i-council","i sm")}Hội đồng hôm nay</h3>${councilHTML(false)}
-      <p class="wrnote">Hội đồng soạn Phương án tác chiến gồm 10 phần: mục tiêu, người dùng, phạm vi, user stories, yêu cầu chức năng và phi chức năng, thiết kế kỹ thuật, tiêu chí nghiệm thu, rủi ro, kế hoạch. Bạn duyệt từng phần trước khi cho Claude làm.</p></div>
+    <div class="wrcard col"><h3>${svg("i-council","i sm")}Hội đồng hôm nay</h3>${councilHTML(false)}
+      <p class="wrmotto"><b>4 cái đầu, 1 phương án, 0 chỗ cho đoán mò.</b><span>Bạn chốt từng phần, rồi mới xuất quân.</span></p></div>
   </div></div>`;
 }
 function wrStep2(p){
