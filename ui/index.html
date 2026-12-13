@@ -177,8 +177,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .kv dd{margin:0;word-break:break-all;font-family:var(--f-mono);font-size:13px}
 pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:var(--s3);font:12.5px/1.5 var(--f-mono);white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
 
-.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--prompt);color:var(--on-accent);
-  border:var(--bw) solid var(--hard);box-shadow:var(--shadow);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;z-index:50;max-width:92vw}
 
 
 /* system messages (task-notification, slash command, local output…) */
@@ -505,7 +503,6 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .btn-go{min-height:48px;padding:0 22px;font:700 17px var(--f-head);background:var(--agent);color:var(--on-accent);border-color:var(--hard);box-shadow:4px 4px 0 var(--hard)}
 .btn-go.stop{background:var(--err)}
 .btn-go:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.warerr{margin:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--err);color:var(--err);font-size:13.5px;background:rgba(255,92,92,.08)}
 /* intel (answer) */
 .intel{margin-top:var(--s4);border:var(--bw) solid var(--ink);border-radius:16px;background:var(--surface-2);box-shadow:5px 5px 0 var(--mcp);overflow:hidden}
 .intel.s-error{box-shadow:5px 5px 0 var(--err)} .intel.s-stopped{box-shadow:5px 5px 0 var(--warn)} .intel.s-done{box-shadow:5px 5px 0 var(--ok)}
@@ -637,7 +634,6 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .wrgrid.x2 > .wrcard.col > .xopt{flex:1;display:flex;flex-direction:column;gap:12px}
 .xfoot{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding-top:4px}
 .xfoot .wrnote{flex:1 1 220px;margin:0}
-.xfoot .warerr{flex-basis:100%;order:-1}
 .xfoot .wract{margin:0}
 .xtac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:520px){.xtac{grid-template-columns:minmax(0,1fr)}}
@@ -688,6 +684,29 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   .mdt td::before{content:attr(data-l);display:block;font:800 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--skill);margin-bottom:2px}
   .mdt td:first-child{border-top:0;background:var(--surface-3)!important}
 }
+/* floating popups (toast) */
+.pops{position:fixed;top:calc(88px + env(safe-area-inset-top));right:16px;z-index:200;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 32px));pointer-events:none}
+@media(max-width:600px){.pops{top:calc(12px + env(safe-area-inset-top));right:50%;transform:translateX(50%)}}
+.pop{--pc:var(--ok);position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px 40px 14px 12px;border-radius:14px;overflow:hidden;pointer-events:auto;color:var(--ink);
+  background:var(--surface-2);border:var(--bw) solid var(--hard);box-shadow:5px 5px 0 var(--pc);animation:popIn .45s cubic-bezier(.3,1.6,.5,1) both}
+.pop.err{--pc:var(--err);animation:popIn .45s cubic-bezier(.3,1.6,.5,1) both,popShake .4s .4s ease-in-out}
+.pop.warn{--pc:var(--warn)}
+.pop.out{animation:popOut .25s ease-in forwards}
+.pic b{font:800 22px/1 var(--f-head)}
+.pic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--pc);color:#0B0B12;border:2px solid var(--hard);transform:rotate(-6deg)}
+.ptx{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.4}
+.ptx b{font:700 14.5px var(--f-head);color:var(--pc)}
+.ptx span{font-size:13.5px;overflow-wrap:anywhere}
+.px{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.px:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.px:focus-visible{outline:2px solid var(--pc)}
+.pbar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--pc);transform-origin:left;animation:popBar linear forwards}
+.pop.hold .pbar{animation-play-state:paused}
+@keyframes popIn{0%{opacity:0;transform:translateY(-24px) scale(.85) rotate(-3deg)}100%{opacity:1;transform:none}}
+@keyframes popOut{to{opacity:0;transform:translateX(40px) scale(.95)}}
+@keyframes popShake{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-1deg)}50%{transform:translateX(5px) rotate(1deg)}75%{transform:translateX(-3px)}}
+@keyframes popBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.pop,.pop.err,.pop.out{animation:none}.pbar{animation-duration:0s!important;opacity:.4}}
 /* abort (cancel the whole plan) */
 .btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
 .btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -1087,7 +1106,6 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
           <span class="spacer"></span>
           <button type="submit" class="btn btn-go" id="war-go"><svg class="i sm"><use href="#i-sword"/></svg><span>Dứt</span></button>
         </div>
-        <p class="warerr" id="war-err" role="alert" hidden></p>
       </form>
       <div id="intel" aria-live="polite"></div>
     </div>
@@ -1182,7 +1200,6 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <div class="dh"><span id="dlg-ico"></span><h2 id="dlg-t"></h2><button class="btn" id="dlg-x" aria-label="Đóng"><svg class="i sm"><use href="#i-x"/></svg></button></div>
   <div class="db" id="dlg-b"></div>
 </dialog>
-<div id="toast" class="toast" hidden></div>
 
 <script>
 "use strict";
@@ -1499,7 +1516,7 @@ function drawVibe(){
   // toast once per threshold per streak
   if(v.live && sm>=60){ // one reminder toast per threshold crossed in the current streak
     const th=[60,90,120,150,180,240].filter(x=>sm>=x).pop(), key=Math.round(Date.now()/1000-v.streak)+":"+th;
-    if(S.vibeToasted!==key){ S.vibeToasted=key; toast(pickLine(VIBE_MSGS,sm)); } }
+    if(S.vibeToasted!==key){ S.vibeToasted=key; toast(pickLine(VIBE_MSGS,sm),"warn"); } }
   if(!$("#vibepop").hidden) drawVibePop(v);
 }
 function drawVibePop(v){
@@ -2012,10 +2029,9 @@ async function sendWar(e){
   const run=running();
   if(run){ if(S.mode==="demo"){ run.stopping=true; return; }
     try{ await fetch("/api/run/stop",{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify({run_id:run.run_id})}); }catch{} return; }
-  const prompt=$("#war-prompt").value.trim(), cwd=$("#war-cwd").value.trim(), err=$("#war-err");
-  err.hidden=true;
+  const prompt=$("#war-prompt").value.trim(), cwd=$("#war-cwd").value.trim();
   if(!prompt){ $("#war-prompt").focus(); return; }
-  if(!cwd){ err.textContent="Chưa có chiến trường: chọn project hoặc session trên top bar trước đã."; err.hidden=false; return; }
+  if(!cwd){ toast("Chưa có chiến trường: chọn project hoặc session trên top bar trước đã.","err"); return; }
   const rs = $("#war-resume").checked ? warSessionForCwd() : null;
   if(S.mode==="demo"){ simulateRun(prompt,cwd,W.mode,rs&&rs.id); $("#war-prompt").value=""; return; }
   try{
@@ -2024,7 +2040,7 @@ async function sendWar(e){
     const j=await res.json().catch(()=>({}));
     if(!res.ok) throw new Error(j.error||("HTTP "+res.status));
     $("#war-prompt").value=""; setFollow(true);
-  }catch(x){ err.textContent="Không Dứt được: "+x.message; err.hidden=false; }
+  }catch(x){ toast("Không Dứt được: "+x.message,"err"); }
 }
 $("#war-form").addEventListener("submit",sendWar);
 $("#war-resume").addEventListener("change",drawCombo);
@@ -2116,7 +2132,7 @@ document.addEventListener("click",e=>{
   const m=e.target.closest("[data-mode]"); if(m){ W.mode=m.dataset.mode; try{localStorage.setItem("ccflow.mode",W.mode);}catch{} drawModes(); return; }
   const h=e.target.closest("[data-run]"); if(h){ W.sel=h.dataset.run; drawWar(); return; }
   const c=e.target.closest("[data-copyans]"); if(c){ const r=W.runs.get(c.dataset.copyans); navigator.clipboard?.writeText(r?.text||"").then(()=>toast("Đã copy câu trả lời"),()=>toast("Trình duyệt chặn copy")); return; }
-  const g=e.target.closest("[data-gosess]"); if(g){ const id=g.dataset.gosess; if(S.sessions.has(id)){ S.project=null; S.current=id; setFollow(true); render(); document.querySelector(".flowcard").scrollIntoView({behavior:"smooth",block:"start"}); } else toast("Chưa thấy hook event của session này. Kiểm tra hooks trong settings của project."); }
+  const g=e.target.closest("[data-gosess]"); if(g){ const id=g.dataset.gosess; if(S.sessions.has(id)){ S.project=null; S.current=id; setFollow(true); render(); document.querySelector(".flowcard").scrollIntoView({behavior:"smooth",block:"start"}); } else toast("Chưa thấy hook event của session này. Kiểm tra hooks trong settings của project.","warn"); }
 });
 drawModes();
 
@@ -2224,7 +2240,6 @@ function mForm(){
     <label class="fld full m-http" hidden><span class="vk">Header (mỗi dòng Tên: giá trị)</span><textarea class="inp ta" name="headers" style="min-height:70px" placeholder="Authorization: Bearer ..."></textarea></label>`;
   f.innerHTML = `<h3>${svg("i-bomb","i sm")}Đặt mìn: ${M.tab==="skills"?"skill":M.tab==="agents"?"agent":"MCP server"} mới</h3>${body}
     ${!hasP?`<p class="note full" style="margin:0;color:var(--muted);font-size:12.5px">Chọn project ở góc trên để đặt mìn vào scope project/local.</p>`:""}
-    <p class="warerr full" id="m-err" hidden></p>
     <div class="acts"><button type="button" class="btn" id="m-cancel">Huỷ</button><button type="submit" class="btn btn-go">${svg("i-bomb","i sm")}Đặt mìn</button></div>`;
   f.hidden=false; f.querySelector("[name=name]").focus();
   const tr=f.querySelector("#m-tr"); if(tr) tr.onchange=()=>{ const h=tr.value!=="stdio"; f.querySelectorAll(".m-http").forEach(e=>e.hidden=!h); f.querySelectorAll(".m-stdio").forEach(e=>e.hidden=h); };
@@ -2234,12 +2249,11 @@ async function mSubmit(e){
   e.preventDefault();
   const fd=Object.fromEntries(new FormData($("#m-form")).entries());
   const body={kind:M.tab==="skills"?"skill":M.tab==="agents"?"agent":"mcp", project:M.project, ...fd};
-  const err=$("#m-err"); err.hidden=true;
   try{
     if(S.mode==="demo"){ demoInstall(body); }
     else await mApi("/api/arsenal/install", body);
     $("#m-form").hidden=true; toast(`Đã đặt mìn “${body.name}” (${SCOPE_VI[body.scope]}). Mở session Claude Code mới để nó nhận.`); mLoad();
-  }catch(x){ err.textContent=x.message; err.hidden=false; }
+  }catch(x){ toast(x.message,"err"); }
 }
 async function mDefuse(key){
   if(M.armed!==key){ M.armed=key; mDraw(); clearTimeout(mDefuse.t); mDefuse.t=setTimeout(()=>{ M.armed=null; mDraw(); },4000); return; }
@@ -2249,7 +2263,7 @@ async function mDefuse(key){
   try{
     if(S.mode==="demo"){ demoRemove(it); toast(`Đã gỡ mìn “${it.name}”.`); }
     else { const r=await mApi("/api/arsenal/remove",{kind,scope,project:M.project,name:it.name,where:it.where}); toast(r.trash?`Đã gỡ “${it.name}”, cất vào ${r.trash}`:`Đã gỡ MCP “${it.name}”.`); }
-  }catch(x){ toast("Gỡ mìn thất bại: "+x.message); }
+  }catch(x){ toast("Gỡ mìn thất bại: "+x.message,"err"); }
   mLoad();
 }
 function openMines(){
@@ -2410,7 +2424,6 @@ function wrStep1(){
       <label class="fld fill"><span class="vk">Ý tưởng / concept</span><textarea id="wr-idea" class="inp ta" placeholder="Ví dụ: Cho khách đặt chỗ workshop ngay trong booking flow. Mỗi workshop có giới hạn chỗ, khách nhận email xác nhận, admin xem danh sách người tham gia…">${esc(WR.draft.idea)}</textarea></label>
       <label class="fld" style="margin-top:12px"><span class="vk">Bối cảnh, ràng buộc (không bắt buộc)</span><textarea id="wr-ctx" class="inp ta sm" placeholder="Deadline, công nghệ bắt buộc, thứ KHÔNG được đụng vào…">${esc(WR.draft.context)}</textarea></label>
       <p class="wrnote">Chiến trường: ${cwd?`<code>${esc(shortPath(cwd))}</code> (project đang chọn trên top bar). Hội đồng chỉ <b>đọc</b> code để hiểu bối cảnh, không sửa gì.`:`<b style="color:var(--err)">chưa chọn project</b>. Chọn session hoặc project trên top bar trước.`}</p>
-      <p class="warerr" id="wr-err" hidden></p>
       <div class="wract"><button class="btn btn-go" id="wr-go"${cwd?"":" disabled"}>${svg("i-council","i sm")}Triệu tập hội đồng</button></div>
     </div>
     <div class="wrcard col"><h3>${svg("i-council","i sm")}Hội đồng hôm nay</h3>${councilHTML(false)}
@@ -2443,7 +2456,6 @@ function wrCancelled(p){
       ${p.summary?`<p class="shsum">${esc(p.summary)}</p>`:""}
       <div class="shfacts"><span>${svg("i-doc","i sm")}${n} mục · ${ok} đã duyệt</span><span>${svg("i-lock","i sm")}Claude không thực hiện gì từ hồ sơ này</span></div>
       ${c.reason?`<blockquote class="shwhy"><b>Lý do huỷ</b>${esc(c.reason)}</blockquote>`:""}
-      <p class="warerr" id="wr-err" hidden></p>
       <div class="wract"><button class="btn" id="wr-restore">${svg("i-undo","i sm")}Khôi phục phương án</button><button class="btn btn-go" id="wr-new">${svg("i-plus","i sm")}Lập phương án mới</button></div>
     </div></section></div>`;
 }
@@ -2456,7 +2468,6 @@ function wrAbortHTML(p){
         <h3 id="ab-t">Huỷ “${esc(p.title)}”?</h3>
         <p id="ab-d">Toàn bộ ${n?`${n} mục (${ok} đã duyệt)`:"phương án"} sẽ bị gác lại và Claude không thực hiện gì. Hồ sơ vẫn nằm trong kho, khôi phục lại được bất cứ lúc nào.</p>
         <label class="fld"><span class="vk">Lý do huỷ (không bắt buộc)</span><input id="wr-abwhy" class="inp" maxlength="500" placeholder="VD: Sếp đổi ưu tiên, để quý sau…"></label>
-        <p class="warerr" id="wr-aberr" hidden></p>
         <div class="wract"><button class="btn" id="wr-abno">Quay lại duyệt tiếp</button><button class="btn btn-abort solid" id="wr-abyes">${svg("i-trash","i sm")}Huỷ chiến dịch</button></div>
       </div></div></div>`;
 }
@@ -2464,7 +2475,6 @@ function wrStep3(p){
   if(p.status==="cancelled") return wrCancelled(p);
   if(p.status==="failed") return `<div class="wrwrap"><div class="wrcard"><h3 style="color:var(--err)">${svg("i-x","i sm")}Họp hỏng rồi</h3>
     <p>${esc(p.error||"Không rõ lý do.")}</p>${p.raw?`<details><summary>Biên bản thô</summary><pre>${esc(p.raw)}</pre></details>`:""}
-    <p class="warerr" id="wr-err" hidden></p>
     <div class="wract"><button class="btn btn-abort" id="wr-cancel">${svg("i-trash","i sm")}Huỷ bỏ</button><button class="btn btn-go" id="wr-retry">${svg("i-council","i sm")}Họp lại với ý tưởng này</button></div></div></div>`;
   const n=p.sections.length, ok=p.sections.filter(s=>s.approved).length;
   return `<div class="wrwrap">
@@ -2582,7 +2592,6 @@ function wrStep4(p){
               <span class="xd">${esc(ex)}</span>${on?`<span class="xck" aria-hidden="true">${svg("i-check","i sm")}</span>`:""}</button>`; }).join("")}</div></div>
         ${wrPreflight(p)}
         <div class="xfoot"><p class="wrnote">Lệnh được nạp vào <b>Ra chiến trường</b>, bạn vẫn là người bấm <b>Dứt</b>.</p>
-        <p class="warerr" id="wr-err" hidden></p>
         <div class="wract"><button class="btn" id="wr-back">${svg("i-undo","i sm")}Quay lại duyệt</button><button class="btn btn-go" id="wr-export">${svg("i-sword","i sm")}${done?"Nạp lại vào Ra chiến trường":"Xuất quân"}</button></div></div>
       </div></div>
     <div class="wrcard col"><h3>${svg("i-doc","i sm")}Phương án sẽ giao cho Claude</h3><div class="mdprev secb grow">${mdLite(wrMarkdown(p))}</div></div>
@@ -2608,7 +2617,7 @@ function wrMarkdown(p){
 }
 function wrPayload(p){ return {id:p.id,title:p.title,summary:p.summary,sections:p.sections.map(s=>({id:s.id,content:s.content,approved:!!s.approved})),questions:(p.questions||[]).map(q=>({answer:q.answer||""}))}; }
 function wrSave(){ const p=wrPrd(); if(!p) return; clearTimeout(WR.saveT);
-  WR.saveT=setTimeout(()=>{ if(S.mode==="demo") return; wrApi("save",wrPayload(p)).catch(x=>toast("Chưa lưu được: "+x.message)); },500); }
+  WR.saveT=setTimeout(()=>{ if(S.mode==="demo") return; wrApi("save",wrPayload(p)).catch(x=>toast("Chưa lưu được: "+x.message,"err")); },500); }
 $("#wroom").addEventListener("input",e=>{
   const p=wrPrd(), t=e.target;
   if(t.id==="wr-idea"){ WR.draft.idea=t.value; return; }
@@ -2629,8 +2638,8 @@ $("#wroom").addEventListener("keydown",e=>{ if(e.key==="Escape"&&WR.abort){ e.pr
   if(e.target.id&&e.target.id.startsWith("wr-fb-")&&e.key==="Enter"){ e.preventDefault(); $(`[data-fbsend="${e.target.id.slice(6)}"]`)?.click(); } });
 $("#wroom").addEventListener("click",async e=>{
   const t=e.target.closest("button,a[data-jump]"); if(!t || !$("#wr-body").contains(t)) return;
-  const p=wrPrd(), err=$("#wr-err"); if(err) err.hidden=true;
-  const fail=x=>{ const el=$("#wr-err"); if(el){ el.textContent=x.message; el.hidden=false; } else toast(x.message); };
+  const p=wrPrd();
+  const fail=x=>toast(x.message,"err");
   if(t.dataset.jump){ e.preventDefault(); document.getElementById("sec-"+t.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   if(t.id==="wr-go"||t.id==="wr-retry"){
     const retry=t.id==="wr-retry", idea=retry?p.idea:WR.draft.idea.trim(), context=retry?p.context:WR.draft.context.trim(), cwd=retry?p.cwd:wrCwd();
@@ -2651,7 +2660,7 @@ $("#wroom").addEventListener("click",async e=>{
       if(S.mode==="demo"){ np={...p,status:"cancelled",cancelled:{ts:Date.now()/1000,reason:why,from:p.status},sections:p.sections.map(s=>({...s,revising:false}))}; }
       else np=await wrApi("cancel",{id:p.id,reason:why});
       WR.prds.set(np.id,np); WR.abort=false; WR.editing.clear(); WR.fbOpen=null; wrDraw(); $("#wr-body").scrollTop=0; toast("Đã huỷ chiến dịch. Hồ sơ vẫn giữ trong kho."); }
-    catch(x){ t.disabled=false; const el=$("#wr-aberr"); if(el){ el.textContent=x.message; el.hidden=false; } }
+    catch(x){ t.disabled=false; toast(x.message,"err"); }
     return; }
   if(t.id==="wr-restore"){ t.disabled=true;
     try{ const np = S.mode==="demo" ? {...p,status:(p.cancelled?.from==="failed"?"failed":"review"),cancelled:null} : await wrApi("restore",{id:p.id});
@@ -2774,13 +2783,38 @@ $("#gfull").addEventListener("close",()=>{ S.full=false; });
 function setFollow(v){ S.follow=v; $("#follow").setAttribute("aria-pressed",v); }
 $("#clear").onclick = async ()=>{
   const b=$("#clear");
-  if(!b.dataset.arm){ b.dataset.arm="1"; toast("Bấm thùng rác lần nữa trong 3s để xoá toàn bộ lịch sử."); setTimeout(()=>delete b.dataset.arm,3000); return; }
+  if(!b.dataset.arm){ b.dataset.arm="1"; toast("Bấm thùng rác lần nữa trong 3s để xoá toàn bộ lịch sử.","warn"); setTimeout(()=>delete b.dataset.arm,3000); return; }
   delete b.dataset.arm;
   if(S.mode==="live"){ try{ await fetch("/api/clear",{method:"POST"}); }catch{} }
   resetState(); render();
 };
 $("#demo").onclick = ()=>{ S.mode==="demo" ? stopDemo() : startDemo(); };
-function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>t.hidden=true,4000); }
+/* floating popups: never take space in the layout, live above open dialogs, close themselves */
+const POP={err:{ic:"i-bomb",ms:3000,t:["Khoan đã, chỉ huy!","Báo động đỏ!","Ối dồi ôi!","Kẹt đạn rồi!"]},
+  warn:{ic:"i-eye",ms:3500,t:["Lưu ý nè","Trinh sát báo về"]},
+  ok:{ic:"i-check",ms:3500,t:["Ngon lành!","Chốt đơn!","Xong phim!"]}};
+function toast(msg,type){
+  type = type || (/^(Không|Chưa|Lỗi)|thất bại/i.test(msg) ? "err" : "ok");
+  const cfg=POP[type]||POP.ok;
+  let box=document.getElementById("pops");
+  if(!box){ box=document.createElement("div"); box.id="pops"; box.className="pops"; }
+  const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;   // dialogs sit in the top layer
+  if(box.parentNode!==host) host.appendChild(box);
+  while(box.children.length>=3) box.firstElementChild.remove();
+  const el=document.createElement("div");
+  el.className="pop "+type; el.setAttribute("role",type==="err"?"alert":"status");
+  el.innerHTML=`<span class="pic" aria-hidden="true">${type==="err"?"<b>!</b>":svg(cfg.ic,"i sm")}</span>
+    <span class="ptx"><b>${esc(cfg.t[Math.floor(Math.random()*cfg.t.length)])}</b><span>${esc(msg)}</span></span>
+    <button type="button" class="px" aria-label="Đóng thông báo">${svg("i-x","i sm")}</button><i class="pbar" style="animation-duration:${cfg.ms}ms"></i>`;
+  box.appendChild(el);
+  let left=cfg.ms, t0=Date.now(), h;
+  const bye=()=>{ clearTimeout(h); el.classList.add("out"); setTimeout(()=>el.remove(),260); };
+  const arm=()=>{ t0=Date.now(); h=setTimeout(bye,left); };
+  el.addEventListener("mouseenter",()=>{ clearTimeout(h); left-=Date.now()-t0; el.classList.add("hold"); });
+  el.addEventListener("mouseleave",()=>{ el.classList.remove("hold"); arm(); });
+  el.querySelector(".px").addEventListener("click",bye);
+  arm();
+}
 function setConn(mode){
   S.mode=mode; const el=$("#conn");
   el.className="pill "+({live:"live",demo:"demo",off:"off"})[mode];
@@ -2797,7 +2831,7 @@ function connect(){
   es.addEventListener("snapshot", e=>{ opened=true; stopDemo(true); resetState(); JSON.parse(e.data).forEach(ingest); setConn("live"); render(); });
   const takeUsage = u=>{ S.usage=u; if(u && u.session_id && u.workspace) S.ws[u.session_id]=u.workspace; };
   es.addEventListener("prds", e=>{ for(const p of JSON.parse(e.data)) WR.prds.set(p.id,p); if($("#wroom").open) wrDraw(); });
-  es.onmessage = e=>{ const ev=JSON.parse(e.data); if(ev.hook_event_name==="__prd__"){ if(ev.prd) wrTakePrd(ev.prd); else if(ev.error) toast(ev.error); return; } if(ev.hook_event_name==="__run__"){ applyRun(ev); return; } if(ev.hook_event_name==="__usage__") takeUsage(ev.usage); else ingest(ev); render(); };
+  es.onmessage = e=>{ const ev=JSON.parse(e.data); if(ev.hook_event_name==="__prd__"){ if(ev.prd) wrTakePrd(ev.prd); else if(ev.error) toast(ev.error,"err"); return; } if(ev.hook_event_name==="__run__"){ applyRun(ev); return; } if(ev.hook_event_name==="__usage__") takeUsage(ev.usage); else ingest(ev); render(); };
   es.addEventListener("runs", e=>{ const j=JSON.parse(e.data); W.cfg={enabled:j.enabled,claude:j.claude,modes:j.modes}; W.runs=new Map(j.runs.map(r=>[r.run_id,r]));
     { const own=j.runs.filter(isWarRun); if(!W.sel && own.length) W.sel=own[own.length-1].run_id; } if(!W.cfg.modes.includes(W.mode)) W.mode="plan"; drawModes(); drawWar(); });
   es.addEventListener("account", e=>{ S.account=JSON.parse(e.data); render(); });
@@ -2811,7 +2845,7 @@ const sleep = ms => new Promise(r=>setTimeout(r,ms));
 function startDemo(auto){
   if(es){ es.close(); es=null; }
   resetState(); setConn("demo"); render();
-  if(auto) toast("Không thấy server cc/flow — đang chạy DEMO mô phỏng.");
+  if(auto) toast("Không thấy server cc/flow — đang chạy DEMO mô phỏng.","warn");
   const run = ++demoRun; demoLoop(run);
 }
 function stopDemo(silent){ demoRun++; if(!silent){ setConn("off"); connect(); } }
