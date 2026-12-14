@@ -14,7 +14,8 @@
 |---|---|---|
 | 🕸️ | **Workflow graph & Timeline** | Thấy từng prompt biến thành chuỗi skill → agent → MCP → tool, kèm trạng thái và thời gian chạy của từng bước |
 | ⚔️ | **Ra chiến trường** | Gõ lệnh cho Claude Code ngay trên web, chọn mức quyền, xem câu trả lời stream về từng chữ |
-| 🧠 | **Phòng tác chiến** | Biến một ý tưởng thành PRD: hội đồng 4 vai đọc code, viết phương án; bạn duyệt từng phần rồi mới giao Claude làm |
+| 🧠 | **Phòng tác chiến** | Biến một ý tưởng thành PRD: hội đồng đọc code, viết phương án; bạn duyệt từng phần rồi mới giao Claude làm |
+| 🎖️ | **Doanh trại chỉ huy** | Chọn 2–6 chỉ huy (BA/PO, Principal Engineer, DevOps, SRE, AppSec, Pentester…) cho hội đồng, hoặc tự chiêu mộ chỉ huy với chuyên môn của riêng bạn |
 | 🧨 | **Kho mìn** | Xem toàn bộ skill, agent, MCP, plugin đang có và scope của chúng; cài hoặc gỡ chỉ bằng vài cú bấm |
 | 📁 | **Projects & session** | Gom các session theo thư mục project, lọc và chuyển qua lại nhanh |
 | ⏱️ | **Vibe clock** | Giờ bắt đầu làm, tổng giờ làm thực, chuỗi làm liên tục và lời nhắc nghỉ giải lao |
@@ -151,7 +152,7 @@ Mẹo:
 | Bước | Chuyện gì xảy ra |
 |---|---|
 | **1. Ý tưởng** | Bạn mô tả tính năng muốn làm, thêm bối cảnh hoặc ràng buộc nếu có |
-| **2. Hội họp** | 4 thành viên hội đồng (Quân sư/PM, Tướng kỹ thuật/Tech Lead, Trinh sát/QA, Hoạ sĩ/UX) **chỉ đọc** code của project rồi viết phương án gồm 10 phần, kèm các câu hỏi mở |
+| **2. Hội họp** | Các chỉ huy bạn chọn (mặc định: Quân sư/PM, Tướng kỹ thuật/Tech Lead, Trinh sát/QA, Hoạ sĩ/UX) **chỉ đọc** code của project rồi viết phương án gồm 10 phần, kèm các câu hỏi mở |
 | **3. Duyệt phương án** | Với từng phần: **Duyệt**, **Sửa** trực tiếp, hoặc **Bàn lại** (ghi góp ý, hội đồng viết lại riêng phần đó). Trả lời câu hỏi mở. Không làm nữa thì **Huỷ bỏ**, có thể **Khôi phục** sau |
 | **4. Xuất quân** | Khi mọi phần đã duyệt: lưu PRD thành `docs/prd/<ngày>-<tên>.md` trong repo (có thể tắt), chọn chiến thuật, rồi nạp mệnh lệnh sang Ra chiến trường. **Bạn vẫn là người bấm Dứt.** |
 
@@ -162,6 +163,32 @@ Mẹo:
 | ![Phòng tác chiến: duyệt từng phần của phương án](docs/screenshots/phong-tac-chien-duyet.png) | ![Phòng tác chiến: chọn chiến thuật, kiểm tra trước giờ G và xuất quân](docs/screenshots/xuat-quan.png) |
 
 Mọi thay đổi tự lưu vào `data/prd/`. Các phương án cũ mở lại được từ danh sách ở góc trên.
+
+### 🎖️ Doanh trại: chọn chỉ huy cho hội đồng
+
+Ở bước 1, bấm **Điều quân** để mở Doanh trại và chọn **2 đến 6 chỉ huy** cho buổi họp. Mỗi chỉ huy mang theo chuyên môn, checklist cần soi và các phần PRD mình phụ trách. Tất cả được đưa thẳng vào đề bài của hội đồng, nên phương án phản ánh đúng góc nhìn của từng người.
+
+| Chỉ huy | Vai trò IT | Soi kỹ điều gì |
+|---|---|---|
+| Quân sư | Product Manager | Vấn đề có thật không, người dùng chính, cái gì không làm |
+| Lính mở đường | Business Analyst / Product Owner | Quy tắc nghiệp vụ, user story chuẩn INVEST, Given/When/Then |
+| Hoạ sĩ | UX/UI Designer | Đủ trạng thái màn hình, accessibility, số bước tối thiểu |
+| Tướng kỹ thuật | Tech Lead | File/module bị đụng, tái dùng code có sẵn, migration |
+| Biệt đội giải quyết chiến trường | Principal / Staff Engineer | Điểm gãy khi tải x10, idempotency, ADR |
+| Trinh sát | QA Engineer | Tiêu chí nghiệm thu đo được, case biên, test tự động |
+| Công binh hạ tầng | DevOps / Platform Engineer | Biến môi trường, deploy & rollback, feature flag |
+| Quân y trực chiến | SRE / Incident Response | Metric, alert, runbook, SLO |
+| Đội phòng không | Application Security Engineer | Authz từng endpoint, validate input ở server, secrets không lọt log |
+| Đội đỏ | Red Team / Penetration Tester | Abuse case, IDOR, injection, race condition |
+| Tình báo chuỗi cung ứng | Software Supply Chain Security | Dependency đáng tin, lockfile, giấy phép |
+| Quân pháp | Security Compliance & Privacy | Dữ liệu cá nhân, thời gian lưu trữ, audit log |
+| Hậu cần dữ liệu | Data Engineer | Schema migration, backfill, tracking event |
+
+Muốn góc nhìn khác? Bấm **Chiêu mộ chỉ huy mới** (hoặc **Nhân bản** một chỉ huy có sẵn) rồi điền mật danh, vai trò IT, binh chủng, chân dung, chuyên môn, checklist, các phần PRD phụ trách và Claude Code skill muốn dùng khi họp. Khung **Xem trước** cho thấy đúng đoạn đề bài sẽ gửi hội đồng. Chỉ huy tự chiêu mộ được lưu trong `data/commanders.json`; đội hình đã chọn được trình duyệt ghi nhớ cho lần sau.
+
+| Doanh trại | Chiêu mộ chỉ huy mới |
+|---|---|
+| ![Doanh trại: chọn chỉ huy theo binh chủng](docs/screenshots/doanh-trai.png) | ![Chiêu mộ: điền chuyên môn, checklist và xem trước đề bài](docs/screenshots/chieu-mo.png) |
 
 ### 🧨 Kho mìn: skills, agents, MCP
 
@@ -219,6 +246,7 @@ Tất cả đều là biến môi trường, đặt trước lệnh chạy serve
 | `CCFLOW_LOG` | `data/events.jsonl` | Nơi lưu lịch sử sự kiện (nạp lại khi khởi động) |
 | `CCFLOW_MAX_EVENTS` | `20000` | Số sự kiện tối đa giữ lại |
 | `CCFLOW_PRD_DIR` | `data/prd` | Nơi lưu các phương án của Phòng tác chiến |
+| `CCFLOW_COMMANDERS_FILE` | `data/commanders.json` | Nơi lưu các chỉ huy tự chiêu mộ |
 | `CCFLOW_CLAUDE_BIN` | `claude` trong PATH | Đường dẫn tới lệnh `claude` |
 | `CCFLOW_ENABLE_RUN` | `1` | `0` để tắt Ra chiến trường và Phòng tác chiến |
 | `CCFLOW_RUN_ROOTS` | — | Chỉ cho Claude chạy trong các thư mục này (phân tách bằng `:`) |
@@ -232,7 +260,7 @@ Tất cả đều là biến môi trường, đặt trước lệnh chạy serve
 
 - **Chỉ chạy trên máy bạn.** Server nghe ở `127.0.0.1`. Các thao tác có tác động (chạy Claude, cài/gỡ skill, ghi PRD) chỉ nhận request từ chính trang cc/flow: kiểm tra `Host`, `Origin` và header riêng `X-CCFlow`, chống trang web lạ và DNS rebinding.
 - **Không đụng tới credential.** Thông tin tài khoản chỉ lấy tên, email, tổ chức, loại gói từ `~/.claude.json`, không đọc token.
-- **Dữ liệu nằm trong `data/`** (lịch sử prompt, PRD) và đã được `.gitignore`, không bao giờ bị commit.
+- **Dữ liệu nằm trong `data/`** (lịch sử prompt, PRD, chỉ huy tự chiêu mộ) và đã được `.gitignore`, không bao giờ bị commit.
 - **Không làm hỏng Claude Code.** Nếu server tắt, hook chỉ hết thời gian chờ (2 giây) và Claude Code chạy tiếp như thường.
 
 ---
@@ -244,6 +272,7 @@ cc-flow/
 ├── server.py                    # server HTTP + SSE (chỉ dùng thư viện chuẩn Python)
 ├── runner.py                    # chạy `claude -p` cho Ra chiến trường
 ├── prd.py                       # Phòng tác chiến: họp, bàn lại, xuất PRD
+├── commanders.py                # Doanh trại: lưu chỉ huy tự chiêu mộ, soạn đề bài cho hội đồng
 ├── arsenal.py                   # Kho mìn: đọc/cài/gỡ skill, agent, MCP; thông tin git
 ├── statusline.py                # status line: gửi quota về server, in dòng trạng thái gọn
 ├── ui/index.html                # toàn bộ giao diện (một file, không build)

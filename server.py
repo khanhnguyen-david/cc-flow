@@ -26,6 +26,7 @@ from pathlib import Path
 
 from runner import MODES, Runs, claude_bin
 import arsenal
+import commanders
 import prd
 
 HOST = os.environ.get("CCFLOW_HOST", "127.0.0.1")
@@ -267,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 b = self._json_body()
                 if action == "create":
-                    out = prd.create(RUNS, HUB.broadcast, b.get("idea", ""), b.get("context", ""), b.get("cwd", ""))
+                    out = prd.create(RUNS, HUB.broadcast, b.get("idea", ""), b.get("context", ""), b.get("cwd", ""), council=b.get("council"))
                 elif action == "save":
                     out = prd.save(b)
                     HUB.broadcast({"hook_event_name": "__prd__", "prd": out, "ts": time.time()})
@@ -280,6 +281,16 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     out = prd.export(str(b.get("id", "")), b.get("path"), bool(b.get("write_file", True)), bool(b.get("overwrite")))
                     HUB.broadcast({"hook_event_name": "__prd__", "prd": out["prd"], "ts": time.time()})
+            except (ValueError, json.JSONDecodeError, OSError) as e:
+                return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
+            return self._send(200, json.dumps(out, ensure_ascii=False).encode())
+        if self.path in ("/api/commanders/save", "/api/commanders/delete"):
+            err = self._local_guard()
+            if err:
+                return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
+            try:
+                body = self._json_body()
+                out = commanders.save(body) if self.path.endswith("save") else commanders.delete(str(body.get("id", "")))
             except (ValueError, json.JSONDecodeError, OSError) as e:
                 return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
             return self._send(200, json.dumps(out, ensure_ascii=False).encode())
@@ -308,6 +319,11 @@ class Handler(BaseHTTPRequestHandler):
             with HUB.lock:
                 body = json.dumps(HUB.events, ensure_ascii=False).encode()
             return self._send(200, body)
+        if self.path == "/api/commanders":
+            err = self._local_guard(need_json=False)
+            if err:
+                return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
+            return self._send(200, json.dumps({"custom": commanders.custom()}, ensure_ascii=False).encode())
         if self.path == "/api/git":
             err = self._local_guard(need_json=False)
             if err:

@@ -18,6 +18,8 @@ import time
 import uuid
 from pathlib import Path
 
+import commanders
+
 ROOT = Path(__file__).resolve().parent
 STORE = Path(os.environ.get("CCFLOW_PRD_DIR", ROOT / "data" / "prd"))
 
@@ -34,35 +36,50 @@ SECTIONS = [
     ("plan", "Kế hoạch triển khai"),
 ]
 
-COUNCIL_PROMPT = """Bạn đang chủ trì PHÒNG TÁC CHIẾN. Hội đồng gồm 4 vai:
-- Quân sư (Product Manager): mục tiêu, người dùng, phạm vi, ưu tiên.
-- Tướng kỹ thuật (Tech Lead): kiến trúc, file và module cần đụng tới, rủi ro kỹ thuật.
-- Trinh sát (QA): tiêu chí nghiệm thu đo được, case biên, cách kiểm thử.
-- Hoạ sĩ (UX): luồng người dùng, trạng thái giao diện, khả năng tiếp cận.
+COUNCIL_PROMPT = """Bạn đang chủ trì PHÒNG TÁC CHIẾN.
+{roster}
 
-Nhiệm vụ: biến ý tưởng của chỉ huy thành PHƯƠNG ÁN TÁC CHIẾN (một PRD) đủ rõ để một phiên Claude Code khác implement đúng ý, không phải đoán.
+Nhiệm vụ: biến ý tưởng của tổng tư lệnh thành PHƯƠNG ÁN TÁC CHIẾN (một PRD) đủ rõ để một phiên Claude Code khác implement đúng ý, không phải đoán.
 
 Quy tắc:
 1. Khảo sát nhanh codebase trong thư mục hiện tại CHỈ bằng thao tác đọc (README, cấu trúc thư mục, các file liên quan). Không sửa, không tạo file, không chạy lệnh làm thay đổi gì.
-2. Bám sát ý tưởng của chỉ huy. Điều gì chưa chắc thì KHÔNG bịa, mà đưa vào open_questions.
+2. Bám sát ý tưởng của tổng tư lệnh. Điều gì chưa chắc thì KHÔNG bịa, mà đưa vào open_questions.
 3. Viết tiếng Việt, ngắn gọn, cụ thể, dùng Markdown (danh sách, bảng, `code`) bên trong "content". Thuật ngữ kỹ thuật giữ nguyên tiếng Anh.
 4. Tiêu chí nghiệm thu phải kiểm chứng được, viết dạng checklist "- [ ] ...".
 5. Phần "Thiết kế kỹ thuật đề xuất" phải nêu đúng tên file/module có thật trong repo khi có thể.
 6. Kết thúc câu trả lời bằng DUY NHẤT một khối ```json (không có gì sau nó) theo đúng schema:
 
 ```json
-{
+{{
   "title": "tên ngắn của phương án",
   "summary": "2-3 câu tóm tắt",
-  "council": [{"role": "Quân sư|Tướng kỹ thuật|Trinh sát|Hoạ sĩ", "note": "1 câu nhận định quan trọng nhất của vai này"}],
-  "sections": [{"id": "goal", "title": "Mục tiêu & vấn đề", "content": "markdown"}],
-  "open_questions": ["câu hỏi cần chỉ huy trả lời"]
-}
+  "council": [{{"role": "{names}", "note": "1 câu nhận định quan trọng nhất của chỉ huy này"}}],
+  "sections": [{{"id": "goal", "title": "Mục tiêu & vấn đề", "content": "markdown"}}],
+  "open_questions": ["câu hỏi cần tổng tư lệnh trả lời"]
+}}
 ```
+"council" có đúng một mục cho MỖI chỉ huy trong hội đồng, "role" là mật danh của chỉ huy đó.
 
-"sections" phải có đủ và đúng thứ tự các id sau: """ + ", ".join(f'{i} ("{t}")' for i, t in SECTIONS) + "."
+"sections" phải có đủ và đúng thứ tự các id sau: """ + ", ".join(f'{i} ("{t}")' for i, t in SECTIONS).replace("{", "{{").replace("}", "}}") + "."
 
-REVISE_PROMPT = """Chỉ huy yêu cầu hội đồng BÀN LẠI một phần của Phương án tác chiến.
+# the classic four, used when a caller does not send a council
+DEFAULT_COUNCIL = [
+    {"id": "quan-su", "name": "Quân sư", "role": "Product Manager", "avatar": "qs", "color": "prompt",
+     "expertise": ["mục tiêu", "người dùng", "phạm vi", "ưu tiên"], "lead": ["goal", "users", "scope"]},
+    {"id": "tuong-ky-thuat", "name": "Tướng kỹ thuật", "role": "Tech Lead", "avatar": "tk", "color": "mcp",
+     "expertise": ["kiến trúc", "file và module cần đụng tới", "rủi ro kỹ thuật"], "lead": ["tech", "plan"]},
+    {"id": "trinh-sat", "name": "Trinh sát", "role": "QA Engineer", "avatar": "ts", "color": "agent",
+     "expertise": ["tiêu chí nghiệm thu đo được", "case biên", "cách kiểm thử"], "lead": ["acceptance"]},
+    {"id": "hoa-si", "name": "Hoạ sĩ", "role": "UX Designer", "avatar": "hs", "color": "skill",
+     "expertise": ["luồng người dùng", "trạng thái giao diện", "khả năng tiếp cận"], "lead": ["stories"]},
+]
+
+
+def council_prompt(members: list[dict]) -> str:
+    return COUNCIL_PROMPT.format(roster=commanders.brief(members, dict(SECTIONS)),
+                                 names="|".join(m["name"] for m in members))
+
+REVISE_PROMPT = """Tổng tư lệnh yêu cầu hội đồng BÀN LẠI một phần của Phương án tác chiến.
 
 Phần: {title}
 Nội dung hiện tại:
@@ -70,7 +87,7 @@ Nội dung hiện tại:
 {content}
 >>>
 
-Góp ý của chỉ huy:
+Góp ý của tổng tư lệnh:
 <<<
 {feedback}
 >>>
@@ -156,18 +173,20 @@ def _normalise(data: dict) -> dict:
 
 
 # ---------------------------------------------------------------- flow
-def create(runs, publish, idea: str, context: str, cwd: str, model: str | None = None) -> dict:
+def create(runs, publish, idea: str, context: str, cwd: str, model: str | None = None, council=None) -> dict:
+    members = commanders.council(council or DEFAULT_COUNCIL)
     idea = (idea or "").strip()
     if len(idea) < 10:
         raise ValueError("Ý tưởng hơi ngắn, kể thêm chút cho hội đồng có cái mà họp.")
     if len(idea) + len(context or "") > 15000:
         raise ValueError("Ý tưởng dài quá 15.000 ký tự.")
     pid = uuid.uuid4().hex[:12]
-    prompt = f"Ý tưởng của chỉ huy:\n{idea}"
+    prompt = f"Ý tưởng của tổng tư lệnh:\n{idea}"
     if (context or "").strip():
         prompt += f"\n\nBối cảnh / ràng buộc thêm:\n{context.strip()}"
     prd = {"id": pid, "status": "meeting", "idea": idea, "context": (context or "").strip(), "cwd": cwd,
            "created": time.time(), "title": "Hội đồng đang họp…", "summary": "", "council": [], "sections": [],
+           "roster": [{k: m[k] for k in ("id", "name", "role", "avatar", "color", "lines")} for m in members],
            "questions": [], "session_id": None, "run_id": None, "error": None, "exported": None}
 
     def done(run: dict):
@@ -187,7 +206,7 @@ def create(runs, publish, idea: str, context: str, cwd: str, model: str | None =
         publish({"hook_event_name": "__prd__", "prd": p, "ts": time.time()})
 
     store(prd)
-    out = runs.start(prompt, cwd, "dontAsk", None, model, append_system_prompt=COUNCIL_PROMPT,
+    out = runs.start(prompt, cwd, "dontAsk", None, model, append_system_prompt=council_prompt(members),
                      purpose="council", on_end=done)
     prd["run_id"] = out["run_id"]
     store(prd)
@@ -304,7 +323,7 @@ def to_markdown(p: dict) -> str:
     if p.get("summary"):
         out += [f"> {p['summary']}", ""]
     out += [f"_Lập bởi Phòng tác chiến (cc/flow) ngày {time.strftime('%Y-%m-%d', time.localtime(p['created']))}. "
-            f"Mọi phần đã được chỉ huy duyệt._", "", "## Ý tưởng gốc", "", p["idea"], ""]
+            f"Mọi phần đã được tổng tư lệnh duyệt._", "", "## Ý tưởng gốc", "", p["idea"], ""]
     if p.get("context"):
         out += ["**Bối cảnh / ràng buộc:**", "", p["context"], ""]
     for s in p["sections"]:

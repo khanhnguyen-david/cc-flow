@@ -613,7 +613,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .bh{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
 .bh span{font:800 12px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--err)}
 .bh small{font:600 11px var(--f-mono);color:var(--muted)}
-.pins{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:8px}
+.pins{position:relative;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:18px;padding-top:8px}
 @media(max-width:1000px){.pins{grid-template-columns:repeat(2,minmax(0,1fr))}.pins .string{display:none}}
 @media(max-width:520px){.pins{grid-template-columns:minmax(0,1fr)}}
 .string{position:absolute;left:0;top:0;width:100%;height:26px;overflow:visible;z-index:2;pointer-events:none}
@@ -707,6 +707,83 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 @keyframes popShake{0%,100%{transform:none}25%{transform:translateX(-6px) rotate(-1deg)}50%{transform:translateX(5px) rotate(1deg)}75%{transform:translateX(-3px)}}
 @keyframes popBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.pop,.pop.err,.pop.out{animation:none}.pbar{animation-duration:0s!important;opacity:.4}}
+/* Doanh trại: commander roster */
+.btn-sm{min-height:36px;padding:0 10px;font-size:13px;border-radius:10px}
+.btn.danger{color:var(--err);border-color:color-mix(in srgb,var(--err) 60%,transparent)}
+.btn.danger.armed{background:var(--err);color:#0B0B12;border-color:var(--hard);animation:popShake .4s}
+.crewbtn{margin-left:auto;background:var(--surface-2);font-family:var(--f-head);font-weight:700}
+.crewbtn small{font:700 11px var(--f-mono);padding:2px 6px;border-radius:6px;background:var(--skill);color:#0B0B12}
+.council.many{grid-template-columns:repeat(2,minmax(0,1fr))}
+.council.many .mem .say{min-height:0}
+@media(min-width:1100px){.council.wide.many{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.roster{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(8,8,12,.75);backdrop-filter:blur(3px);animation:pop .18s var(--ease) both}
+.rocard{width:min(1180px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;border:var(--bw) solid var(--hard);border-radius:18px;background:#16151d;box-shadow:8px 8px 0 var(--skill);overflow:hidden}
+.rocard.edit{box-shadow:8px 8px 0 var(--agent)}
+.rohead{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 12px;border-bottom:1.5px dashed var(--line)}
+.rohead > div{flex:1;min-width:0}
+.rokick{display:inline-flex;align-items:center;gap:6px;font:800 11px var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--skill)}
+.rocard.edit .rokick{color:var(--agent)}
+.rohead h3{margin:4px 0 2px;font:700 24px/1.15 var(--f-head)}
+.rohead p{margin:0;color:var(--muted);font-size:14px}
+.rofilter{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.rofilter .chip,.roopts .chip{min-height:36px;padding:0 12px;font:600 13px var(--f-body);color:var(--ink);border-color:var(--line);background:var(--surface-2);cursor:pointer}
+.rofilter .chip small{font:600 11px var(--f-mono);color:var(--muted)}
+.rofilter .chip.on{background:var(--skill);color:#0B0B12;border-color:var(--hard)}
+.rofilter .chip.on small{color:#0B0B12}
+.rogrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:14px 18px 18px;align-content:start}
+.rnew{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:200px;padding:16px;border-radius:16px;border:2px dashed var(--skill);background:color-mix(in srgb,var(--skill) 6%,transparent);color:var(--ink);cursor:pointer;text-align:center;font:inherit}
+.rnew svg{width:30px;height:30px;color:var(--skill)}
+.rnew b{font:700 16px var(--f-head)} .rnew span{font-size:13px;color:var(--muted)}
+.rnew:hover{background:color-mix(in srgb,var(--skill) 14%,transparent)}
+.rnew:focus-visible,.rcpick:focus-visible{outline:3px solid var(--skill);outline-offset:3px}
+.rc{position:relative;display:flex;flex-direction:column;border-radius:16px;background:var(--surface-2);border:var(--bw) solid var(--line);transition:transform .15s var(--ease),box-shadow .15s,border-color .15s}
+.rc:hover{border-color:var(--mc)}
+.rc.on{border-color:var(--hard);box-shadow:5px 5px 0 var(--mc);background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,transparent),transparent 55%),var(--surface-2)}
+.rcpick{position:relative;flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 14px 10px;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer;border-radius:14px}
+.rcpick[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.rctop{display:flex;align-items:center;gap:12px;padding-right:30px}
+.rc .av,.rosel .av{width:54px;height:54px;flex:none;border-radius:14px;overflow:hidden;background:var(--mc);border:var(--bw) solid var(--hard);box-shadow:3px 3px 0 var(--hard);transform:rotate(-4deg)}
+.rc .av svg,.rosel .av svg,.roav svg{display:block;width:100%;height:100%}
+.rc.on .av{animation:tiPop .45s cubic-bezier(.3,1.8,.5,1)}
+.rcn{display:flex;flex-direction:column;min-width:0}
+.rcn b{font:700 16px/1.2 var(--f-head)} .rcn small{font-size:12.5px;color:var(--muted);margin-top:2px}
+.rcu{align-self:flex-start;font:800 10px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--uc);border:1.5px solid var(--uc);border-radius:6px;padding:2px 7px}
+.rcm{font-size:13px;line-height:1.45;color:var(--ink);font-style:italic;opacity:.9}
+.rcx{display:flex;flex-wrap:wrap;gap:5px}
+.rcx i{font-style:normal;font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
+.rcx i.more{color:var(--ink)}
+.rck{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--muted)}
+.rc.on .rck{background:var(--mc);color:#0B0B12;border-color:var(--hard);animation:comboPop .4s cubic-bezier(.3,1.8,.5,1) both}
+.rcact{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
+.rofoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-top:1.5px dashed var(--line);background:#121118}
+.rofoot .wract{margin:0 0 0 auto;flex-wrap:wrap}
+.rofoot .wrnote{margin:0;flex:1 1 260px}
+.rosel{display:flex;align-items:center;gap:12px;min-width:0}
+.rosel .stack{display:flex}
+.rosel .stack .av{width:36px;height:36px;border-radius:10px;margin-left:-8px;box-shadow:2px 2px 0 var(--hard)}
+.rosel .stack .av:first-child{margin-left:0}
+.rosel b{display:block;font:700 15px var(--f-head)} .rosel small{color:var(--muted);font-size:12.5px}
+.roedit{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding:16px 18px}
+@media(max-width:900px){.roedit{grid-template-columns:minmax(0,1fr)}}
+.roform{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rorow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.rorow{grid-template-columns:minmax(0,1fr)}}
+.roform .vk small{text-transform:none;letter-spacing:0;font-weight:500;opacity:.8}
+.roopts{display:flex;flex-wrap:wrap;gap:8px}
+.roopts .chip.on{background:var(--uc,var(--agent));color:#0B0B12;border-color:var(--hard)}
+.roav{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.roav button{aspect-ratio:1;min-height:44px;padding:0;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);cursor:pointer;overflow:hidden}
+.roav button.on{background:var(--mc);border-color:var(--hard);box-shadow:3px 3px 0 var(--hard);transform:rotate(-4deg)}
+.rocol{display:flex;flex-wrap:wrap;gap:8px}
+.rocol button{width:44px;height:44px;border-radius:50%;border:3px solid var(--hard);background:var(--sw);cursor:pointer}
+.rocol button.on{outline:3px solid var(--ink);outline-offset:2px}
+.roav button:focus-visible,.rocol button:focus-visible{outline:3px solid var(--skill);outline-offset:2px}
+.roprev{display:flex;flex-direction:column;gap:10px;position:sticky;top:0;align-self:start}
+.roprev .rc{pointer-events:none}
+.rob{padding:12px;border-radius:12px;border:1.5px dashed var(--line);background:rgba(0,0,0,.2);font-size:13px;line-height:1.5}
+.rob b{display:block;font:800 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--agent);margin-bottom:6px}
+.rob p{margin:0 0 6px;color:var(--muted)} .rob code{color:var(--ink)}
+@media(max-width:600px){.rofilter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.rofilter .chip{flex:none}.roster{padding:0}.rocard{max-height:100vh;height:100%;border-radius:0}.rogrid{grid-template-columns:minmax(0,1fr)}.rnew{min-height:120px}}
 /* abort (cancel the whole plan) */
 .btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
 .btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -822,6 +899,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .mem{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:var(--surface-2);border:var(--bw) solid var(--hard);box-shadow:4px 4px 0 var(--mc)}
 .mem .av{width:58px;height:58px;flex:none;border-radius:16px;display:block;overflow:hidden;background:var(--mc);border:var(--bw) solid var(--hard);box-shadow:3px 3px 0 var(--hard);transform:rotate(-4deg)}
 .mem .av svg{display:block;width:100%;height:100%}
+.mem .rl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mem .nm{font:700 15px var(--f-head)} .mem .rl{font:600 11px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .mem .say{position:relative;font-size:13px;line-height:1.4;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:56px}
 .mem .say::before{content:"";position:absolute;top:-7px;left:18px;width:12px;height:12px;background:var(--bg);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
@@ -1024,6 +1102,15 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
       <circle cx="11" cy="50" r="2" fill="#FF4FA3" stroke="none"/><circle cx="17" cy="48.5" r="2" fill="#3DE8FF" stroke="none"/><circle cx="12" cy="56" r="2" fill="#FFE14D" stroke="none"/>
     </g>
   </symbol>
+  <symbol id="av-md" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 62V26" fill="none" stroke="#7A4B2A" stroke-width="3"/><path d="M9 27l16 5-16 6z" fill="#3DE8FF"/><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M17 31c0-10 7-15 15-15s15 5 15 15z" fill="#C9A86A"/><path d="M17 27h30" fill="none" stroke="#7A5A2A" stroke-width="3.2"/><ellipse cx="32" cy="31.5" rx="23" ry="4.5" fill="#B08F52"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><circle cx="38" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M23 37.5l5-1M36 36.5l5 1" fill="none"/><path d="M27 47q5 4.5 10 0" fill="none"/><circle cx="21.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><circle cx="42.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><rect x="42" y="49" width="15" height="12" rx="2" fill="#F5F5F7"/><path d="M45 53h9M45 57h6" fill="none" stroke-width="1.8"/></g></symbol>
+  <symbol id="av-bd" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M13 32c0-10 10-17 23-16 11 1 17 7 15 13-1 3-5 4-11 4H17c-3 0-4-0-4-1z" fill="#8E1F3A"/><path d="M22 24.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#FFD23F" stroke-width="1.4"/><path d="M18 38h28" fill="none"/><rect x="18" y="37" width="11" height="8" rx="4" fill="#1C1C2A"/><rect x="35" y="37" width="11" height="8" rx="4" fill="#1C1C2A"/><path d="M20.5 39.5l3-1.5M37.5 39.5l3-1.5" fill="none" stroke="#9BE7FF" stroke-width="1.6"/><path d="M27 49q6 2.5 11-2" fill="none"/><path d="M16 41c-2 9 2 13 10 13" fill="none" stroke-width="2"/><circle cx="27" cy="54" r="2.4" fill="#0B0B12" stroke="none"/><circle cx="15.5" cy="41" r="3.4" fill="#2B2B4A"/></g></symbol>
+  <symbol id="av-cb" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M16 34c0-12 7-18 16-18s16 6 16 18z" fill="#FFC83D"/><path d="M32 16v18M24 18v15M40 18v15" fill="none" stroke-width="1.8"/><rect x="11" y="32" width="42" height="5.5" rx="2.7" fill="#F2A900"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><circle cx="38" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M23 38.5q3-2 6 0M35 38.5q3-2 6 0" fill="none" stroke-width="2"/><path d="M26 47h12q-1 6-6 6t-6-6z" fill="#FFFFFF"/><circle cx="21.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><circle cx="42.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><path d="M44 63l11-13" fill="none" stroke="#9AA3B5" stroke-width="5"/><path d="M52 47a6 6 0 1 0 8 6l-4-1-2-3z" fill="#C2C9D6"/></g></symbol>
+  <symbol id="av-qy" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 64c0-30 9-50 22-50s22 20 22 50z" fill="#4A5578"/><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M17 37c1-12 7-17 15-17s14 5 15 17" fill="none" stroke-width="2"/><path d="M23 41h6M35 41h6" fill="none"/><path d="M23 44.5q3 1.5 6 0M35 44.5q3 1.5 6 0" fill="none" stroke="#9A7AA0" stroke-width="1.6"/><path d="M28 50h8" fill="none"/><path d="M15 36a17 17 0 0 1 34 0" fill="none" stroke-width="3"/><rect x="12" y="35" width="6" height="10" rx="3" fill="#3DE8FF"/><rect x="46" y="35" width="6" height="10" rx="3" fill="#3DE8FF"/><rect x="44" y="50" width="12" height="13" rx="2" fill="#F5F5F7"/><path d="M56 53h2a3 3 0 0 1 0 6h-2" fill="none" stroke-width="2"/><path d="M47 47c-1-2 1-3 0-5M52 47c-1-2 1-3 0-5" fill="none" stroke="#9AA3B5" stroke-width="1.6"/><path d="M46 56h2l1.5-3 2 6 1.5-3h1" fill="none" stroke="#2FBF71" stroke-width="1.6"/></g></symbol>
+  <symbol id="av-pk" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M15 35c0-13 7-20 17-20s17 7 17 20z" fill="#2F6FD6"/><path d="M16 28h32" fill="none" stroke="#1D4FA3" stroke-width="4"/><circle cx="25" cy="26" r="4.6" fill="#9BE7FF"/><circle cx="39" cy="26" r="4.6" fill="#9BE7FF"/><path d="M23 25l2-1.5M37 25l2-1.5" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><rect x="12" y="33" width="40" height="5" rx="2.5" fill="#1D4FA3"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><circle cx="38" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M22.5 37.5l6 1.5M41.5 37.5l-6 1.5" fill="none"/><path d="M28 49h8" fill="none"/><path d="M4 46l9-3 9 3v6c0 6-4 9-9 11-5-2-9-5-9-11z" fill="#3DE8FF"/><path d="M9 52l3 3 5-6" fill="none" stroke-width="2"/></g></symbol>
+  <symbol id="av-dd" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 25c6-1 10 2 14 0-2 4-6 6-11 5M45 28c5 2 8 6 13 6-4 2-9 1-12-2" fill="#FF3B5C"/><circle cx="32" cy="38" r="17" fill="#1F1F2E"/><path d="M15 33c4-1 30-1 34 0" fill="none"/><rect x="14.5" y="25" width="35" height="6" rx="3" fill="#FF3B5C"/><rect x="18" y="35" width="28" height="11" rx="5.5" fill="#FFD7B0"/><path d="M21 39l6 1.5M43 39l-6 1.5" fill="none" stroke-width="2"/><circle cx="26" cy="42" r="1.8" fill="#0B0B12" stroke="none"/><circle cx="38" cy="42" r="1.8" fill="#0B0B12" stroke="none"/><path d="M28 51q4 2 8-1" fill="none" stroke="#5A5A70"/></g></symbol>
+  <symbol id="av-tb" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M18 31c0-10 6-16 14-16s14 6 14 16z" fill="#6B4E3D"/><path d="M19 28h26" fill="none" stroke="#2B1D14" stroke-width="3.5"/><path d="M27 16q5 4 10 0" fill="none" stroke-width="1.8"/><ellipse cx="32" cy="31" rx="21" ry="4" fill="#5A3F30"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M22 37.5l6 .5" fill="none"/><path d="M27 49q4-2 9 0" fill="none"/><path d="M45 52l9 9" fill="none" stroke="#7A4B2A" stroke-width="4"/><circle cx="39" cy="43" r="8.5" fill="#C9F7FF" fill-opacity=".75"/><circle cx="39" cy="43" r="3" fill="#0B0B12" stroke="none"/><path d="M35 39.5q2-2 4-2" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></g></symbol>
+  <symbol id="av-qp" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M14 28c2-8 34-8 36 0l-3 5H17z" fill="#F5F5F7"/><rect x="18" y="31" width="28" height="4" fill="#2B2B4A"/><path d="M19 35c4 3 22 3 26 0z" fill="#0B0B12"/><circle cx="32" cy="27" r="3" fill="#FFD23F"/><rect x="20" y="38" width="10" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".5"/><rect x="34" y="38" width="10" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".5"/><path d="M30 41h4" fill="none"/><circle cx="25" cy="41.5" r="1.5" fill="#0B0B12" stroke="none"/><circle cx="39" cy="41.5" r="1.5" fill="#0B0B12" stroke="none"/><path d="M27 50h10" fill="none"/><rect x="43" y="46" width="15" height="17" rx="2" fill="#C9A86A"/><rect x="46" y="44" width="9" height="4" rx="1.5" fill="#9AA3B5"/><path d="M46 52l1.5 1.5 3-3M46 58l1.5 1.5 3-3" fill="none" stroke="#2FBF71" stroke-width="1.8"/></g></symbol>
+  <symbol id="av-hc" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M17 33c0-11 7-17 15-17s15 6 15 17z" fill="#FF8A3D"/><path d="M14 32h8" fill="none" stroke="#E0641B" stroke-width="5"/><circle cx="32" cy="16.5" r="2" fill="#E0641B"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><circle cx="38" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M23.5 37.5q2.5-1.5 5 0M35.5 37.5q2.5-1.5 5 0" fill="none" stroke-width="2"/><path d="M27 47q5 5 10 0z" fill="#FFFFFF"/><circle cx="21.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><circle cx="42.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><g fill="#7B8CDE"><path d="M3 50v10c0 2 5 3 9 3s9-1 9-3V50"/><ellipse cx="12" cy="50" rx="9" ry="3"/></g><path d="M3 55c0 2 5 3 9 3s9-1 9-3" fill="none" stroke-width="1.8"/></g></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -1164,6 +1251,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   </div>
   <ol class="wrsteps" id="wr-steps" aria-label="Các bước"></ol>
   <div class="wrbody" id="wr-body"></div>
+  <div class="roster" id="wr-roster" hidden></div>
 </dialog>
 <dialog id="mdlg" class="gfull mdlg" aria-labelledby="m-t">
   <div class="gfh">
@@ -2325,20 +2413,238 @@ function demoRemove(it){ for(const k of ["skills","agents","mcp"]) M.inv[k]=M.in
 
 /* ================= Phòng tác chiến ================= */
 const WR={prds:new Map(), cur:null, draft:{idea:"",context:""}, editing:new Set(), fbOpen:null, saveT:null, toStep4:false, sayT:null, x:null};
-const COUNCIL=[["Quân sư","Product Manager","QS","var(--prompt)",["Khách hàng thật sự cần gì ở đây?","Cắt bớt phạm vi đi, đừng ôm cả thế giới.","Ưu tiên cái làm ra tiền trước.","Ai là người dùng chính, nói rõ ra coi."]],
-  ["Tướng kỹ thuật","Tech Lead","TK","var(--mcp)",["Để tôi lục codebase xem đụng file nào…","Cái này cần migration database đó nha.","Đừng phát minh lại bánh xe, repo có sẵn hàm rồi.","Kiến trúc này chịu tải được, yên tâm."]],
-  ["Trinh sát","QA","TS","var(--agent)",["Thế nếu user bấm 2 lần thì sao?","Tiêu chí nghiệm thu phải đo được nha.","Case biên: hết chỗ, trùng giờ, mất mạng.","Không có test là toang."]],
-  ["Hoạ sĩ","UX Designer","HS","var(--skill)",["Luồng này 3 cú click là đủ rồi.","Trạng thái loading với lỗi để đâu?","Mobile trước, desktop sau.","Nút này phải to, màu phải rực."]]];
+/* ---------------- Doanh trại: the commanders who sit on the war-room council ---------------- */
+const UNITS={"san-pham":["Sản phẩm","var(--prompt)"],"ky-thuat":["Kỹ thuật","var(--mcp)"],"chat-luong":["Chất lượng","var(--agent)"],
+  "ha-tang":["Hạ tầng","var(--warn)"],"bao-mat":["Bảo mật","var(--err)"],"du-lieu":["Dữ liệu","var(--tool)"]};
+const CMD_COLORS=["prompt","mcp","agent","skill","tool","warn","ok","err"];
+const AV_ALL=["qs","tk","ts","hs","md","bd","cb","qy","pk","dd","tb","qp","hc"];
+const WR_SECTIONS=[["goal","Mục tiêu & vấn đề"],["users","Người dùng & bối cảnh"],["scope","Phạm vi"],["stories","User stories"],["functional","Yêu cầu chức năng"],
+  ["nonfunctional","Phi chức năng"],["tech","Thiết kế kỹ thuật"],["acceptance","Nghiệm thu"],["risks","Rủi ro"],["plan","Kế hoạch triển khai"]];
+const IT_ROLES=["Business Analyst","Product Owner","Product Manager","Tech Lead","Principal Engineer","Staff Engineer","Solution Architect","Backend Engineer","Frontend Engineer","Mobile Engineer",
+  "QA Engineer","SDET","DevOps Engineer","Platform Engineer","SRE","Data Engineer","ML Engineer","Application Security Engineer","Penetration Tester","Security Architect","DevSecOps Engineer","GRC / Compliance","UX/UI Designer","Technical Writer","Scrum Master"];
+const COMMANDERS=[
+ {id:"quan-su",name:"Quân sư",role:"Product Manager",unit:"san-pham",avatar:"qs",color:"prompt",motto:"Làm đúng thứ cần làm, trước khi làm cho đúng.",
+  expertise:["Product discovery","Ưu tiên theo giá trị (RICE, MoSCoW)","Mục tiêu & KPI","Phạm vi MVP"],checklist:["Vấn đề có thật và đo được không","Ai là người dùng chính","Cái gì KHÔNG làm đợt này"],lead:["goal","users","scope"],
+  lines:["Khách hàng thật sự cần gì ở đây?","Cắt bớt phạm vi đi, đừng ôm cả thế giới.","Ưu tiên cái làm ra tiền trước.","Ai là người dùng chính, nói rõ ra coi."],demo:"Làm đặt/huỷ trước, thanh toán để sau."},
+ {id:"tuong-ky-thuat",name:"Tướng kỹ thuật",role:"Tech Lead",unit:"ky-thuat",avatar:"tk",color:"mcp",motto:"Đừng phát minh lại bánh xe khi repo có sẵn.",
+  expertise:["Kiến trúc ứng dụng","Phân rã module & API design","Code review","Ước lượng effort"],checklist:["File, module nào bị đụng tới","Tái dùng được gì có sẵn","Migration và tương thích ngược"],lead:["tech","plan"],
+  lines:["Để tôi lục codebase xem đụng file nào…","Cái này cần migration database đó nha.","Đừng phát minh lại bánh xe, repo có sẵn hàm rồi.","Kiến trúc này chịu tải được, yên tâm."],demo:"Phải chống overbook ngay ở tầng database."},
+ {id:"trinh-sat",name:"Trinh sát",role:"QA Engineer",unit:"chat-luong",avatar:"ts",color:"agent",motto:"Không có test là toang.",
+  expertise:["Test strategy (unit, integration, E2E)","Case biên & regression","Dữ liệu kiểm thử"],checklist:["Tiêu chí nghiệm thu đo được","Happy path, lỗi và case biên","Cần test tự động nào"],lead:["acceptance"],
+  lines:["Thế nếu user bấm 2 lần thì sao?","Tiêu chí nghiệm thu phải đo được nha.","Case biên: hết chỗ, trùng giờ, mất mạng.","Không có test là toang."],demo:"Cần test 50 request đồng thời."},
+ {id:"hoa-si",name:"Hoạ sĩ",role:"UX/UI Designer",unit:"san-pham",avatar:"hs",color:"skill",motto:"Đẹp mà khó dùng thì cũng như không.",
+  expertise:["User flow","Trạng thái giao diện (loading, empty, error)","Accessibility (WCAG 2.2)","Mobile-first & microcopy"],checklist:["Đủ mọi trạng thái màn hình","Dùng được bằng bàn phím, đủ tương phản","Số bước tối thiểu"],lead:["stories"],
+  lines:["Luồng này 3 cú click là đủ rồi.","Trạng thái loading với lỗi để đâu?","Mobile trước, desktop sau.","Nút này phải to, màu phải rực."],demo:"Nút đặt chỗ hiện số chỗ còn lại."},
+ {id:"linh-mo-duong",name:"Lính mở đường",role:"Business Analyst / Product Owner",unit:"san-pham",avatar:"md",color:"warn",motto:"Yêu cầu mơ hồ là bãi mìn, để tôi rà trước.",
+  expertise:["Khai thác yêu cầu (requirements elicitation)","User story chuẩn INVEST","Acceptance criteria Given/When/Then","Quy trình & quy tắc nghiệp vụ","Quản lý backlog"],
+  checklist:["Quy tắc nghiệp vụ và ngoại lệ đã đủ chưa","Story có đủ nhỏ để xong trong một sprint","Ai duyệt yêu cầu, phụ thuộc bên nào"],lead:["users","stories","functional"],
+  lines:["Story này chưa đủ INVEST, tách nhỏ ra nha.","Given/When/Then đâu rồi?","Ai ký duyệt yêu cầu này?","Ngoại lệ nghiệp vụ ghi rõ ra giấy."],demo:"Tách thành 3 story: xem chỗ trống, đặt chỗ, huỷ chỗ."},
+ {id:"biet-doi",name:"Biệt đội giải quyết chiến trường",role:"Principal / Staff Engineer",unit:"ky-thuat",avatar:"bd",color:"tool",motto:"Bài toán khó cứ để đó, đội tôi lo.",
+  expertise:["System design quy mô lớn","Distributed systems","Trade-off & ADR","Scalability, consistency","Chiến lược xử lý tech debt"],
+  checklist:["Cái gì gãy trước khi tải tăng x10","Failure mode, retry và idempotency","Phương án thay thế và lý do chọn (ADR)"],lead:["tech","nonfunctional","risks"],
+  lines:["Viết ADR cho quyết định này đi.","Lúc traffic x10 thì cái gì gãy trước?","Retry mà không idempotent là toang.","Đơn giản trước, tối ưu khi có số liệu."],demo:"Dùng idempotency key cho API đặt chỗ, retry không tạo booking trùng."},
+ {id:"cong-binh",name:"Công binh hạ tầng",role:"DevOps / Platform Engineer",unit:"ha-tang",avatar:"cb",color:"warn",motto:"Đường băng sẵn sàng, cứ việc cất cánh.",
+  expertise:["CI/CD pipeline","Infrastructure as Code (Terraform)","Container & Kubernetes","Cấu hình & quản lý secrets","Release: blue-green, canary, feature flag"],
+  checklist:["Cần đổi hạ tầng hay biến môi trường gì","Deploy và rollback thế nào","Có feature flag để bật dần không"],lead:["plan","nonfunctional"],
+  lines:["Biến môi trường mới khai báo ở đâu?","Rollback trong 5 phút được không?","Bật feature flag cho 10% trước.","Pipeline đỏ là không ai được merge."],demo:"Bật sau feature flag, rollback bằng cách tắt flag."},
+ {id:"quan-y",name:"Quân y trực chiến",role:"SRE / Incident Response",unit:"ha-tang",avatar:"qy",color:"ok",motto:"3 giờ sáng sập server? Gọi tôi, nhưng log phải có.",
+  expertise:["SLI, SLO & error budget","Observability: log, metric, trace","Alerting & on-call","Incident response & postmortem","Capacity planning"],
+  checklist:["Metric nào chứng minh tính năng chạy đúng","Hỏng thì alert ai, ngưỡng nào","Có runbook xử lý sự cố chưa"],lead:["nonfunctional","risks"],
+  lines:["Metric đâu, sao biết nó chạy?","Alert này đánh thức ai lúc 3 giờ sáng?","Viết runbook trước khi lên prod.","SLO bao nhiêu phần trăm?"],demo:"Thêm metric tỉ lệ đặt chỗ lỗi, alert khi vượt 2% trong 5 phút."},
+ {id:"phong-khong",name:"Đội phòng không",role:"Application Security Engineer",unit:"bao-mat",avatar:"pk",color:"mcp",motto:"Không request nào bay qua mà chưa bị kiểm tra.",
+  expertise:["Threat modeling (STRIDE)","OWASP Top 10 & ASVS","Authentication & authorization","Validate input, encode output","Secrets & mã hoá dữ liệu"],
+  checklist:["Ai được gọi endpoint nào (authz ở từng chỗ)","Dữ liệu đầu vào được validate ở server","Secrets, dữ liệu cá nhân không lọt vào log hay client"],lead:["risks","nonfunctional"],
+  lines:["Endpoint này kiểm tra quyền chưa?","Validate ở server, đừng tin client.","Token này hết hạn khi nào?","Log mà in cả email khách là không ổn."],demo:"Kiểm tra quyền ở server: khách chỉ huỷ được booking của chính mình."},
+ {id:"doi-do",name:"Đội đỏ",role:"Red Team / Penetration Tester",unit:"bao-mat",avatar:"dd",color:"err",motto:"Muốn biết thành vững không, hỏi kẻ đi phá thành.",
+  expertise:["Abuse case & misuse story","Broken access control, IDOR","Injection: SQLi, XSS, SSRF","Lỗ hổng logic nghiệp vụ","Race condition"],
+  checklist:["Kẻ xấu lạm dụng tính năng này thế nào","Đổi ID trong request có xem được dữ liệu người khác","Gửi trùng, gửi đồng thời có phá được logic"],lead:["risks","acceptance"],
+  lines:["Đổi bookingId trong URL thử xem…","Bấm 50 lần cùng lúc thì sao?","Ô này nhận được <script> không?","Webhook này ai cũng gọi được à?"],demo:"Thử đổi bookingId để huỷ chỗ của người khác: phải bị chặn."},
+ {id:"tinh-bao",name:"Tình báo chuỗi cung ứng",role:"Software Supply Chain Security",unit:"bao-mat",avatar:"tb",color:"skill",motto:"Mỗi dependency là một người lạ vào doanh trại.",
+  expertise:["SCA & quản lý lỗ hổng dependency (CVE)","SBOM (CycloneDX, SPDX)","Pin version & lockfile","Bảo mật CI/CD, ký artifact (SLSA, Sigstore)","Giấy phép mã nguồn mở"],
+  checklist:["Thư viện mới có đáng tin, còn được bảo trì","Version đã được pin trong lockfile","Giấy phép có tương thích với sản phẩm"],lead:["tech","risks"],
+  lines:["Thư viện này commit cuối từ bao giờ?","Lockfile có trong PR chưa?","Giấy phép GPL đó, cẩn thận.","Quét CVE trước khi thêm dependency."],demo:"Gửi email bằng SDK có sẵn, không thêm thư viện mới."},
+ {id:"quan-phap",name:"Quân pháp",role:"Security Compliance & Privacy (GRC)",unit:"bao-mat",avatar:"qp",color:"prompt",motto:"Luật chơi rõ ràng thì mới đánh được lâu.",
+  expertise:["Bảo vệ dữ liệu cá nhân (quy định Việt Nam, GDPR)","PCI DSS khi xử lý thanh toán","Kiểm soát theo ISO 27001, SOC 2","Lưu trữ & xoá dữ liệu","Audit log"],
+  checklist:["Thu thập dữ liệu cá nhân nào, có cần sự đồng ý","Lưu bao lâu, xoá thế nào","Có audit log cho thao tác nhạy cảm"],lead:["nonfunctional","risks"],
+  lines:["Số điện thoại khách có cần lưu không?","Lưu bao lâu thì xoá?","Thao tác này phải có audit log.","Khách đồng ý nhận email chưa?"],demo:"Chỉ lưu tên và email khách, xoá sau 12 tháng."},
+ {id:"hau-can",name:"Hậu cần dữ liệu",role:"Data Engineer",unit:"du-lieu",avatar:"hc",color:"tool",motto:"Dữ liệu sạch thì báo cáo mới không nói dối.",
+  expertise:["Data modeling & schema migration","ETL/ELT pipeline","Data quality & validation","Tracking event & analytics","Backfill dữ liệu cũ"],
+  checklist:["Schema mới có tương thích ngược","Có cần backfill dữ liệu cũ","Cần tracking sự kiện nào để đo KPI"],lead:["tech","functional"],
+  lines:["Migration này chạy được trên bảng 10 triệu dòng không?","Dữ liệu cũ backfill thế nào?","Thêm event tracking để đo tỉ lệ đặt chỗ.","Null ở cột này nghĩa là gì?"],demo:"Thêm event workshop_booked để đo tỉ lệ chuyển đổi."},
+].map(c=>({...c,builtin:true,skills:[]}));
+const DEFAULT_SEL=["quan-su","tuong-ky-thuat","trinh-sat","hoa-si"];
+const RO={open:false, view:"list", filter:"all", custom:[], loaded:false, sel:DEFAULT_SEL.slice(), draft:null, armed:null, back:null};
+try{ const s=JSON.parse(localStorage.getItem("ccflow.council")||"null"); if(Array.isArray(s)&&s.length>=2) RO.sel=s.slice(0,6); }catch{}
+function roSaveSel(){ try{ localStorage.setItem("ccflow.council",JSON.stringify(RO.sel)); }catch{} }
+function cmdAll(){ return COMMANDERS.concat(RO.custom); }
+function cmdById(id){ return cmdAll().find(c=>c.id===id); }
+function cmdCol(c){ return `var(--${CMD_COLORS.includes(c&&c.color)?c.color:"tool"})`; }
+function cmdLines(c){ const l=(c.lines||[]).filter(Boolean); return l.length?l:[c.motto,...(c.checklist||[]).map(x=>"Soi kỹ: "+x)].filter(Boolean).concat(l.length?[]:["Để tôi xem qua đã…"]); }
+function councilMembers(){ const m=RO.sel.map(cmdById).filter(Boolean); return m.length>=2?m:DEFAULT_SEL.map(cmdById); }
+function cmdPayload(c){ return {id:c.id,name:c.name,role:c.role,unit:c.unit,avatar:c.avatar,color:c.color,motto:c.motto||"",expertise:c.expertise||[],checklist:c.checklist||[],lead:c.lead||[],skills:c.skills||[],lines:c.lines||[]}; }
+function avSvg(a){ return `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${AV_ALL.includes(a)?a:"tk"}"/></svg>`; }
+async function roLoad(){
+  if(RO.loaded) return; RO.loaded=true;
+  if(S.mode==="demo"){ try{ RO.custom=JSON.parse(localStorage.getItem("ccflow.cmds")||"[]"); }catch{ RO.custom=[]; } }
+  else try{ const r=await fetch("/api/commanders",{headers:{"X-CCFlow":"1"}}); if(r.ok) RO.custom=(await r.json()).custom||[]; }catch{}
+  RO.sel=RO.sel.filter(id=>cmdById(id)); if(RO.sel.length<2) RO.sel=DEFAULT_SEL.slice();
+  if($("#wroom").open){ if(wrStep(wrPrd())===1) wrDraw(); if(RO.open) roDraw(); }
+}
+function roApi(path,body){ return fetch("/api/commanders/"+path,{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify(body)})
+  .then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; }); }
+function roDemoStore(){ try{ localStorage.setItem("ccflow.cmds",JSON.stringify(RO.custom)); }catch{} }
+
+function roOpen(view,draft){ RO.open=true; RO.view=view||"list"; RO.draft=draft||null; RO.armed=null; RO.back=document.activeElement; const el=$("#wr-roster"); el.hidden=false; roDraw(); roFocus(); roLoad(); }
+function roClose(){ RO.open=false; RO.armed=null; $("#wr-roster").hidden=true; if(wrStep(wrPrd())===1) wrDraw(); (RO.back&&RO.back.isConnected?RO.back:$("#wr-crew"))?.focus(); }
+function roFocus(){ requestAnimationFrame(()=>{ const f=$("#wr-roster").querySelector(RO.view==="edit"?"#ro-name":".rc.on .rcpick, .rcpick, #ro-x"); f&&f.focus(); }); }
+function roCard(c){
+  const on=RO.sel.includes(c.id), full=!on&&RO.sel.length>=6, u=UNITS[c.unit]||UNITS["ky-thuat"], ex=c.expertise||[];
+  return `<article class="rc${on?" on":""}" style="--mc:${cmdCol(c)}">
+    <button type="button" class="rcpick" data-pick="${esc(c.id)}" aria-pressed="${on}"${full?' aria-disabled="true"':""} aria-label="${esc(c.name)}, ${esc(c.role)}${on?", đang trong hội đồng":""}">
+      <span class="rctop"><span class="av">${avSvg(c.avatar)}</span><span class="rcn"><b>${esc(c.name)}</b><small>${esc(c.role)}</small></span></span>
+      <span class="rcu" style="--uc:${u[1]}">${esc(u[0])}${c.builtin?"":" · tự chiêu mộ"}</span>
+      ${c.motto?`<span class="rcm">“${esc(c.motto)}”</span>`:""}
+      <span class="rcx">${ex.slice(0,3).map(x=>`<i>${esc(x)}</i>`).join("")}${ex.length>3?`<i class="more">+${ex.length-3}</i>`:""}</span>
+      <span class="rck" aria-hidden="true">${svg(on?"i-check":"i-plus","i sm")}</span>
+    </button>
+    <div class="rcact">${c.builtin
+      ? `<button type="button" class="btn btn-sm" data-clone="${esc(c.id)}" title="Tạo bản riêng để chỉnh chuyên môn">${svg("i-plus","i sm")}Nhân bản</button>`
+      : `<button type="button" class="btn btn-sm" data-edit="${esc(c.id)}">${svg("i-doc","i sm")}Sửa hồ sơ</button><button type="button" class="btn btn-sm danger${RO.armed===c.id?" armed":""}" data-del="${esc(c.id)}">${svg("i-trash","i sm")}${RO.armed===c.id?"Bấm lần nữa để giải ngũ":"Giải ngũ"}</button>`}</div>
+  </article>`;
+}
+function roDraw(){
+  const el=$("#wr-roster"); if(!el||!RO.open) return;
+  if(RO.view==="edit") return roDrawEdit();
+  const list=cmdAll().filter(c=>RO.filter==="all"||(RO.filter==="mine"?!c.builtin:c.unit===RO.filter)), n=RO.sel.length;
+  const chips=[["all","Tất cả",cmdAll().length]].concat(Object.entries(UNITS).map(([k,[l]])=>[k,l,cmdAll().filter(c=>c.unit===k).length]),[["mine","Tự chiêu mộ",RO.custom.length]]);
+  el.innerHTML=`<div class="rocard" role="dialog" aria-modal="true" aria-labelledby="ro-t">
+    <header class="rohead"><div><span class="rokick">${svg("i-council","i sm")}Doanh trại</span><h3 id="ro-t">Điều quân cho hội đồng</h3>
+      <p>Chọn từ 2 đến 6 chỉ huy. Mỗi người soi phương án đúng theo chuyên môn của mình.</p></div>
+      <button type="button" class="btn btn-sm" id="ro-x" aria-label="Đóng doanh trại">${svg("i-x","i sm")}</button></header>
+    <div class="rofilter" role="toolbar" aria-label="Lọc theo binh chủng">${chips.map(([k,l,c])=>`<button type="button" class="chip${RO.filter===k?" on":""}" data-unit="${k}" aria-pressed="${RO.filter===k}">${esc(l)} <small>${c}</small></button>`).join("")}</div>
+    <div class="rogrid">
+      <button type="button" class="rnew" data-ronew="1">${svg("i-plus")}<b>Chiêu mộ chỉ huy mới</b><span>Tự đặt mật danh, vai trò IT, chuyên môn và checklist</span></button>
+      ${list.map(roCard).join("")||`<p class="wrnote">Chưa có chỉ huy nào trong binh chủng này.</p>`}
+    </div>
+    <footer class="rofoot">
+      <div class="rosel"><span class="stack">${RO.sel.map(cmdById).filter(Boolean).map(c=>`<span class="av" style="--mc:${cmdCol(c)}" title="${esc(c.name)}">${avSvg(c.avatar)}</span>`).join("")}</span>
+        <span><b>${n}/6 chỉ huy</b><small>${n<2?"Cần ít nhất 2 người mới họp được":n>=6?"Đủ quân số tối đa":"Có thể thêm "+(6-n)+" người nữa"}</small></span></div>
+      <div class="wract"><button type="button" class="btn btn-sm" data-roreset="1">Về đội hình gốc</button><button type="button" class="btn btn-go" id="ro-done"${n<2?" disabled":""}>${svg("i-check","i sm")}Chốt đội hình</button></div>
+    </footer></div>`;
+}
+function roBlank(){ return {id:"",name:"",role:"",unit:"ky-thuat",avatar:"tk",color:"tool",motto:"",expertise:[],checklist:[],lead:[],skills:[],lines:[]}; }
+function roDrawEdit(){
+  const d=RO.draft, el=$("#wr-roster");
+  const skills=((M.inv&&M.inv.skills)||[]).filter(s=>s.invocable!==false).map(s=>s.name);
+  el.innerHTML=`<div class="rocard edit" role="dialog" aria-modal="true" aria-labelledby="ro-t">
+    <header class="rohead"><div><span class="rokick">${svg("i-plus","i sm")}${d.id?"Chỉnh sửa hồ sơ":"Chiêu mộ"}</span><h3 id="ro-t">${d.id?"Hồ sơ chỉ huy":"Chiêu mộ chỉ huy mới"}</h3>
+      <p>Những gì bạn nhập được đưa thẳng vào đề bài của hội đồng.</p></div>
+      <button type="button" class="btn btn-sm" data-roback="1">${svg("i-undo","i sm")}Về doanh trại</button></header>
+    <div class="roedit">
+      <div class="roform">
+        <div class="rorow"><label class="fld"><span class="vk">Mật danh *</span><input id="ro-name" class="inp" maxlength="40" value="${esc(d.name)}" placeholder="VD: Pháo binh hiệu năng"></label>
+          <label class="fld"><span class="vk">Vai trò trong ngành IT *</span><input id="ro-role" class="inp" maxlength="60" list="ro-roles" value="${esc(d.role)}" placeholder="VD: Performance Engineer"><datalist id="ro-roles">${IT_ROLES.map(r=>`<option value="${esc(r)}">`).join("")}</datalist></label></div>
+        <div class="fld"><span class="vk" id="ro-unit-l">Binh chủng</span><div class="roopts" role="radiogroup" aria-labelledby="ro-unit-l">${Object.entries(UNITS).map(([k,[l,c]])=>`<button type="button" role="radio" aria-checked="${d.unit===k}" class="chip${d.unit===k?" on":""}" data-dunit="${k}" style="--uc:${c}">${esc(l)}</button>`).join("")}</div></div>
+        <div class="rorow"><div class="fld"><span class="vk" id="ro-av-l">Chân dung</span><div class="roav" role="radiogroup" aria-labelledby="ro-av-l">${AV_ALL.map(a=>`<button type="button" role="radio" aria-checked="${d.avatar===a}" aria-label="Chân dung ${a}" class="${d.avatar===a?"on":""}" data-dav="${a}" style="--mc:${cmdCol(d)}">${avSvg(a)}</button>`).join("")}</div></div>
+          <div class="fld"><span class="vk" id="ro-col-l">Màu áo</span><div class="rocol" role="radiogroup" aria-labelledby="ro-col-l">${CMD_COLORS.map(c=>`<button type="button" role="radio" aria-checked="${d.color===c}" aria-label="Màu ${c}" class="${d.color===c?"on":""}" data-dcol="${c}" style="--sw:var(--${c})"></button>`).join("")}</div></div></div>
+        <label class="fld"><span class="vk">Câu cửa miệng</span><input id="ro-motto" class="inp" maxlength="120" value="${esc(d.motto)}" placeholder="VD: Chậm 100ms là mất 1% doanh thu."></label>
+        <div class="rorow">
+          <label class="fld"><span class="vk">Chuyên môn * <small>(mỗi dòng một kỹ năng)</small></span><textarea id="ro-exp" class="inp ta sm" rows="5" placeholder="Load testing (k6, JMeter)&#10;Profiling CPU, memory&#10;Caching & CDN">${esc((d.expertise||[]).join("\n"))}</textarea></label>
+          <label class="fld"><span class="vk">Checklist khi họp <small>(mỗi dòng một điều phải soi)</small></span><textarea id="ro-chk" class="inp ta sm" rows="5" placeholder="p95 latency của API mới là bao nhiêu&#10;Có N+1 query không">${esc((d.checklist||[]).join("\n"))}</textarea></label></div>
+        <div class="fld"><span class="vk" id="ro-lead-l">Phụ trách phần nào của PRD</span><div class="roopts" role="group" aria-labelledby="ro-lead-l">${WR_SECTIONS.map(([k,l])=>`<button type="button" aria-pressed="${(d.lead||[]).includes(k)}" class="chip${(d.lead||[]).includes(k)?" on":""}" data-dlead="${k}">${esc(l)}</button>`).join("")}</div></div>
+        <div class="rorow">
+          <label class="fld"><span class="vk">Claude Code skill dùng khi họp <small>(không bắt buộc, cách nhau dấu phẩy)</small></span><input id="ro-skills" class="inp" value="${esc((d.skills||[]).join(", "))}" placeholder="${esc(skills.slice(0,2).join(", ")||"security-review")}" list="ro-skl"><datalist id="ro-skl">${skills.map(s=>`<option value="${esc(s)}">`).join("")}</datalist></label>
+          <label class="fld"><span class="vk">Câu thoại lúc họp <small>(không bắt buộc, mỗi dòng một câu)</small></span><textarea id="ro-lines" class="inp ta sm" rows="2" placeholder="Trang này load mất bao lâu?">${esc((d.lines||[]).join("\n"))}</textarea></label></div>
+      </div>
+      <aside class="roprev" aria-label="Xem trước"><span class="vk">Xem trước</span><div id="ro-prev"></div></aside>
+    </div>
+    <footer class="rofoot"><p class="wrnote">* bắt buộc. Chỉ huy tự chiêu mộ được lưu trong <code>data/commanders.json</code>.</p>
+      <div class="wract"><button type="button" class="btn" data-roback="1">Huỷ</button><button type="button" class="btn btn-go" id="ro-save">${svg("i-check","i sm")}${d.id?"Lưu hồ sơ":"Chiêu mộ"}</button></div></footer></div>`;
+  roPrev();
+}
+function roPrev(){
+  const d=RO.draft, el=$("#ro-prev"); if(!el) return;
+  const c={...d,name:d.name||"Mật danh",role:d.role||"Vai trò IT",expertise:d.expertise.length?d.expertise:["Chuyên môn sẽ hiện ở đây"]};
+  const lead=(d.lead||[]).map(k=>(WR_SECTIONS.find(s=>s[0]===k)||[k,k])[1]);
+  el.innerHTML=`<div class="rc on preview" style="--mc:${cmdCol(c)}"><div class="rcpick" aria-hidden="true">
+      <span class="rctop"><span class="av">${avSvg(c.avatar)}</span><span class="rcn"><b>${esc(c.name)}</b><small>${esc(c.role)}</small></span></span>
+      <span class="rcu" style="--uc:${(UNITS[c.unit]||UNITS["ky-thuat"])[1]}">${esc((UNITS[c.unit]||UNITS["ky-thuat"])[0])}</span>
+      ${c.motto?`<span class="rcm">“${esc(c.motto)}”</span>`:""}
+      <span class="rcx">${c.expertise.slice(0,4).map(x=>`<i>${esc(x)}</i>`).join("")}</span></div></div>
+    <div class="rob"><b>Đề bài gửi hội đồng</b>
+      <p><code>${esc(c.name)} (${esc(c.role)})</code></p>
+      <p>Chuyên môn: ${esc(c.expertise.join("; "))}.</p>
+      ${d.checklist.length?`<p>Khi họp phải soi kỹ: ${esc(d.checklist.join("; "))}.</p>`:""}
+      ${lead.length?`<p>Chịu trách nhiệm chính: ${esc(lead.join(", "))}.</p>`:""}
+      ${d.skills.length?`<p>Dùng skill: ${esc(d.skills.join(", "))}.</p>`:""}</div>`;
+}
+const roSplit=v=>String(v||"").split("\n").map(s=>s.replace(/^\s*[-•*]\s*/,"").trim()).filter(Boolean);
+$("#wr-roster").addEventListener("input",e=>{ const t=e.target, d=RO.draft; if(!d) return;
+  if(t.id==="ro-name") d.name=t.value; else if(t.id==="ro-role") d.role=t.value; else if(t.id==="ro-motto") d.motto=t.value;
+  else if(t.id==="ro-exp") d.expertise=roSplit(t.value); else if(t.id==="ro-chk") d.checklist=roSplit(t.value);
+  else if(t.id==="ro-lines") d.lines=roSplit(t.value); else if(t.id==="ro-skills") d.skills=t.value.split(/[,\s]+/).map(s=>s.trim()).filter(s=>/^[\w.:\/-]+$/.test(s)).slice(0,6);
+  roPrev(); });
+$("#wr-roster").addEventListener("click",async e=>{
+  if(e.target.id==="wr-roster"){ return RO.view==="edit"?null:roClose(); }   // click on the backdrop
+  const t=e.target.closest("button"); if(!t) return;
+  const d=RO.draft;
+  if(t.id==="ro-x"||t.id==="ro-done"){ if(RO.sel.length<2) return toast("Hội đồng cần ít nhất 2 chỉ huy.","err"); roClose(); return; }
+  if(t.dataset.unit){ RO.filter=t.dataset.unit; roDraw(); $(`#wr-roster [data-unit="${RO.filter}"]`)?.focus(); return; }
+  if(t.dataset.pick){ const id=t.dataset.pick, i=RO.sel.indexOf(id);
+    if(i>=0) RO.sel.splice(i,1); else if(RO.sel.length>=6) return toast("Hội đồng tối đa 6 chỉ huy. Cho bớt một người ra trước đã.","warn"); else RO.sel.push(id);
+    roSaveSel(); roDraw(); $(`#wr-roster [data-pick="${CSS.escape(id)}"]`)?.focus(); return; }
+  if(t.dataset.roreset){ RO.sel=DEFAULT_SEL.slice(); roSaveSel(); roDraw(); return; }
+  if(t.dataset.ronew){ RO.view="edit"; RO.draft=roBlank(); roDraw(); roFocus(); if(!M.inv) mLoadQuiet(); return; }
+  if(t.dataset.clone){ const c=cmdById(t.dataset.clone); RO.view="edit"; RO.draft={...roBlank(),...JSON.parse(JSON.stringify(cmdPayload(c))),id:"",name:c.name+" (bản riêng)"}; roDraw(); roFocus(); if(!M.inv) mLoadQuiet(); return; }
+  if(t.dataset.edit){ const c=cmdById(t.dataset.edit); RO.view="edit"; RO.draft={...roBlank(),...JSON.parse(JSON.stringify(cmdPayload(c)))}; roDraw(); roFocus(); if(!M.inv) mLoadQuiet(); return; }
+  if(t.dataset.del){ const id=t.dataset.del;
+    if(RO.armed!==id){ RO.armed=id; roDraw(); $(`#wr-roster [data-del="${CSS.escape(id)}"]`)?.focus(); clearTimeout(RO.armT); RO.armT=setTimeout(()=>{ if(RO.armed===id){ RO.armed=null; roDraw(); } },3000); return; }
+    try{ if(S.mode!=="demo") await roApi("delete",{id}); RO.custom=RO.custom.filter(c=>c.id!==id); if(S.mode==="demo") roDemoStore();
+      RO.sel=RO.sel.filter(x=>x!==id); if(RO.sel.length<2) RO.sel=DEFAULT_SEL.slice(); roSaveSel(); RO.armed=null; roDraw(); toast("Đã cho chỉ huy giải ngũ.","ok"); }
+    catch(x){ toast(x.message,"err"); } return; }
+  if(t.dataset.roback){ RO.view="list"; RO.draft=null; roDraw(); roFocus(); return; }
+  if(!d) return;
+  if(t.dataset.dunit){ d.unit=t.dataset.dunit; roDrawEdit(); $(`#wr-roster [data-dunit="${d.unit}"]`)?.focus(); return; }
+  if(t.dataset.dav){ d.avatar=t.dataset.dav; roDrawEdit(); $(`#wr-roster [data-dav="${d.avatar}"]`)?.focus(); return; }
+  if(t.dataset.dcol){ d.color=t.dataset.dcol; roDrawEdit(); $(`#wr-roster [data-dcol="${d.color}"]`)?.focus(); return; }
+  if(t.dataset.dlead){ const k=t.dataset.dlead; d.lead=d.lead.includes(k)?d.lead.filter(x=>x!==k):d.lead.concat(k); roDrawEdit(); $(`#wr-roster [data-dlead="${k}"]`)?.focus(); return; }
+  if(t.id==="ro-save"){
+    const name=d.name.trim(), role=d.role.trim();
+    if(name.length<2){ $("#ro-name").focus(); return toast("Chỉ huy cần một mật danh (ít nhất 2 ký tự).","err"); }
+    if(role.length<2){ $("#ro-role").focus(); return toast("Điền vai trò trong ngành IT, ví dụ Business Analyst.","err"); }
+    if(!d.expertise.length){ $("#ro-exp").focus(); return toast("Thêm ít nhất một chuyên môn.","err"); }
+    if(cmdAll().some(c=>c.id!==d.id&&c.name.trim().toLowerCase()===name.toLowerCase())){ $("#ro-name").focus(); return toast(`Đã có chỉ huy tên “${name}”.`,"err"); }
+    t.disabled=true;
+    try{ const body={...cmdPayload({...d,name,role}),id:d.id};
+      const saved = S.mode==="demo" ? {...body,id:d.id||"c-"+Math.random().toString(16).slice(2,10)} : await roApi("save",body);
+      const isNew=!RO.custom.some(c=>c.id===saved.id);
+      RO.custom = isNew ? RO.custom.concat(saved) : RO.custom.map(c=>c.id===saved.id?saved:c);
+      if(S.mode==="demo") roDemoStore();
+      if(isNew && RO.sel.length<6){ RO.sel.push(saved.id); roSaveSel(); }
+      RO.view="list"; RO.draft=null; RO.filter="all"; roDraw();
+      toast(isNew?`${saved.name} đã nhập ngũ${RO.sel.includes(saved.id)?" và vào hội đồng":""}.`:"Đã lưu hồ sơ chỉ huy.","ok");
+      requestAnimationFrame(()=>$(`#wr-roster [data-pick="${CSS.escape(saved.id)}"]`)?.focus());
+    }catch(x){ t.disabled=false; toast(x.message,"err"); }
+  }
+});
+$("#wr-roster").addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); if(RO.view==="edit"){ RO.view="list"; RO.draft=null; roDraw(); roFocus(); } else roClose(); return; }
+  if(e.key==="Tab"){ const f=[...$("#wr-roster").querySelectorAll("button:not([disabled]),input,textarea")].filter(x=>x.offsetParent);
+    const i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } }
+});
+async function mLoadQuiet(){ try{ if(S.mode==="demo") M.inv=demoInventory(); else M.inv=await mApi("/api/arsenal"); if(RO.view==="edit"){ const dl=$("#ro-skl"); if(dl) dl.innerHTML=(M.inv.skills||[]).filter(s=>s.invocable!==false).map(s=>`<option value="${esc(s.name)}">`).join(""); } }catch{} }
+
+function wrRoster(p){ return (p&&p.roster&&p.roster.length) ? p.roster.map(r=>({...(cmdById(r.id)||{}),...r})) : DEFAULT_SEL.map(cmdById); }
 function wrApi(action, body){ return fetch("/api/prd/"+action,{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify(body)})
   .then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; }); }
 function wrCwd(){ const ss=S.sessions.get(S.current); const P=ss?projKey(ss):(projects()[0]?.path||""); return P&&P[0]!=="("?P:""; }
 function wrSlug(s){ return String(s||"").replace(/đ/g,"d").replace(/Đ/g,"D").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50)||"phuong-an"; }
 function wrPrd(){ return WR.prds.get(WR.cur); }
 function wrStep(p){ if(!p) return 1; if(p.status==="meeting") return 2; if(p.status==="exported"||WR.toStep4) return 4; return 3; }
-function openRoom(){ $("#wroom").showModal(); wrDraw(); }
+function openRoom(){ $("#wroom").showModal(); wrDraw(); roLoad(); }
 $("#warroom").onclick=openRoom;
 $("#wr-x").onclick=()=>$("#wroom").close();
-$("#wroom").addEventListener("close",()=>{ clearInterval(WR.sayT); WR.abort=false; });
+$("#wroom").addEventListener("close",()=>{ clearInterval(WR.sayT); WR.abort=false; RO.open=false; $("#wr-roster").hidden=true; });
 /* plan picker: same custom listbox as the session dropdown */
 const WST={meeting:["Đang họp","var(--mcp)","i-council"],review:["Chờ duyệt","var(--prompt)","i-doc"],failed:["Họp hỏng","var(--err)","i-x"],exported:["Đã xuất quân","var(--ok)","i-sword"],cancelled:["Đã huỷ","var(--muted)","i-trash"]};
 const WDD={open:false,idx:0,ids:[]};
@@ -2412,30 +2718,31 @@ function wrDraw(){
   if(step===3){ const b=$("#wr-body"); if(!b._spy){ b._spy=1; b.addEventListener("scroll",()=>requestAnimationFrame(wrSpy),{passive:true}); } WR.spy=null; wrSpy(); }
   clearInterval(WR.sayT); if(step===2){ WR.sayT=setInterval(wrSay,2600); wrDrawMeetingTools(); }
 }
-function councilHTML(wide){
-  return `<div class="council${wide?" wide":""}">${COUNCIL.map(([n,r,ini,c,lines],i)=>`<div class="mem" style="--mc:${c}">
-    <div style="display:flex;gap:10px;align-items:center"><span class="av" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#av-${ini.toLowerCase()}"/></svg></span><span><span class="nm">${esc(n)}</span><br><span class="rl">${esc(r)}</span></span></div>
-    <div class="say" id="say-${i}">${esc(lines[0])}</div></div>`).join("")}</div>`;
+function councilHTML(list,wide){
+  WR.sayList=list;
+  return `<div class="council${wide?" wide":""}${list.length>4?" many":""}">${list.map((c,i)=>`<div class="mem" style="--mc:${cmdCol(c)}">
+    <div style="display:flex;gap:10px;align-items:center;min-width:0"><span class="av" aria-hidden="true">${avSvg(c.avatar)}</span><span style="min-width:0"><span class="nm">${esc(c.name)}</span><br><span class="rl">${esc(c.role)}</span></span></div>
+    <div class="say" id="say-${i}">${esc(cmdLines(c)[0])}</div></div>`).join("")}</div>`;
 }
 function wrStep1(){
   const cwd=wrCwd();
   return `<div class="wrwrap"><div class="wrgrid eq">
-    <div class="wrcard col"><h3>${svg("i-msg","i sm")}Chỉ huy trình bày ý tưởng</h3>
+    <div class="wrcard col"><h3>${svg("i-msg","i sm")}Tổng tư lệnh trình bày ý tưởng</h3>
       <label class="fld fill"><span class="vk">Ý tưởng / concept</span><textarea id="wr-idea" class="inp ta" placeholder="Ví dụ: Cho khách đặt chỗ workshop ngay trong booking flow. Mỗi workshop có giới hạn chỗ, khách nhận email xác nhận, admin xem danh sách người tham gia…">${esc(WR.draft.idea)}</textarea></label>
       <label class="fld" style="margin-top:12px"><span class="vk">Bối cảnh, ràng buộc (không bắt buộc)</span><textarea id="wr-ctx" class="inp ta sm" placeholder="Deadline, công nghệ bắt buộc, thứ KHÔNG được đụng vào…">${esc(WR.draft.context)}</textarea></label>
       <p class="wrnote">Chiến trường: ${cwd?`<code>${esc(shortPath(cwd))}</code> (project đang chọn trên top bar). Hội đồng chỉ <b>đọc</b> code để hiểu bối cảnh, không sửa gì.`:`<b style="color:var(--err)">chưa chọn project</b>. Chọn session hoặc project trên top bar trước.`}</p>
       <div class="wract"><button class="btn btn-go" id="wr-go"${cwd?"":" disabled"}>${svg("i-council","i sm")}Triệu tập hội đồng</button></div>
     </div>
-    <div class="wrcard col"><h3>${svg("i-council","i sm")}Hội đồng hôm nay</h3>${councilHTML(false)}
-      <p class="wrmotto"><b>4 cái đầu, 1 phương án, 0 chỗ cho đoán mò.</b><span>Bạn chốt từng phần, rồi mới xuất quân.</span></p></div>
+    <div class="wrcard col"><h3>${svg("i-council","i sm")}Hội đồng hôm nay <button type="button" class="btn btn-sm crewbtn" id="wr-crew">${svg("i-council","i sm")}Điều quân <small>${councilMembers().length}/6</small></button></h3>${councilHTML(councilMembers(),false)}
+      <p class="wrmotto"><b>${councilMembers().length} cái đầu, 1 phương án, 0 chỗ cho đoán mò.</b><span>Bạn chốt từng phần, rồi mới xuất quân.</span></p></div>
   </div></div>`;
 }
 function wrStep2(p){
   return `<div class="wrwrap meeting">
     <div class="wrcard"><h3>${svg("i-load","i sm")}Hội đồng đang họp kín… <span class="vk" style="margin-left:auto"><span data-start="${p.created}">${fmtDur((Date.now()/1000-p.created)*1000)}</span></span></h3>
       <p class="wrnote" style="margin:0 0 14px"><b>Ý tưởng:</b> ${esc(p.idea.slice(0,300))}${p.idea.length>300?"…":""}</p>
-      ${councilHTML(true)}
-      <h3 style="margin-top:18px">${svg("i-eye","i sm")}Tướng kỹ thuật đang lục hồ sơ dự án</h3><div class="mtools" id="wr-tools"></div>
+      ${councilHTML(wrRoster(p),true)}
+      <h3 style="margin-top:18px">${svg("i-eye","i sm")}Hội đồng đang lục hồ sơ dự án</h3><div class="mtools" id="wr-tools"></div>
       <div class="wract"><button class="btn btn-defuse" id="wr-stop">${svg("i-stop","i sm")}Giải tán hội đồng</button></div></div></div>`;
 }
 function wrDrawMeetingTools(){
@@ -2443,7 +2750,7 @@ function wrDrawMeetingTools(){
   const tools=(r&&r.tools)||[];
   el.innerHTML = tools.length ? tools.slice(-12).map(tl=>`<span class="chip ${tl.status==="running"?"run":""}">${svg(tl.status==="running"?"i-load":"i-check","i sm")}${esc(tl.name)}${tl.brief?": "+esc(tl.brief.slice(0,40)):""}</span>`).join("") : `<span class="wrnote">Đang mở hồ sơ dự án…</span>`;
 }
-function wrSay(){ COUNCIL.forEach(([, , , ,lines],i)=>{ const el=$("#say-"+i); if(el && Math.random()<.6){ el.textContent=lines[Math.floor(Math.random()*lines.length)]; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; } }); wrDrawMeetingTools(); }
+function wrSay(){ (WR.sayList||[]).forEach((c,i)=>{ const el=$("#say-"+i), lines=cmdLines(c); if(el && Math.random()<.6){ el.textContent=lines[Math.floor(Math.random()*lines.length)]; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; } }); wrDrawMeetingTools(); }
 function wrCancelled(p){
   const c=p.cancelled||{}, n=(p.sections||[]).length, ok=(p.sections||[]).filter(s=>s.approved).length;
   const when=c.ts?new Date(c.ts*1000).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"";
@@ -2497,10 +2804,12 @@ function wrDossier(p,ok,n){
   const pct=n?ok/n:0, R=34, C=2*Math.PI*R, col=pct>=1?"var(--ok)":pct>=.5?"var(--prompt)":"var(--agent)";
   const qOpen=(p.questions||[]).filter(q=>!(q.answer||"").trim()).length;
   const when=new Date((p.created||Date.now()/1000)*1000).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
-  const notes=(p.council||[]).map((c,i)=>{ const [av,cc]=ROLE_AV[String(c.role).toLowerCase().trim()]||["qs","var(--tool)"];
+  const ros=wrRoster(p), nn=(p.council||[]).length||1, cols=nn<=4?nn:3;
+  const notes=(p.council||[]).map((c,i)=>{ const key=String(c.role).toLowerCase().trim(), m=ros.find(r=>r.name.toLowerCase()===key), legacy=ROLE_AV[key];
+    const av=m?m.avatar:legacy?legacy[0]:"qs", cc=m?cmdCol(m):legacy?legacy[1]:"var(--tool)", sub=m?m.role:({qs:"Product Manager",tk:"Tech Lead",ts:"QA",hs:"UX Designer"})[av]||"";
     return `<figure class="pin" style="--pc:${cc};--rot:${[-2.5,1.8,-1.2,2.4][i%4]}deg">
       <span class="tack" aria-hidden="true"></span>
-      <figcaption><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${av}"/></svg></span><span><b>${esc(c.role)}</b><small>${esc(({qs:"Product Manager",tk:"Tech Lead",ts:"QA",hs:"UX Designer"})[av])}</small></span></figcaption>
+      <figcaption><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${av}"/></svg></span><span><b>${esc(c.role)}</b><small>${esc(sub)}</small></span></figcaption>
       <blockquote>${esc(c.note).replace(/([/_.])(?=\w)/g,"$1<wbr>").replace(/`([^`]+)`/g,"<code>$1</code>")}</blockquote></figure>`; }).join("");
   return `<section class="dossier" aria-label="Hồ sơ tác chiến">
     <div class="dtop"><span class="cls">TUYỆT MẬT</span>
@@ -2520,7 +2829,7 @@ function wrDossier(p,ok,n){
       </div>
     </div>
     ${notes?`<div class="board"><div class="bh"><span>Biên bản họp kín</span><small>${(p.council||[]).length} ý kiến</small></div>
-      <div class="pins"><svg class="string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 2Q25 9 37.5 2Q50 9 62.5 2Q75 9 87.5 2"/></svg>${notes}</div></div>`:""}
+      <div class="pins" style="--cols:${cols}">${cols>1?`<svg class="string" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="${Array.from({length:cols},(_,k)=>{ const x=(2*k+1)*50/cols; return k?`Q${(x-50/cols).toFixed(2)} 9 ${x.toFixed(2)} 2`:`M${x.toFixed(2)} 2`; }).join("")}"/></svg>`:""}${notes}</div></div>`:""}
   </section>`;
 }
 const SEC_IC={goal:"i-target",users:"i-user",scope:"i-map",stories:"i-doc",functional:"i-hammer",nonfunctional:"i-shield",tech:"i-graph",acceptance:"i-check",risks:"i-bomb",plan:"i-rocket"};
@@ -2641,11 +2950,13 @@ $("#wroom").addEventListener("click",async e=>{
   const p=wrPrd();
   const fail=x=>toast(x.message,"err");
   if(t.dataset.jump){ e.preventDefault(); document.getElementById("sec-"+t.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(t.id==="wr-crew"){ roOpen(); return; }
   if(t.id==="wr-go"||t.id==="wr-retry"){
     const retry=t.id==="wr-retry", idea=retry?p.idea:WR.draft.idea.trim(), context=retry?p.context:WR.draft.context.trim(), cwd=retry?p.cwd:wrCwd();
     if(idea.length<10) return fail(new Error("Kể thêm chút về ý tưởng cho hội đồng có cái mà họp."));
     t.disabled=true;
-    try{ const np = S.mode==="demo" ? demoCouncil(idea,context,cwd) : await wrApi("create",{idea,context,cwd});
+    const members=councilMembers();
+    try{ const np = S.mode==="demo" ? demoCouncil(idea,context,cwd,members) : await wrApi("create",{idea,context,cwd,council:members.map(cmdPayload)});
       WR.prds.set(np.id,np); WR.cur=np.id; WR.toStep4=false; WR.x=null; WR.editing.clear(); if(!retry) WR.draft={idea:"",context:""}; wrDraw(); }
     catch(x){ t.disabled=false; fail(x); }
     return;
@@ -2697,9 +3008,11 @@ $("#wroom").addEventListener("click",async e=>{
   }
 });
 /* demo: a canned council so the whole flow can be tried without a server */
-function demoCouncil(idea,context,cwd){
+function demoCouncil(idea,context,cwd,members){
+  members=members||DEFAULT_SEL.map(cmdById);
   const id=Array.from({length:12},()=>"0123456789abcdef"[Math.floor(Math.random()*16)]).join(""), run="sim"+id.slice(0,6), now=Date.now()/1000;
-  const p={id,status:"meeting",idea,context,cwd,created:now,updated:now,title:"Hội đồng đang họp…",summary:"",council:[],sections:[],questions:[],run_id:run};
+  const p={id,status:"meeting",idea,context,cwd,created:now,updated:now,title:"Hội đồng đang họp…",summary:"",council:[],sections:[],questions:[],run_id:run,
+    roster:members.map(c=>({id:c.id,name:c.name,role:c.role,avatar:c.avatar,color:c.color,lines:c.lines||[]}))};
   applyRun({run_id:run,kind:"start",run:{run_id:run,purpose:"council",prompt:idea,cwd,mode:"dontAsk",status:"running",started:now,text:"",tools:[]}});
   const steps=[["Read","README.md"],["Glob","src/**/*.ts"],["Read","src/booking/flow.ts"],["Grep","createBooking"],["Read","prisma/schema.prisma"]];
   steps.forEach(([n,b],i)=>setTimeout(()=>{ if(WR.demoStop===id) return; applyRun({run_id:run,kind:"tool",tool:{id:run+i,name:n,brief:b,status:"running"}}); setTimeout(()=>applyRun({run_id:run,kind:"tool_done",id:run+i,status:"done"}),700); },600+i*900));
@@ -2716,7 +3029,7 @@ function demoCouncil(idea,context,cwd){
       ["risks","Rủi ro","- Overbook do race condition: khoá dòng bằng `SELECT … FOR UPDATE`\n- Email vào spam: cấu hình SPF/DKIM"],
       ["plan","Kế hoạch triển khai","1. Migration database\n2. API đặt và huỷ\n3. UI danh sách và đặt chỗ\n4. Email xác nhận\n5. Test e2e"]];
     Object.assign(p,{status:"review",title:"Đặt chỗ workshop trong booking flow",summary:"Cho khách tự đặt và huỷ chỗ workshop có giới hạn số lượng, nhận email xác nhận; admin xem danh sách người tham gia.",
-      council:[{role:"Quân sư",note:"Làm đặt/huỷ trước, thanh toán để sau."},{role:"Tướng kỹ thuật",note:"Phải chống overbook ngay ở tầng database."},{role:"Trinh sát",note:"Cần test 50 request đồng thời."},{role:"Hoạ sĩ",note:"Nút đặt chỗ hiện số chỗ còn lại."}],
+      council:members.map(c=>({role:c.name,note:c.demo||("Soi kỹ: "+((c.checklist||[])[0]||(c.expertise||[])[0]||"phạm vi")+".")})),
       sections:S2.map(([sid,title,content])=>({id:sid,title,content,original:content,approved:false,revisions:[]})),
       questions:[{q:"Có cho đặt nhiều hơn 1 chỗ mỗi lần không?",answer:""},{q:"Hạn huỷ là 24 giờ hay 48 giờ?",answer:""}],updated:Date.now()/1000});
     applyRun({run_id:run,kind:"end",run:{run_id:run,purpose:"council",status:"done",ended:Date.now()/1000}});
@@ -2726,7 +3039,7 @@ function demoCouncil(idea,context,cwd){
 }
 function demoRevise(p,id,fb){
   setTimeout(()=>{ const s=p.sections.find(x=>x.id===id); s.revisions.push({ts:Date.now()/1000,feedback:fb,before:s.content,note:"Đã thêm theo góp ý: "+fb.slice(0,60)});
-    s.content=s.content+`\n\n**Theo góp ý của chỉ huy:** ${fb}`; s.revising=false; s.approved=false; wrTakePrd(p); },2200);
+    s.content=s.content+`\n\n**Theo góp ý của tổng tư lệnh:** ${fb}`; s.revising=false; s.approved=false; wrTakePrd(p); },2200);
 }
 
 /* ================= detail dialog ================= */
@@ -2790,7 +3103,7 @@ $("#clear").onclick = async ()=>{
 };
 $("#demo").onclick = ()=>{ S.mode==="demo" ? stopDemo() : startDemo(); };
 /* floating popups: never take space in the layout, live above open dialogs, close themselves */
-const POP={err:{ic:"i-bomb",ms:3000,t:["Khoan đã, chỉ huy!","Báo động đỏ!","Ối dồi ôi!","Kẹt đạn rồi!"]},
+const POP={err:{ic:"i-bomb",ms:3000,t:["Khoan đã, tư lệnh!","Báo động đỏ!","Ối dồi ôi!","Kẹt đạn rồi!"]},
   warn:{ic:"i-eye",ms:3500,t:["Lưu ý nè","Trinh sát báo về"]},
   ok:{ic:"i-check",ms:3500,t:["Ngon lành!","Chốt đơn!","Xong phim!"]}};
 function toast(msg,type){
