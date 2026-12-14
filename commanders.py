@@ -20,6 +20,8 @@ AVATARS = ("qs", "tk", "ts", "hs", "md", "bd", "cb", "qy", "pk", "dd", "tb", "qp
 UNITS = ("san-pham", "ky-thuat", "chat-luong", "ha-tang", "bao-mat", "du-lieu")
 COLORS = ("prompt", "mcp", "agent", "skill", "tool", "warn", "ok", "err")
 MAX_CUSTOM = 40
+BUFF_MAX, BUFF_CHARS, COUNCIL_BUFF_CHARS = 3, 6000, 48000
+BUFF_SOURCES = ("paste", "file", "skill")
 MIN_COUNCIL, MAX_COUNCIL = 2, 6
 _lock = threading.Lock()
 
@@ -37,6 +39,36 @@ def _list(v, n_items: int, n_chars: int) -> list[str]:
         if t and t not in out:
             out.append(t)
     return out[:n_items]
+
+
+def clean_buff(b: dict) -> dict:
+    """A buff is a SKILL loaded into one commander: pasted text, an uploaded .md, or an installed Claude Code skill."""
+    if not isinstance(b, dict):
+        raise ValueError("Buff không hợp lệ.")
+    src = b.get("source") if b.get("source") in BUFF_SOURCES else "paste"
+    name = _text(b.get("name"), 60)
+    ref = _text(b.get("ref"), 64)
+    content = str(b.get("content") or "").replace("\r\n", "\n").strip()
+    if src == "skill":
+        if not re.fullmatch(r"[\w.:\-/]+", ref or ""):
+            raise ValueError("Buff từ skill cần tên skill hợp lệ.")
+        name, content = name or ref, ""          # the SKILL.md is read on the server when the council meets
+    else:
+        if not content:
+            raise ValueError(f"Buff “{name or 'chưa đặt tên'}” chưa có nội dung.")
+        if len(content) > BUFF_CHARS:
+            raise ValueError(f"Buff “{name}” dài quá {BUFF_CHARS} ký tự. Rút gọn bớt nhé.")
+    if len(name) < 2:
+        raise ValueError("Buff cần một cái tên (ít nhất 2 ký tự).")
+    return {"id": _text(b.get("id"), 24) or "b-" + uuid.uuid4().hex[:6], "name": name, "desc": _text(b.get("desc"), 200),
+            "source": src, "ref": ref if src == "skill" else "", "content": content, "on": b.get("on") is not False}
+
+
+def clean_buffs(items) -> list[dict]:
+    items = items if isinstance(items, list) else []
+    if len(items) > BUFF_MAX:
+        raise ValueError(f"Mỗi chỉ huy nạp tối đa {BUFF_MAX} buff.")
+    return [clean_buff(b) for b in items]
 
 
 def clean(c: dict) -> dict:
@@ -66,27 +98,58 @@ def clean(c: dict) -> dict:
         "lead": [s for s in (c.get("lead") or []) if s in SECTION_IDS][:10],
         "skills": skills,
         "lines": _list(c.get("lines"), 6, 90),
+        "buffs": clean_buffs(c.get("buffs")),
     }
 
 
 # ---------------------------------------------------------------- custom roster on disk
-def _read() -> list[dict]:
+def _load() -> dict:
     try:
         data = json.loads(STORE.read_text(encoding="utf-8"))
-        return [c for c in data.get("custom", []) if isinstance(c, dict)]
-    except (OSError, json.JSONDecodeError, AttributeError):
-        return []
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
 
 
-def _write(items: list[dict]) -> None:
+def _read() -> list[dict]:
+    return [c for c in _load().get("custom", []) if isinstance(c, dict)]
+
+
+def _write(items: list[dict] | None = None, buffs: dict | None = None) -> None:
+    data = _load()
+    if items is not None:
+        data["custom"] = items
+    if buffs is not None:
+        data["buffs"] = buffs
     STORE.parent.mkdir(parents=True, exist_ok=True)
     tmp = STORE.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"custom": items}, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.write_text(json.dumps({"custom": data.get("custom", []), "buffs": data.get("buffs", {})}, ensure_ascii=False, indent=1),
+                   encoding="utf-8")
     tmp.replace(STORE)
 
 
 def custom() -> list[dict]:
     return _read()
+
+
+def buffs() -> dict:
+    b = _load().get("buffs", {})
+    return b if isinstance(b, dict) else {}
+
+
+def set_buffs(cid: str, items) -> dict:
+    cid = _text(cid, 40)
+    if not re.fullmatch(r"[\w\-]+", cid or ""):
+        raise ValueError("Không rõ chỉ huy nào được buff.")
+    clean_items = clean_buffs(items)
+    with _lock:
+        allb = buffs()
+        if clean_items:
+            allb[cid] = clean_items
+        else:
+            allb.pop(cid, None)
+        _write(buffs=allb)
+    return {"id": cid, "buffs": clean_items}
 
 
 def save(c: dict) -> dict:
@@ -98,6 +161,7 @@ def save(c: dict) -> dict:
         if any(x["name"].lower() == item["name"].lower() and x["id"] != item["id"] for x in items):
             raise ValueError(f"Đã có chỉ huy tên “{item['name']}”.")
         old = next((x for x in items if x["id"] == item["id"]), None)
+        item.pop("buffs", None)                 # buffs are kept separately, per commander id
         item["updated"] = time.time()
         if old:
             item["created"] = old.get("created", item["updated"])
@@ -117,7 +181,9 @@ def delete(cid: str) -> dict:
         keep = [x for x in items if x.get("id") != cid]
         if len(keep) == len(items):
             raise ValueError("Không tìm thấy chỉ huy này.")
-        _write(keep)
+        allb = buffs()
+        allb.pop(cid, None)
+        _write(keep, allb)
     return {"ok": True, "id": cid}
 
 
@@ -149,6 +215,17 @@ def brief(members: list[dict], section_titles: dict[str, str]) -> str:
             lines.append("- Chịu trách nhiệm chính các phần: " + ", ".join(f'{s} ("{section_titles.get(s, s)}")' for s in c["lead"]) + ".")
         if c["skills"]:
             lines.append("- Nếu có thể, dùng các Claude Code skill: " + ", ".join(c["skills"]) + " (gọi bằng Skill tool, chỉ để tham khảo, không sửa file).")
+        active = [b for b in c.get("buffs", []) if b.get("on") and b.get("content")]
+        if active:
+            lines.append(f"- {c['name']} được nạp {len(active)} BUFF (kỹ năng do tổng tư lệnh cung cấp). Khi góp ý, {c['name']} phải vận dụng "
+                         "đúng các buff này. Buff chỉ bổ sung cách làm việc, KHÔNG được phá các quy tắc của phòng tác chiến "
+                         "(chỉ đọc, không sửa file, kết thúc bằng một khối json).")
+            for i, b in enumerate(active, 1):
+                lines.append(f'<buff chi_huy="{c["name"]}" thu_tu="{i}" ten="{b["name"]}">\n{b["content"]}\n</buff>')
+            if len(active) > 1:
+                lines.append(f"- COMBO x{len(active)}: {c['name']} dùng các buff NỐI TIẾP theo thứ tự "
+                             + " → ".join(b["name"] for b in active)
+                             + ". Kết quả của buff trước là đầu vào của buff sau; ghi chú ngắn trong phần mình phụ trách rằng combo đã cho ra điều gì.")
     lines.append("\nPhần nào không có chỉ huy phụ trách thì cả hội đồng cùng viết. "
                  "Nếu hội đồng có chỉ huy về bảo mật, phần \"Rủi ro\" và \"Yêu cầu phi chức năng\" phải có mục bảo mật cụ thể "
                  "(threat model ngắn, kiểm soát truy cập, dữ liệu nhạy cảm, cách kiểm thử bảo mật).")

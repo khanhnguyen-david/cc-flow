@@ -18,6 +18,7 @@ import time
 import uuid
 from pathlib import Path
 
+import arsenal
 import commanders
 
 ROOT = Path(__file__).resolve().parent
@@ -175,6 +176,16 @@ def _normalise(data: dict) -> dict:
 # ---------------------------------------------------------------- flow
 def create(runs, publish, idea: str, context: str, cwd: str, model: str | None = None, council=None) -> dict:
     members = commanders.council(council or DEFAULT_COUNCIL)
+    weight = 0
+    for m in members:                    # buffs from installed skills: read their SKILL.md now
+        for b in m["buffs"]:
+            if b["on"] and b["source"] == "skill":
+                b["content"] = arsenal.skill_text(b["ref"], cwd) or ""
+                b["on"] = bool(b["content"])
+            weight += len(b["content"]) if b["on"] else 0
+    if weight > commanders.COUNCIL_BUFF_CHARS:
+        raise ValueError(f"Tổng buff của hội đồng nặng quá ({weight:,} ký tự, tối đa {commanders.COUNCIL_BUFF_CHARS:,}). "
+                         "Tắt bớt buff hoặc rút gọn nội dung.")
     idea = (idea or "").strip()
     if len(idea) < 10:
         raise ValueError("Ý tưởng hơi ngắn, kể thêm chút cho hội đồng có cái mà họp.")
@@ -186,7 +197,8 @@ def create(runs, publish, idea: str, context: str, cwd: str, model: str | None =
         prompt += f"\n\nBối cảnh / ràng buộc thêm:\n{context.strip()}"
     prd = {"id": pid, "status": "meeting", "idea": idea, "context": (context or "").strip(), "cwd": cwd,
            "created": time.time(), "title": "Hội đồng đang họp…", "summary": "", "council": [], "sections": [],
-           "roster": [{k: m[k] for k in ("id", "name", "role", "avatar", "color", "lines")} for m in members],
+           "roster": [{**{k: m[k] for k in ("id", "name", "role", "avatar", "color", "lines")},
+                       "buffs": [b["name"] for b in m["buffs"] if b["on"]]} for m in members],
            "questions": [], "session_id": None, "run_id": None, "error": None, "exported": None}
 
     def done(run: dict):

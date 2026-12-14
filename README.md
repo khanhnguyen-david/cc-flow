@@ -15,7 +15,7 @@
 | 🕸️ | **Workflow graph & Timeline** | Thấy từng prompt biến thành chuỗi skill → agent → MCP → tool, kèm trạng thái và thời gian chạy của từng bước |
 | ⚔️ | **Ra chiến trường** | Gõ lệnh cho Claude Code ngay trên web, chọn mức quyền, xem câu trả lời stream về từng chữ |
 | 🧠 | **Phòng tác chiến** | Biến một ý tưởng thành PRD: hội đồng đọc code, viết phương án; bạn duyệt từng phần rồi mới giao Claude làm |
-| 🎖️ | **Doanh trại chỉ huy** | Chọn 2–6 chỉ huy (BA/PO, Principal Engineer, DevOps, SRE, AppSec, Pentester…) cho hội đồng, hoặc tự chiêu mộ chỉ huy với chuyên môn của riêng bạn |
+| 🎖️ | **Doanh trại chỉ huy** | Chọn 2–6 chỉ huy (BA/PO, Principal Engineer, DevOps, SRE, AppSec, Pentester…) cho hội đồng, tự chiêu mộ chỉ huy, và nạp SKILL làm **buff** để chỉ huy đánh **combo** |
 | 🧨 | **Kho mìn** | Xem toàn bộ skill, agent, MCP, plugin đang có và scope của chúng; cài hoặc gỡ chỉ bằng vài cú bấm |
 | 📁 | **Projects & session** | Gom các session theo thư mục project, lọc và chuyển qua lại nhanh |
 | ⏱️ | **Vibe clock** | Giờ bắt đầu làm, tổng giờ làm thực, chuỗi làm liên tục và lời nhắc nghỉ giải lao |
@@ -189,6 +189,20 @@ Muốn góc nhìn khác? Bấm **Chiêu mộ chỉ huy mới** (hoặc **Nhân b
 | Doanh trại | Chiêu mộ chỉ huy mới |
 |---|---|
 | ![Doanh trại: chọn chỉ huy theo binh chủng](docs/screenshots/doanh-trai.png) | ![Chiêu mộ: điền chuyên môn, checklist và xem trước đề bài](docs/screenshots/chieu-mo.png) |
+
+#### ⚡ Buff và combo
+
+Mỗi chỉ huy (kể cả chỉ huy có sẵn) nạp được **tối đa 3 buff**. Một buff là một SKILL, nạp theo một trong ba cách:
+
+- **Tải file `.md`**: ví dụ một file `SKILL.md`. Tên và mô tả được đọc tự động từ phần frontmatter.
+- **Dán SKILL**: dán quy trình, checklist hay tiêu chuẩn của team.
+- **Skill đã cài**: chọn một Claude Code skill có trong Kho mìn. Nội dung `SKILL.md` được đọc mới nhất lúc hội đồng bắt đầu họp.
+
+Từ **2 buff đang bật** trở lên, chỉ huy đánh **combo**: dùng các buff nối tiếp theo thứ tự bạn sắp xếp, kết quả buff trước là đầu vào của buff sau. Ví dụ Đội phòng không: `OWASP ASVS L2 ➜ threat-model ➜ review-pr`. Thanh **Sức mạnh** tăng theo số buff (Lính trơn → Có buff → Combo x2 → Tuyệt kỹ x3). Chỉ huy có buff được đánh dấu bằng hào quang và huy hiệu ⚡ trong hội đồng và trên Biên bản họp kín.
+
+Mỗi buff tối đa 6.000 ký tự, cả hội đồng tối đa 48.000 ký tự. Buff có thể tắt tạm mà không phải xoá. Buff chỉ bổ sung cách làm việc: hội đồng vẫn chỉ đọc code và không sửa file. Buff được lưu cùng chỉ huy trong `data/commanders.json`.
+
+![Nạp buff: 3 SKILL đánh combo cho Đội phòng không](docs/screenshots/nap-buff.png)
 
 ### 🧨 Kho mìn: skills, agents, MCP
 

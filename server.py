@@ -210,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _json_body(self) -> dict:
         length = int(self.headers.get("Content-Length", "0") or 0)
-        if length > 200_000:
+        if length > 800_000:                      # councils carry their buffs (SKILL text)
             raise ValueError("Body quá lớn.")
         return json.loads(self.rfile.read(length) or b"{}")
 
@@ -284,13 +284,16 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, json.JSONDecodeError, OSError) as e:
                 return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
             return self._send(200, json.dumps(out, ensure_ascii=False).encode())
-        if self.path in ("/api/commanders/save", "/api/commanders/delete"):
+        if self.path in ("/api/commanders/save", "/api/commanders/delete", "/api/commanders/buffs"):
             err = self._local_guard()
             if err:
                 return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
             try:
                 body = self._json_body()
-                out = commanders.save(body) if self.path.endswith("save") else commanders.delete(str(body.get("id", "")))
+                if self.path.endswith("buffs"):
+                    out = commanders.set_buffs(str(body.get("id", "")), body.get("buffs"))
+                else:
+                    out = commanders.save(body) if self.path.endswith("save") else commanders.delete(str(body.get("id", "")))
             except (ValueError, json.JSONDecodeError, OSError) as e:
                 return self._send(400, json.dumps({"error": str(e)}, ensure_ascii=False).encode())
             return self._send(200, json.dumps(out, ensure_ascii=False).encode())
@@ -323,7 +326,7 @@ class Handler(BaseHTTPRequestHandler):
             err = self._local_guard(need_json=False)
             if err:
                 return self._send(403, json.dumps({"error": err}, ensure_ascii=False).encode())
-            return self._send(200, json.dumps({"custom": commanders.custom()}, ensure_ascii=False).encode())
+            return self._send(200, json.dumps({"custom": commanders.custom(), "buffs": commanders.buffs()}, ensure_ascii=False).encode())
         if self.path == "/api/git":
             err = self._local_guard(need_json=False)
             if err:

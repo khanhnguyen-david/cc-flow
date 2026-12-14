@@ -153,6 +153,23 @@ def _plugin_dirs() -> dict[str, Path]:
 
 
 # ---------------------------------------------------------------- inventory
+def skill_text(name: str, project: str | None, limit: int = 6000) -> str | None:
+    """Body of an installed skill's SKILL.md (frontmatter dropped), for loading it as a commander buff."""
+    for s in inventory(project).get("skills", []):
+        if s.get("name") == name and s.get("file"):
+            try:
+                text = Path(s["file"]).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                return None
+            if text.startswith("---"):
+                end = text.find("\n---", 3)
+                if end != -1:
+                    text = text[end + 4:]
+            text = text.strip()
+            return text[:limit] + ("\n…(đã cắt bớt)" if len(text) > limit else "")
+    return None
+
+
 def inventory(project: str | None) -> dict:
     proj = Path(os.path.expanduser(project)).resolve() if project else None
     if proj and not proj.is_dir():
@@ -170,7 +187,7 @@ def inventory(project: str | None) -> dict:
                 skills.append({"kind": "skill", "name": f"{plugin.split('@')[0]}:{nm}" if plugin else nm,
                                "description": fm.get("description", ""), "scope": scope, "where": _short(d),
                                "invocable": str(fm.get("user-invocable", "true")).lower() != "false",
-                               "plugin": plugin, "removable": scope in ("user", "project")})
+                               "plugin": plugin, "removable": scope in ("user", "project"), "file": str(f)})
 
     def add_agent_dir(base: Path, scope: str, plugin: str | None = None):
         if not base.is_dir():

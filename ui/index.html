@@ -784,6 +784,86 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .rob b{display:block;font:800 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--agent);margin-bottom:6px}
 .rob p{margin:0 0 6px;color:var(--muted)} .rob code{color:var(--ink)}
 @media(max-width:600px){.rofilter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.rofilter .chip{flex:none}.roster{padding:0}.rocard{max-height:100vh;height:100%;border-radius:0}.rogrid{grid-template-columns:minmax(0,1fr)}.rnew{min-height:120px}}
+/* buffs */
+.bbadge{display:inline-flex;align-items:center;gap:3px;font:800 10.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--prompt);color:#0B0B12;border:1.5px solid var(--hard)}
+.bbadge.cmb{background:linear-gradient(90deg,var(--prompt),var(--agent),var(--mcp));background-size:200% 100%;animation:comboFlow 3s linear infinite}
+@keyframes comboFlow{to{background-position:200% 0}}
+.pwr{display:inline-flex;gap:2px;align-items:flex-end}
+.pwr i{width:5px;border-radius:1px;background:var(--surface-3)}
+.pwr i:nth-child(1){height:6px}.pwr i:nth-child(2){height:9px}.pwr i:nth-child(3){height:12px}.pwr i:nth-child(4){height:15px}
+.pwr i.on{background:var(--prompt);box-shadow:0 0 6px color-mix(in srgb,var(--prompt) 70%,transparent)}
+.rcrow{display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+.rcrow .pwr{height:15px}
+.rc.buffed .av,.mem.buffed .av{box-shadow:0 0 0 3px var(--prompt),0 0 18px 4px color-mix(in srgb,var(--prompt) 55%,transparent);animation:auraPulse 2.4s ease-in-out infinite}
+@keyframes auraPulse{50%{box-shadow:0 0 0 3px var(--prompt),0 0 26px 8px color-mix(in srgb,var(--prompt) 35%,transparent)}}
+.bbtn{color:var(--prompt);border-color:color-mix(in srgb,var(--prompt) 70%,transparent)}
+.mem{position:relative}
+.mem .memb{position:absolute;top:-11px;right:10px;z-index:2}
+.pbuff{display:inline-flex;align-items:center;gap:4px;margin:-4px 0 8px;font:700 11px var(--f-body);color:#5a4500;background:#ffe68a;border:1.5px solid #1d1b16;border-radius:6px;padding:2px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rocard.buffv{box-shadow:8px 8px 0 var(--prompt)}
+.rocard.buffv .rokick{color:var(--prompt)}
+.bfbody{flex:1;overflow:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;padding:16px 18px}
+@media(max-width:860px){.bfbody{grid-template-columns:minmax(0,1fr)}}
+.bfhero{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 14px;border-radius:18px;border:var(--bw) solid var(--hard);
+  background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--mc) 22%,transparent),transparent 65%),var(--surface-2)}
+@media(max-width:860px){.bfhero{position:static}}
+.aura{position:relative;width:120px;height:120px;display:grid;place-items:center}
+.aura::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--prompt),var(--agent),var(--mcp),var(--skill),var(--prompt));opacity:0;filter:blur(8px);transition:opacity .3s}
+.lv1 .aura::before{opacity:.45}.lv2 .aura::before{opacity:.75;animation:spin 4s linear infinite}.lv3 .aura::before{opacity:1;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.aura .av{position:relative;width:104px;height:104px;border-radius:26px;overflow:hidden;background:var(--mc);border:3px solid var(--hard);box-shadow:4px 4px 0 var(--hard);transform:rotate(-4deg)}
+.aura .av svg{display:block;width:100%;height:100%}
+.cstamp{position:absolute;bottom:-10px;right:-26px;padding:4px 10px;border-radius:8px;background:var(--agent);color:#0B0B12;border:2px solid var(--hard);font:800 13px var(--f-head);transform:rotate(-10deg);animation:stampDown .5s cubic-bezier(.3,1.7,.5,1) both}
+.bhn{font:700 19px var(--f-head);margin-top:6px}.bfhero > small{color:var(--muted);font-size:13px;margin-top:-6px}
+.blv{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.blv b{color:var(--prompt);font:700 13px var(--f-head)}
+.blv .pwr i{width:7px}.blv .pwr i:nth-child(1){height:8px}.blv .pwr i:nth-child(2){height:12px}.blv .pwr i:nth-child(3){height:16px}.blv .pwr i:nth-child(4){height:20px}
+.chain{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font:700 12.5px var(--f-body)}
+.chain li{display:flex;align-items:center;gap:4px}
+.chain li > span:last-child{padding:3px 8px;border-radius:8px;background:var(--surface-3);border:1.5px solid var(--prompt)}
+.chain .arr{color:var(--agent);animation:arrNudge 1s ease-in-out infinite}
+@keyframes arrNudge{50%{transform:translateX(3px)}}
+.bw{font:600 11.5px var(--f-mono);color:var(--muted)} .bw.hot{color:var(--warn)}
+.bslots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.bslot{--bc:var(--line);position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;border:var(--bw) solid var(--hard);background:var(--surface-2);box-shadow:4px 4px 0 var(--bc);animation:pop .25s var(--ease) both}
+.bslot.off{opacity:.55;box-shadow:none}
+.bno{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--bc);color:#0B0B12;border:2px solid var(--hard);font:800 16px var(--f-head);transform:rotate(-5deg)}
+.bmain{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bmain b{font:700 15px var(--f-head);overflow-wrap:anywhere}
+.bmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.btag{font:800 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--bc);border:1.5px solid var(--bc);border-radius:5px;padding:1px 6px}
+.bdesc{font-size:12.5px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bctl{display:flex;align-items:center;gap:6px}
+.ib{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ib:hover:not([disabled]){border-color:var(--ink)} .ib[disabled]{opacity:.3;cursor:default}
+.ib.danger{color:var(--err)}
+.ib .up{transform:rotate(180deg)}
+.bsw{position:relative;width:46px;height:26px;flex:none;cursor:pointer}
+.bsw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.bsw span{position:absolute;inset:0;border-radius:999px;background:var(--surface-3);border:2px solid var(--hard);transition:background .2s}
+.bsw span::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s var(--ease)}
+.bsw input:checked + span{background:var(--prompt)} .bsw input:checked + span::after{transform:translateX(20px);background:#0B0B12}
+.bsw input:focus-visible + span{outline:3px solid var(--prompt);outline-offset:2px}
+.bslot.bempty{border-style:dashed;border-color:var(--prompt);box-shadow:none;background:color-mix(in srgb,var(--prompt) 5%,transparent);grid-template-columns:40px minmax(0,1fr)}
+.bslot.bempty .bno{background:transparent;color:var(--prompt);border-color:var(--prompt)}
+.bways{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.bslot.bghost{opacity:.35;box-shadow:none;border-style:dashed;grid-template-columns:40px minmax(0,1fr)}
+.bslot.adding{display:block;box-shadow:4px 4px 0 var(--prompt)}
+.badd{display:flex;flex-direction:column;gap:10px}
+.baddh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.baddh b{font:700 16px var(--f-head)}
+.bfile{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;border:2px dashed var(--mcp);border-radius:12px;color:var(--mcp);cursor:pointer;font-weight:600}
+.bfile:hover{background:color-mix(in srgb,var(--mcp) 8%,transparent)}
+.bfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bfile:focus-within{outline:3px solid var(--mcp);outline-offset:2px}
+.bfile span{display:inline-flex;align-items:center;gap:6px;pointer-events:none}
+#bf-count.over{color:var(--err)}
+.bsk{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.bsk button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 12px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-3);color:var(--ink);cursor:pointer;font:inherit}
+.bsk button:hover,.bsk button:focus-visible{border-color:var(--skill);outline:none}
+.bsk small{color:var(--muted);font-size:12px}
+@media(max-width:560px){.bslot{grid-template-columns:36px minmax(0,1fr)}.bctl{grid-column:1/-1;justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){.bbadge.cmb,.aura::before,.chain .arr,.rc.buffed .av,.mem.buffed .av{animation:none!important}}
 /* abort (cancel the whole plan) */
 .btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
 .btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -1111,6 +1191,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="av-tb" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M18 31c0-10 6-16 14-16s14 6 14 16z" fill="#6B4E3D"/><path d="M19 28h26" fill="none" stroke="#2B1D14" stroke-width="3.5"/><path d="M27 16q5 4 10 0" fill="none" stroke-width="1.8"/><ellipse cx="32" cy="31" rx="21" ry="4" fill="#5A3F30"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M22 37.5l6 .5" fill="none"/><path d="M27 49q4-2 9 0" fill="none"/><path d="M45 52l9 9" fill="none" stroke="#7A4B2A" stroke-width="4"/><circle cx="39" cy="43" r="8.5" fill="#C9F7FF" fill-opacity=".75"/><circle cx="39" cy="43" r="3" fill="#0B0B12" stroke="none"/><path d="M35 39.5q2-2 4-2" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></g></symbol>
   <symbol id="av-qp" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M14 28c2-8 34-8 36 0l-3 5H17z" fill="#F5F5F7"/><rect x="18" y="31" width="28" height="4" fill="#2B2B4A"/><path d="M19 35c4 3 22 3 26 0z" fill="#0B0B12"/><circle cx="32" cy="27" r="3" fill="#FFD23F"/><rect x="20" y="38" width="10" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".5"/><rect x="34" y="38" width="10" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".5"/><path d="M30 41h4" fill="none"/><circle cx="25" cy="41.5" r="1.5" fill="#0B0B12" stroke="none"/><circle cx="39" cy="41.5" r="1.5" fill="#0B0B12" stroke="none"/><path d="M27 50h10" fill="none"/><rect x="43" y="46" width="15" height="17" rx="2" fill="#C9A86A"/><rect x="46" y="44" width="9" height="4" rx="1.5" fill="#9AA3B5"/><path d="M46 52l1.5 1.5 3-3M46 58l1.5 1.5 3-3" fill="none" stroke="#2FBF71" stroke-width="1.8"/></g></symbol>
   <symbol id="av-hc" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M17 33c0-11 7-17 15-17s15 6 15 17z" fill="#FF8A3D"/><path d="M14 32h8" fill="none" stroke="#E0641B" stroke-width="5"/><circle cx="32" cy="16.5" r="2" fill="#E0641B"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><circle cx="38" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M23.5 37.5q2.5-1.5 5 0M35.5 37.5q2.5-1.5 5 0" fill="none" stroke-width="2"/><path d="M27 47q5 5 10 0z" fill="#FFFFFF"/><circle cx="21.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><circle cx="42.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><g fill="#7B8CDE"><path d="M3 50v10c0 2 5 3 9 3s9-1 9-3V50"/><ellipse cx="12" cy="50" rx="9" ry="3"/></g><path d="M3 55c0 2 5 3 9 3s9-1 9-3" fill="none" stroke-width="1.8"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
@@ -2479,14 +2560,16 @@ function roSaveSel(){ try{ localStorage.setItem("ccflow.council",JSON.stringify(
 function cmdAll(){ return COMMANDERS.concat(RO.custom); }
 function cmdById(id){ return cmdAll().find(c=>c.id===id); }
 function cmdCol(c){ return `var(--${CMD_COLORS.includes(c&&c.color)?c.color:"tool"})`; }
-function cmdLines(c){ const l=(c.lines||[]).filter(Boolean); return l.length?l:[c.motto,...(c.checklist||[]).map(x=>"Soi kỹ: "+x)].filter(Boolean).concat(l.length?[]:["Để tôi xem qua đã…"]); }
+function cmdLines(c){ const bn=c.buffNames||activeBuffs(c.id).map(b=>b.name), l0=(c.lines||[]).filter(Boolean),
+    l=l0.length&&bn.length?l0.concat(bn.map(n=>`Kích hoạt buff: ${n}!`),bn.length>1?[`COMBO x${bn.length}: ${bn.join(" ➜ ")}!`]:[]):l0; return l.length?l:[c.motto,...(c.checklist||[]).map(x=>"Soi kỹ: "+x)].filter(Boolean).concat(l.length?[]:["Để tôi xem qua đã…"]); }
 function councilMembers(){ const m=RO.sel.map(cmdById).filter(Boolean); return m.length>=2?m:DEFAULT_SEL.map(cmdById); }
-function cmdPayload(c){ return {id:c.id,name:c.name,role:c.role,unit:c.unit,avatar:c.avatar,color:c.color,motto:c.motto||"",expertise:c.expertise||[],checklist:c.checklist||[],lead:c.lead||[],skills:c.skills||[],lines:c.lines||[]}; }
+function cmdPayload(c,withBuffs){ const p={id:c.id,name:c.name,role:c.role,unit:c.unit,avatar:c.avatar,color:c.color,motto:c.motto||"",expertise:c.expertise||[],checklist:c.checklist||[],lead:c.lead||[],skills:c.skills||[],lines:c.lines||[]};
+  if(withBuffs) p.buffs=cmdBuffs(c.id); return p; }
 function avSvg(a){ return `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${AV_ALL.includes(a)?a:"tk"}"/></svg>`; }
 async function roLoad(){
   if(RO.loaded) return; RO.loaded=true;
-  if(S.mode==="demo"){ try{ RO.custom=JSON.parse(localStorage.getItem("ccflow.cmds")||"[]"); }catch{ RO.custom=[]; } }
-  else try{ const r=await fetch("/api/commanders",{headers:{"X-CCFlow":"1"}}); if(r.ok) RO.custom=(await r.json()).custom||[]; }catch{}
+  if(S.mode==="demo"){ try{ RO.custom=JSON.parse(localStorage.getItem("ccflow.cmds")||"[]"); RO.buffs=JSON.parse(localStorage.getItem("ccflow.buffs")||"{}")||{}; }catch{ RO.custom=[]; } }
+  else try{ const r=await fetch("/api/commanders",{headers:{"X-CCFlow":"1"}}); if(r.ok){ const j=await r.json(); RO.custom=j.custom||[]; RO.buffs=j.buffs||{}; } }catch{}
   RO.sel=RO.sel.filter(id=>cmdById(id)); if(RO.sel.length<2) RO.sel=DEFAULT_SEL.slice();
   if($("#wroom").open){ if(wrStep(wrPrd())===1) wrDraw(); if(RO.open) roDraw(); }
 }
@@ -2499,15 +2582,15 @@ function roClose(){ RO.open=false; RO.armed=null; $("#wr-roster").hidden=true; i
 function roFocus(){ requestAnimationFrame(()=>{ const f=$("#wr-roster").querySelector(RO.view==="edit"?"#ro-name":".rc.on .rcpick, .rcpick, #ro-x"); f&&f.focus(); }); }
 function roCard(c){
   const on=RO.sel.includes(c.id), full=!on&&RO.sel.length>=6, u=UNITS[c.unit]||UNITS["ky-thuat"], ex=c.expertise||[];
-  return `<article class="rc${on?" on":""}" style="--mc:${cmdCol(c)}">
+  return `<article class="rc${on?" on":""}${activeBuffs(c.id).length?" buffed":""}" style="--mc:${cmdCol(c)}">
     <button type="button" class="rcpick" data-pick="${esc(c.id)}" aria-pressed="${on}"${full?' aria-disabled="true"':""} aria-label="${esc(c.name)}, ${esc(c.role)}${on?", đang trong hội đồng":""}">
       <span class="rctop"><span class="av">${avSvg(c.avatar)}</span><span class="rcn"><b>${esc(c.name)}</b><small>${esc(c.role)}</small></span></span>
-      <span class="rcu" style="--uc:${u[1]}">${esc(u[0])}${c.builtin?"":" · tự chiêu mộ"}</span>
+      <span class="rcrow"><span class="rcu" style="--uc:${u[1]}">${esc(u[0])}${c.builtin?"":" · tự chiêu mộ"}</span>${buffBadge(c.id)}${activeBuffs(c.id).length?powerBar(activeBuffs(c.id).length):""}</span>
       ${c.motto?`<span class="rcm">“${esc(c.motto)}”</span>`:""}
       <span class="rcx">${ex.slice(0,3).map(x=>`<i>${esc(x)}</i>`).join("")}${ex.length>3?`<i class="more">+${ex.length-3}</i>`:""}</span>
       <span class="rck" aria-hidden="true">${svg(on?"i-check":"i-plus","i sm")}</span>
     </button>
-    <div class="rcact">${c.builtin
+    <div class="rcact"><button type="button" class="btn btn-sm bbtn" data-buff="${esc(c.id)}">${svg("i-bolt","i sm")}${cmdBuffs(c.id).length?"Buff "+cmdBuffs(c.id).length+"/3":"Nạp buff"}</button>${c.builtin
       ? `<button type="button" class="btn btn-sm" data-clone="${esc(c.id)}" title="Tạo bản riêng để chỉnh chuyên môn">${svg("i-plus","i sm")}Nhân bản</button>`
       : `<button type="button" class="btn btn-sm" data-edit="${esc(c.id)}">${svg("i-doc","i sm")}Sửa hồ sơ</button><button type="button" class="btn btn-sm danger${RO.armed===c.id?" armed":""}" data-del="${esc(c.id)}">${svg("i-trash","i sm")}${RO.armed===c.id?"Bấm lần nữa để giải ngũ":"Giải ngũ"}</button>`}</div>
   </article>`;
@@ -2515,6 +2598,7 @@ function roCard(c){
 function roDraw(){
   const el=$("#wr-roster"); if(!el||!RO.open) return;
   if(RO.view==="edit") return roDrawEdit();
+  if(RO.view==="buff") return roDrawBuff();
   const list=cmdAll().filter(c=>RO.filter==="all"||(RO.filter==="mine"?!c.builtin:c.unit===RO.filter)), n=RO.sel.length;
   const chips=[["all","Tất cả",cmdAll().length]].concat(Object.entries(UNITS).map(([k,[l]])=>[k,l,cmdAll().filter(c=>c.unit===k).length]),[["mine","Tự chiêu mộ",RO.custom.length]]);
   el.innerHTML=`<div class="rocard" role="dialog" aria-modal="true" aria-labelledby="ro-t">
@@ -2587,6 +2671,8 @@ $("#wr-roster").addEventListener("input",e=>{ const t=e.target, d=RO.draft; if(!
 $("#wr-roster").addEventListener("click",async e=>{
   if(e.target.id==="wr-roster"){ return RO.view==="edit"?null:roClose(); }   // click on the backdrop
   const t=e.target.closest("button"); if(!t) return;
+  if(RO.view==="buff" && await roBuffClick(t)) return;
+  if(t.dataset.buff){ roBuffOpen(t.dataset.buff); return; }
   const d=RO.draft;
   if(t.id==="ro-x"||t.id==="ro-done"){ if(RO.sel.length<2) return toast("Hội đồng cần ít nhất 2 chỉ huy.","err"); roClose(); return; }
   if(t.dataset.unit){ RO.filter=t.dataset.unit; roDraw(); $(`#wr-roster [data-unit="${RO.filter}"]`)?.focus(); return; }
@@ -2599,7 +2685,7 @@ $("#wr-roster").addEventListener("click",async e=>{
   if(t.dataset.edit){ const c=cmdById(t.dataset.edit); RO.view="edit"; RO.draft={...roBlank(),...JSON.parse(JSON.stringify(cmdPayload(c)))}; roDraw(); roFocus(); if(!M.inv) mLoadQuiet(); return; }
   if(t.dataset.del){ const id=t.dataset.del;
     if(RO.armed!==id){ RO.armed=id; roDraw(); $(`#wr-roster [data-del="${CSS.escape(id)}"]`)?.focus(); clearTimeout(RO.armT); RO.armT=setTimeout(()=>{ if(RO.armed===id){ RO.armed=null; roDraw(); } },3000); return; }
-    try{ if(S.mode!=="demo") await roApi("delete",{id}); RO.custom=RO.custom.filter(c=>c.id!==id); if(S.mode==="demo") roDemoStore();
+    try{ if(S.mode!=="demo") await roApi("delete",{id}); RO.custom=RO.custom.filter(c=>c.id!==id); delete RO.buffs[id]; if(S.mode==="demo"){ roDemoStore(); try{ localStorage.setItem("ccflow.buffs",JSON.stringify(RO.buffs)); }catch{} }
       RO.sel=RO.sel.filter(x=>x!==id); if(RO.sel.length<2) RO.sel=DEFAULT_SEL.slice(); roSaveSel(); RO.armed=null; roDraw(); toast("Đã cho chỉ huy giải ngũ.","ok"); }
     catch(x){ toast(x.message,"err"); } return; }
   if(t.dataset.roback){ RO.view="list"; RO.draft=null; roDraw(); roFocus(); return; }
@@ -2628,13 +2714,127 @@ $("#wr-roster").addEventListener("click",async e=>{
   }
 });
 $("#wr-roster").addEventListener("keydown",e=>{
-  if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); if(RO.view==="edit"){ RO.view="list"; RO.draft=null; roDraw(); roFocus(); } else roClose(); return; }
+  if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation();
+    if(RO.view==="buff"&&RO.badd){ RO.badd=null; roDrawBuff(); $('#wr-roster [data-badd="file"]')?.focus(); return; }
+    if(RO.view!=="list"){ RO.view="list"; RO.draft=null; RO.bdraft=null; roDraw(); roFocus(); } else roClose(); return; }
   if(e.key==="Tab"){ const f=[...$("#wr-roster").querySelectorAll("button:not([disabled]),input,textarea")].filter(x=>x.offsetParent);
     const i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } }
+  if(e.key==="Enter"&&e.target.id==="bf-name"&&RO.badd){ e.preventDefault(); $("#wr-roster [data-bok]")?.click(); }
+  if(e.key==="Enter"&&e.target.id==="bf-q"){ e.preventDefault(); $("#wr-roster [data-bskill]")?.click(); }
 });
 async function mLoadQuiet(){ try{ if(S.mode==="demo") M.inv=demoInventory(); else M.inv=await mApi("/api/arsenal"); if(RO.view==="edit"){ const dl=$("#ro-skl"); if(dl) dl.innerHTML=(M.inv.skills||[]).filter(s=>s.invocable!==false).map(s=>`<option value="${esc(s.name)}">`).join(""); } }catch{} }
+/* ---------------- Buff: SKILLs loaded into a commander; 2+ active buffs chain into a combo ---------------- */
+const BUFF_MAX=3, BUFF_CHARS=6000, COUNCIL_BUFF_CHARS=48000;
+const BUFF_SRC={paste:["Dán tay","var(--prompt)"],file:["File .md","var(--mcp)"],skill:["Skill đã cài","var(--skill)"]};
+RO.buffs={};
+function cmdBuffs(id){ return RO.buffs[id]||[]; }
+function activeBuffs(id){ return cmdBuffs(id).filter(b=>b.on!==false); }
+function buffLevel(n){ return ["Lính trơn","Có buff","Combo x2","Tuyệt kỹ x3"][Math.min(n,3)]; }
+function buffWeight(list){ return list.reduce((s,b)=>s+(b.on!==false&&b.source!=="skill"?(b.content||"").length:0),0); }
+function buffBadge(id,compact){ const n=activeBuffs(id).length; if(!n) return "";
+  return `<span class="bbadge${n>1?" cmb":""}" title="${esc(activeBuffs(id).map(b=>b.name).join(" → "))}">${svg("i-bolt","i sm")}${compact?`x${n}`:n>1?`Combo x${n}`:"1 buff"}</span>`; }
+function powerBar(n){ return `<span class="pwr" aria-label="Sức mạnh ${n+1}/4">${[0,1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`; }
+function roBuffOpen(id){ RO.view="buff"; RO.bcmd=id; RO.bdraft=JSON.parse(JSON.stringify(cmdBuffs(id))); RO.badd=null; roDraw(); roFocus(); if(!M.inv) mLoadQuiet(); }
+function roDrawBuff(){
+  const c=cmdById(RO.bcmd), el=$("#wr-roster"); if(!c){ RO.view="list"; return roDraw(); }
+  const list=RO.bdraft, act=list.filter(b=>b.on!==false), n=act.length, w=buffWeight(list);
+  const slot=(b,i)=>`<li class="bslot${b.on===false?" off":""}" style="--bc:${BUFF_SRC[b.source][1]}">
+      <span class="bno">${i+1}</span>
+      <div class="bmain"><b>${esc(b.name)}</b><span class="bmeta"><span class="btag">${BUFF_SRC[b.source][0]}</span>${b.source==="skill"?`<code>${esc(b.ref)}</code> · đọc SKILL.md lúc họp`:`${(b.content||"").length.toLocaleString("vi-VN")} ký tự`}</span>
+        ${b.desc?`<span class="bdesc">${esc(b.desc)}</span>`:b.source!=="skill"?`<span class="bdesc">${esc((b.content||"").replace(/[#*>`_-]/g," ").trim().slice(0,140))}…</span>`:""}</div>
+      <div class="bctl">
+        <label class="bsw" title="${b.on===false?"Đang tắt":"Đang bật"}"><input type="checkbox" role="switch" data-bon="${i}"${b.on===false?"":" checked"} aria-label="Bật buff ${esc(b.name)}"><span></span></label>
+        <button type="button" class="ib" data-bup="${i}" aria-label="Đưa ${esc(b.name)} lên trước"${i===0?" disabled":""}>${svg("i-chev","i sm up")}</button>
+        <button type="button" class="ib" data-bdown="${i}" aria-label="Đưa ${esc(b.name)} xuống sau"${i===list.length-1?" disabled":""}>${svg("i-chev","i sm")}</button>
+        <button type="button" class="ib danger" data-bdel="${i}" aria-label="Gỡ buff ${esc(b.name)}">${svg("i-x","i sm")}</button></div></li>`;
+  const empty=()=>{ const a=RO.badd;
+    if(!a) return `<li class="bslot bempty"><span class="bno">+</span><div class="bmain"><b>Ô buff trống</b><span class="bdesc">Nạp một SKILL để tăng sức mạnh cho ${esc(c.name)}.</span></div>
+      <div class="bways"><button type="button" class="btn btn-sm" data-badd="file">${svg("i-doc","i sm")}Tải file .md</button><button type="button" class="btn btn-sm" data-badd="paste">${svg("i-plus","i sm")}Dán SKILL</button><button type="button" class="btn btn-sm" data-badd="skill">${svg("i-bolt","i sm")}Skill đã cài</button></div></li>`;
+    if(a.source==="skill"){ const q=(a.q||"").toLowerCase(), sk=((M.inv&&M.inv.skills)||[]).filter(s=>!q||(s.name+" "+(s.description||"")).toLowerCase().includes(q)).slice(0,30);
+      return `<li class="bslot adding"><div class="badd"><div class="baddh"><b>Chọn skill đã cài</b><button type="button" class="btn btn-sm" data-bcancel="1">Huỷ</button></div>
+        <input id="bf-q" class="inp" placeholder="Tìm skill…" value="${esc(a.q||"")}" aria-label="Tìm skill">
+        <div class="bsk" role="listbox" aria-label="Skill đã cài">${M.inv?sk.map(s=>`<button type="button" role="option" data-bskill="${esc(s.name)}"><b>${esc(s.name)}</b><small>${esc(s.scope||"")}${s.description?" · "+esc(s.description.slice(0,90)):""}</small></button>`).join("")||`<p class="wrnote">Không có skill nào khớp.</p>`:`<p class="wrnote">Đang mở kho mìn…</p>`}</div></div></li>`; }
+    return `<li class="bslot adding"><div class="badd"><div class="baddh"><b>${a.source==="file"?"Nạp từ file SKILL.md":"Dán nội dung SKILL"}</b><button type="button" class="btn btn-sm" data-bcancel="1">Huỷ</button></div>
+      ${a.source==="file"?`<label class="bfile"><input type="file" id="bf-file" accept=".md,.markdown,.txt,text/markdown,text/plain"><span>${svg("i-doc","i sm")}${a.fname?esc(a.fname):"Chọn file .md (tối đa 6.000 ký tự)"}</span></label>`:""}
+      <label class="fld"><span class="vk">Tên buff</span><input id="bf-name" class="inp" maxlength="60" value="${esc(a.name||"")}" placeholder="VD: OWASP ASVS cấp 2"></label>
+      <label class="fld"><span class="vk">Nội dung <small id="bf-count">${(a.content||"").length.toLocaleString("vi-VN")}/6.000 ký tự</small></span><textarea id="bf-content" class="inp ta sm" rows="7" placeholder="Dán SKILL.md hoặc quy trình, checklist chuyên môn…">${esc(a.content||"")}</textarea></label>
+      <div class="wract"><button type="button" class="btn btn-go" data-bok="1">${svg("i-bolt","i sm")}Nạp buff</button></div></div></li>`; };
+  el.innerHTML=`<div class="rocard buffv" role="dialog" aria-modal="true" aria-labelledby="ro-t">
+    <header class="rohead"><div><span class="rokick">${svg("i-bolt","i sm")}Nạp buff</span><h3 id="ro-t">Buff sức mạnh cho ${esc(c.name)}</h3>
+      <p>Nạp tối đa 3 SKILL. Từ 2 buff đang bật trở lên, ${esc(c.name)} đánh <b>combo</b>: dùng nối tiếp theo thứ tự, kết quả buff trước làm đầu vào cho buff sau.</p></div>
+      <button type="button" class="btn btn-sm" data-roback="1">${svg("i-undo","i sm")}Về doanh trại</button></header>
+    <div class="bfbody">
+      <aside class="bfhero lv${n}" style="--mc:${cmdCol(c)}">
+        <div class="aura"><span class="av">${avSvg(c.avatar)}</span>${n>1?`<span class="cstamp">COMBO x${n}!</span>`:""}</div>
+        <b class="bhn">${esc(c.name)}</b><small>${esc(c.role)}</small>
+        <div class="blv"><span>Sức mạnh</span>${powerBar(n)}<b>${buffLevel(n)}</b></div>
+        ${n>1?`<ol class="chain" aria-label="Thứ tự combo">${act.map((b,i)=>`<li>${i?`<span class="arr" aria-hidden="true">➜</span>`:""}<span>${esc(b.name)}</span></li>`).join("")}</ol>`:""}
+        <span class="bw${w>BUFF_CHARS*BUFF_MAX*0.8?" hot":""}">${w.toLocaleString("vi-VN")} ký tự buff</span>
+      </aside>
+      <ol class="bslots">${list.map(slot).join("")}${list.length<BUFF_MAX?empty():""}${Array.from({length:Math.max(0,BUFF_MAX-list.length-1)},()=>`<li class="bslot bghost" aria-hidden="true"><span class="bno">·</span><div class="bmain"><b>Ô buff khoá</b><span class="bdesc">Nạp ô phía trên trước.</span></div></li>`).join("")}</ol>
+    </div>
+    <footer class="rofoot"><p class="wrnote">Buff có hiệu lực từ cuộc họp tiếp theo. Cả hội đồng nạp tối đa 48.000 ký tự buff.</p>
+      <div class="wract"><button type="button" class="btn" data-roback="1">Huỷ</button><button type="button" class="btn btn-go" id="bf-save">${svg("i-check","i sm")}Lưu buff</button></div></footer></div>`;
+}
+function parseSkillMd(text){
+  let name="",desc="",body=String(text||"").replace(/\r\n/g,"\n");
+  const m=body.match(/^---\n([\s\S]*?)\n---\n?/);
+  if(m){ body=body.slice(m[0].length); const fm=m[1];
+    const g=k=>{ const r=fm.match(new RegExp("^"+k+":\\s*(.+)$","m")); return r?r[1].trim().replace(/^["']|["']$/g,""):""; };
+    name=g("name"); desc=g("description"); }
+  if(!name){ const h=body.match(/^#\s+(.+)$/m); if(h) name=h[1].trim(); }
+  return {name:name.slice(0,60),desc:desc.slice(0,200),content:body.trim()};
+}
+async function roBuffSave(btn){
+  const c=cmdById(RO.bcmd), list=RO.bdraft.map(b=>({...b}));
+  btn.disabled=true;
+  try{
+    const saved = S.mode==="demo" ? list : (await roApi("buffs",{id:c.id,buffs:list})).buffs;
+    if(saved.length) RO.buffs[c.id]=saved; else delete RO.buffs[c.id];
+    if(S.mode==="demo") try{ localStorage.setItem("ccflow.buffs",JSON.stringify(RO.buffs)); }catch{}
+    const n=activeBuffs(c.id).length;
+    RO.view="list"; RO.bdraft=null; roDraw();
+    toast(n>1?`${c.name} đã sẵn sàng COMBO x${n}!`:n?`${c.name} đã được buff.`:`${c.name} trở về lính trơn.`,"ok");
+    requestAnimationFrame(()=>$(`#wr-roster [data-buff="${CSS.escape(c.id)}"]`)?.focus());
+  }catch(x){ btn.disabled=false; toast(x.message,"err"); }
+}
+$("#wr-roster").addEventListener("change",async e=>{
+  const t=e.target;
+  if(t.dataset.bon!=null){ RO.bdraft[+t.dataset.bon].on=t.checked; roDrawBuff(); $(`#wr-roster [data-bon="${t.dataset.bon}"]`)?.focus(); return; }
+  if(t.id==="bf-file"){ const f=t.files&&t.files[0]; if(!f) return;
+    if(f.size>256*1024) return toast("File quá lớn. Chọn file dưới 256 KB.","err");
+    const p=parseSkillMd(await f.text()); let content=p.content;
+    if(content.length>BUFF_CHARS){ content=content.slice(0,BUFF_CHARS); toast(`File dài hơn 6.000 ký tự nên đã được cắt bớt.`,"warn"); }
+    Object.assign(RO.badd,{fname:f.name,name:p.name||f.name.replace(/\.(md|markdown|txt)$/i,""),desc:p.desc,content});
+    roDrawBuff(); $("#bf-name")?.focus(); }
+});
+$("#wr-roster").addEventListener("input",e=>{ const t=e.target, a=RO.badd; if(!a) return;
+  if(t.id==="bf-name") a.name=t.value;
+  else if(t.id==="bf-content"){ a.content=t.value; const c=$("#bf-count"); if(c){ c.textContent=`${t.value.length.toLocaleString("vi-VN")}/6.000 ký tự`; c.classList.toggle("over",t.value.length>BUFF_CHARS); } }
+  else if(t.id==="bf-q"){ a.q=t.value; const pos=t.selectionStart; roDrawBuff(); const q=$("#bf-q"); if(q){ q.focus(); q.setSelectionRange(pos,pos); } }
+});
+async function roBuffClick(t){
+  const L=RO.bdraft, i=k=>+t.dataset[k];
+  if(t.dataset.badd){ RO.badd={source:t.dataset.badd}; roDrawBuff(); ($("#bf-file")||$("#bf-q")||$("#bf-name"))?.focus(); if(t.dataset.badd==="skill"&&!M.inv){ await mLoadQuiet(); if(RO.view==="buff") roDrawBuff(); $("#bf-q")?.focus(); } return true; }
+  if(t.dataset.bcancel){ RO.badd=null; roDrawBuff(); $('#wr-roster [data-badd="file"]')?.focus(); return true; }
+  if(t.dataset.bskill){ const s=((M.inv&&M.inv.skills)||[]).find(x=>x.name===t.dataset.bskill);
+    if(L.some(b=>b.source==="skill"&&b.ref===t.dataset.bskill)) return toast("Skill này đã được nạp rồi.","warn"),true;
+    L.push({id:"b-"+Math.random().toString(16).slice(2,8),name:t.dataset.bskill,desc:(s&&s.description||"").slice(0,200),source:"skill",ref:t.dataset.bskill,content:"",on:true});
+    RO.badd=null; roDrawBuff(); return true; }
+  if(t.dataset.bok){ const a=RO.badd, name=(a.name||"").trim(), content=(a.content||"").trim();
+    if(name.length<2){ $("#bf-name")?.focus(); return toast("Đặt tên cho buff (ít nhất 2 ký tự).","err"),true; }
+    if(!content){ $("#bf-content")?.focus(); return toast("Buff chưa có nội dung.","err"),true; }
+    if(content.length>BUFF_CHARS){ $("#bf-content")?.focus(); return toast("Nội dung dài quá 6.000 ký tự, rút gọn bớt nhé.","err"),true; }
+    L.push({id:"b-"+Math.random().toString(16).slice(2,8),name,desc:(a.desc||"").slice(0,200),source:a.source,ref:"",content,on:true});
+    RO.badd=null; roDrawBuff(); $(`#wr-roster [data-bon="${L.length-1}"]`)?.focus(); return true; }
+  if(t.dataset.bup!=null||t.dataset.bdown!=null){ const k=t.dataset.bup!=null?i("bup"):i("bdown"), j=t.dataset.bup!=null?k-1:k+1;
+    [L[k],L[j]]=[L[j],L[k]]; roDrawBuff(); $(`#wr-roster [data-${t.dataset.bup!=null?"bup":"bdown"}="${j}"]`)?.focus(); return true; }
+  if(t.dataset.bdel!=null){ L.splice(i("bdel"),1); roDrawBuff(); return true; }
+  if(t.id==="bf-save"){ roBuffSave(t); return true; }
+  return false;
+}
 
-function wrRoster(p){ return (p&&p.roster&&p.roster.length) ? p.roster.map(r=>({...(cmdById(r.id)||{}),...r})) : DEFAULT_SEL.map(cmdById); }
+function wrRoster(p){ return (p&&p.roster&&p.roster.length) ? p.roster.map(r=>({...(cmdById(r.id)||{}),...r,buffNames:r.buffs||[]})) : DEFAULT_SEL.map(cmdById); }
 function wrApi(action, body){ return fetch("/api/prd/"+action,{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify(body)})
   .then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; }); }
 function wrCwd(){ const ss=S.sessions.get(S.current); const P=ss?projKey(ss):(projects()[0]?.path||""); return P&&P[0]!=="("?P:""; }
@@ -2720,9 +2920,10 @@ function wrDraw(){
 }
 function councilHTML(list,wide){
   WR.sayList=list;
-  return `<div class="council${wide?" wide":""}${list.length>4?" many":""}">${list.map((c,i)=>`<div class="mem" style="--mc:${cmdCol(c)}">
+  return `<div class="council${wide?" wide":""}${list.length>4?" many":""}">${list.map((c,i)=>{ const nb=(c.buffNames||activeBuffs(c.id).map(b=>b.name)).length; return `<div class="mem${nb?" buffed":""}" style="--mc:${cmdCol(c)}">
+    ${nb?`<span class="bbadge${nb>1?" cmb":""} memb">${svg("i-bolt","i sm")}${nb>1?"Combo x"+nb:"Buff"}</span>`:""}
     <div style="display:flex;gap:10px;align-items:center;min-width:0"><span class="av" aria-hidden="true">${avSvg(c.avatar)}</span><span style="min-width:0"><span class="nm">${esc(c.name)}</span><br><span class="rl">${esc(c.role)}</span></span></div>
-    <div class="say" id="say-${i}">${esc(cmdLines(c)[0])}</div></div>`).join("")}</div>`;
+    <div class="say" id="say-${i}">${esc(cmdLines(c)[0])}</div></div>`; }).join("")}</div>`;
 }
 function wrStep1(){
   const cwd=wrCwd();
@@ -2810,6 +3011,7 @@ function wrDossier(p,ok,n){
     return `<figure class="pin" style="--pc:${cc};--rot:${[-2.5,1.8,-1.2,2.4][i%4]}deg">
       <span class="tack" aria-hidden="true"></span>
       <figcaption><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${av}"/></svg></span><span><b>${esc(c.role)}</b><small>${esc(sub)}</small></span></figcaption>
+      ${m&&m.buffNames&&m.buffNames.length?`<span class="pbuff">${svg("i-bolt","i sm")}${m.buffNames.length>1?"Combo: ":"Buff: "}${esc(m.buffNames.join(" ➜ "))}</span>`:""}
       <blockquote>${esc(c.note).replace(/([/_.])(?=\w)/g,"$1<wbr>").replace(/`([^`]+)`/g,"<code>$1</code>")}</blockquote></figure>`; }).join("");
   return `<section class="dossier" aria-label="Hồ sơ tác chiến">
     <div class="dtop"><span class="cls">TUYỆT MẬT</span>
@@ -2955,8 +3157,9 @@ $("#wroom").addEventListener("click",async e=>{
     const retry=t.id==="wr-retry", idea=retry?p.idea:WR.draft.idea.trim(), context=retry?p.context:WR.draft.context.trim(), cwd=retry?p.cwd:wrCwd();
     if(idea.length<10) return fail(new Error("Kể thêm chút về ý tưởng cho hội đồng có cái mà họp."));
     t.disabled=true;
-    const members=councilMembers();
-    try{ const np = S.mode==="demo" ? demoCouncil(idea,context,cwd,members) : await wrApi("create",{idea,context,cwd,council:members.map(cmdPayload)});
+    const members=councilMembers(), weight=members.reduce((s,c)=>s+buffWeight(cmdBuffs(c.id)),0);
+    if(weight>COUNCIL_BUFF_CHARS){ t.disabled=false; return toast(`Tổng buff của hội đồng nặng quá (${weight.toLocaleString("vi-VN")} ký tự, tối đa 48.000). Tắt bớt buff trong Doanh trại.`,"err"); }
+    try{ const np = S.mode==="demo" ? demoCouncil(idea,context,cwd,members) : await wrApi("create",{idea,context,cwd,council:members.map(c=>cmdPayload(c,true))});
       WR.prds.set(np.id,np); WR.cur=np.id; WR.toStep4=false; WR.x=null; WR.editing.clear(); if(!retry) WR.draft={idea:"",context:""}; wrDraw(); }
     catch(x){ t.disabled=false; fail(x); }
     return;
@@ -3012,7 +3215,7 @@ function demoCouncil(idea,context,cwd,members){
   members=members||DEFAULT_SEL.map(cmdById);
   const id=Array.from({length:12},()=>"0123456789abcdef"[Math.floor(Math.random()*16)]).join(""), run="sim"+id.slice(0,6), now=Date.now()/1000;
   const p={id,status:"meeting",idea,context,cwd,created:now,updated:now,title:"Hội đồng đang họp…",summary:"",council:[],sections:[],questions:[],run_id:run,
-    roster:members.map(c=>({id:c.id,name:c.name,role:c.role,avatar:c.avatar,color:c.color,lines:c.lines||[]}))};
+    roster:members.map(c=>({id:c.id,name:c.name,role:c.role,avatar:c.avatar,color:c.color,lines:c.lines||[],buffs:activeBuffs(c.id).map(b=>b.name)}))};
   applyRun({run_id:run,kind:"start",run:{run_id:run,purpose:"council",prompt:idea,cwd,mode:"dontAsk",status:"running",started:now,text:"",tools:[]}});
   const steps=[["Read","README.md"],["Glob","src/**/*.ts"],["Read","src/booking/flow.ts"],["Grep","createBooking"],["Read","prisma/schema.prisma"]];
   steps.forEach(([n,b],i)=>setTimeout(()=>{ if(WR.demoStop===id) return; applyRun({run_id:run,kind:"tool",tool:{id:run+i,name:n,brief:b,status:"running"}}); setTimeout(()=>applyRun({run_id:run,kind:"tool_done",id:run+i,status:"done"}),700); },600+i*900));

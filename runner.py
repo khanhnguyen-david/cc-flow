@@ -12,6 +12,7 @@ import os
 import shutil
 import signal
 import subprocess
+import tempfile
 import threading
 import time
 import uuid
@@ -44,6 +45,7 @@ class Runs:
         self.publish = publish          # callable(dict) -> None, broadcasts to SSE clients
         self.runs: dict[str, dict] = {}  # run_id -> public state
         self.procs: dict[str, subprocess.Popen] = {}
+        self.briefs: dict[str, str] = {}
         self.on_end: dict = {}  # run_id -> callback(final_state), e.g. parse a PRD when the council is done
         self.lock = threading.Lock()
 
@@ -77,10 +79,17 @@ class Runs:
             args += ["--resume", str(resume)[:100]]
         if model:
             args += ["--model", str(model)[:60]]
-        if append_system_prompt:
-            args += ["--append-system-prompt", append_system_prompt]
-
         run_id = uuid.uuid4().hex[:12]
+        brief_file = None
+        if append_system_prompt:
+            if len(append_system_prompt) > 6000:
+                # long briefs (buffed commanders) go through a file: command lines are capped (~32k chars on Windows)
+                fd, brief_file = tempfile.mkstemp(prefix="ccflow-brief-", suffix=".md")
+                with os.fdopen(fd, "w", encoding="utf-8") as f:
+                    f.write(append_system_prompt)
+                args += ["--append-system-prompt-file", brief_file]
+            else:
+                args += ["--append-system-prompt", append_system_prompt]
         state = {"run_id": run_id, "purpose": purpose, "prompt": prompt, "cwd": str(path), "mode": mode, "resume": resume,
                  "status": "running", "started": time.time(), "ended": None, "session_id": resume, "model": None,
                  "text": "", "tools": [], "result": None}
@@ -91,9 +100,16 @@ class Runs:
         self._emit(run_id, "start", run=dict(state))
 
         # Prompt goes through stdin so text starting with "-" is never read as a flag.
-        proc = subprocess.Popen(args, cwd=str(path), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
-                                start_new_session=True)
+        try:
+            proc = subprocess.Popen(args, cwd=str(path), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace",
+                                    start_new_session=True)
+        except Exception:
+            if brief_file:
+                Path(brief_file).unlink(missing_ok=True)
+            raise
+        if brief_file:
+            self.briefs[run_id] = brief_file
         self.procs[run_id] = proc
         if on_end:
             self.on_end[run_id] = on_end
@@ -221,6 +237,9 @@ class Runs:
                      stderr="\n".join(stderr_tail[-8:]) if status == "error" else "")
             final = dict(r)
         self._emit(run_id, "end", run=final)
+        bf = self.briefs.pop(run_id, None)
+        if bf:
+            Path(bf).unlink(missing_ok=True)
         cb = self.on_end.pop(run_id, None)
         if cb:
             try:
