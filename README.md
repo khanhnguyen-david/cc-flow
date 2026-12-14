@@ -39,13 +39,29 @@ cd cc-flow
 python3 server.py
 ```
 
-Thấy dòng này là server đã chạy:
+Server chạy rồi thì terminal sẽ có **lính gác trình diện**: đội mũ sắt, cầm ống nhòm, ló lên khỏi bao cát, kèm logo cc/flow và một câu bựa ngẫu nhiên:
 
-```
-CC Flow  ▸  http://127.0.0.1:7777   (hook endpoint: POST /hook, log: data/events.jsonl)
-```
+![Console khi bật server: lính gác cầm ống nhòm, logo cc/flow và bảng thông tin](docs/screenshots/console.png)
 
-Mở **http://127.0.0.1:7777** trên trình duyệt. Để cửa sổ terminal này chạy suốt lúc dùng (tắt bằng `Ctrl + C`).
+
+Bảng thông tin cho biết:
+
+| Dòng | Ý nghĩa |
+|---|---|
+| **Mở giao diện** | Địa chỉ để mở cc/flow trên trình duyệt |
+| **Hook endpoint** | Nơi Claude Code gửi sự kiện tới (`setup_hooks.py` điền sẵn cho bạn) |
+| **Nhật ký** | File lưu lịch sử. Chạy lại server thì hiện thêm số sự kiện cũ đã nạp lại |
+| **Ra chiến trường** | `sẵn sàng`, hoặc `đang tắt` nếu bạn đặt `CCFLOW_ENABLE_RUN=0` |
+| **Rút quân** | Bấm `Ctrl + C` để tắt server. Lính gác sẽ chào tạm biệt bằng một câu ngẫu nhiên |
+
+Mở **http://127.0.0.1:7777** trên trình duyệt và để cửa sổ terminal này chạy suốt lúc dùng.
+
+<details>
+<summary>Console không hiện màu, hoặc hiện ký tự lạ?</summary>
+
+- Màu chỉ bật khi chạy trong terminal thật. Khi ghi ra file (`python3 server.py > log.txt`) chữ được in trơn. Muốn tắt màu hẳn thì đặt `NO_COLOR=1`.
+- Trên Windows, màu được bật tự động. Nếu console không hiển thị được ký tự khối (ví dụ bảng mã cũ), lính gác và logo tự chuyển sang bản ASCII thuần. Server vẫn chạy bình thường, không bị lỗi vì font chữ.
+</details>
 
 ### Bước 2. Nối Claude Code với cc/flow
 
@@ -256,7 +272,7 @@ Giao diện co giãn tới màn hình 390px, không cuộn ngang.
 | Triệu chứng | Cách xử lý |
 |---|---|
 | Gõ prompt trong Claude Code nhưng cc/flow không hiện gì | 1. Server còn chạy không? 2. Đã chạy `tools/setup_hooks.py` chưa? 3. Mở **session Claude Code mới**, session cũ không nhận hooks. 4. Chạy `python3 tools/replay.py`: nếu graph hiện ra thì lỗi nằm ở hooks |
-| `Address already in use` khi bật server | Cổng 7777 đang bị chiếm. Dùng cổng khác: `CCFLOW_PORT=8080 python3 server.py` và `python3 tools/setup_hooks.py --port 8080` |
+| Console báo **"Cổng 7777 đã có đứa khác đóng quân rồi"** | Cổng 7777 đang bị chiếm, thường do cc/flow đang chạy ở một cửa sổ khác. Tắt cửa sổ đó, hoặc dùng hai lệnh console in sẵn để đổi cổng: `CCFLOW_PORT=7778 python3 server.py` và `python3 tools/setup_hooks.py --port 7778` |
 | Quota (Mana / Nhớt) trống | Cần status line của cc/flow (chạy `setup_hooks.py`, hoặc `--force-statusline` nếu bạn đã có status line riêng). Quota chỉ có với gói Pro/Max và chỉ hiện sau câu trả lời đầu tiên của phiên |
 | Ra chiến trường báo không tìm thấy `claude` | Lệnh `claude` không có trong PATH của terminal chạy server. Chỉ đường: `CCFLOW_CLAUDE_BIN=/đường/dẫn/tới/claude python3 server.py` |
 | Claude báo "thao tác bị chặn" | Chiến thuật đang chọn không cho phép thao tác đó. Chọn mức cao hơn (ví dụ Sửa file) rồi Dứt lại |
@@ -301,6 +317,7 @@ Tất cả đều là biến môi trường, đặt trước lệnh chạy serve
 ```
 cc-flow/
 ├── server.py                    # server HTTP + SSE (chỉ dùng thư viện chuẩn Python)
+├── banner.py                    # lính gác, logo và câu bựa in ra console khi bật/tắt server
 ├── runner.py                    # chạy `claude -p` cho Ra chiến trường
 ├── prd.py                       # Phòng tác chiến: họp, bàn lại, xuất PRD
 ├── commanders.py                # Doanh trại: lưu chỉ huy tự chiêu mộ, soạn đề bài cho hội đồng
