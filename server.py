@@ -26,6 +26,7 @@ from pathlib import Path
 
 from runner import MODES, Runs, claude_bin
 import arsenal
+import banner
 import commanders
 import prd
 
@@ -404,13 +405,19 @@ class Server(ThreadingHTTPServer):
 
 
 def main():
-    srv = Server((HOST, PORT), Handler)
+    try:
+        srv = Server((HOST, PORT), Handler)
+    except OSError as e:
+        if getattr(e, "errno", None) in (48, 98, 10048):   # address already in use (macOS, Linux, Windows)
+            banner.port_busy(HOST, PORT)
+            sys.exit(1)
+        raise
     srv.daemon_threads = True
-    print(f"CC Flow  ▸  http://{HOST}:{PORT}   (hook endpoint: POST /hook, log: {LOG_FILE})")
+    banner.startup(HOST, PORT, LOG_FILE, events=len(HUB.events), run_enabled=RUN_ENABLED)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
-        print("\nbye")
+        banner.goodbye()
 
 
 if __name__ == "__main__":
