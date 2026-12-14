@@ -198,6 +198,23 @@ Mỗi chỉ huy (kể cả chỉ huy có sẵn) nạp được **tối đa 3 buf
 - **Dán SKILL**: dán quy trình, checklist hay tiêu chuẩn của team.
 - **Skill đã cài**: chọn một Claude Code skill có trong Kho mìn. Nội dung `SKILL.md` được đọc mới nhất lúc hội đồng bắt đầu họp.
 
+Mỗi buff là một **vũ khí**: app tự chọn theo chủ đề của SKILL, và bạn bấm vào vũ khí để đổi sang món khác trong 12 món.
+
+| Vũ khí | Tự gán cho SKILL về |
+|---|---|
+| Kiếm | Bảo mật: OWASP, ASVS, threat model, XSS, IDOR, auth… |
+| Nỏ | Tuân thủ & quyền riêng tư: GDPR, PCI, ISO 27001, SOC 2, audit |
+| Bom | Sự cố & giám sát: SRE, alert, on-call, runbook |
+| Tên lửa | Hiệu năng: load test, latency, cache, CDN |
+| Cung tên | Kiểm thử: QA, E2E, Playwright, Jest… |
+| Búa chiến | DevOps & hạ tầng: CI/CD, Terraform, Kubernetes, Docker |
+| Giáo | Dữ liệu: SQL, ETL/ELT, schema, migration, dbt |
+| Dao găm | Review code: PR, lint, refactor |
+| Boomerang | UX/UI: design, WCAG, Figma |
+| Chuỳ gai | API & backend |
+| Rìu | Sản phẩm & nghiệp vụ: user story, backlog, yêu cầu |
+| Phi tiêu | Những SKILL còn lại |
+
 Từ **2 buff đang bật** trở lên, chỉ huy đánh **combo**: dùng các buff nối tiếp theo thứ tự bạn sắp xếp, kết quả buff trước là đầu vào của buff sau. Ví dụ Đội phòng không: `OWASP ASVS L2 ➜ threat-model ➜ review-pr`. Thanh **Sức mạnh** tăng theo số buff (Lính trơn → Có buff → Combo x2 → Tuyệt kỹ x3). Chỉ huy có buff được đánh dấu bằng hào quang và huy hiệu ⚡ trong hội đồng và trên Biên bản họp kín.
 
 Mỗi buff tối đa 6.000 ký tự, cả hội đồng tối đa 48.000 ký tự. Buff có thể tắt tạm mà không phải xoá. Buff chỉ bổ sung cách làm việc: hội đồng vẫn chỉ đọc code và không sửa file. Buff được lưu cùng chỉ huy trong `data/commanders.json`.

@@ -864,6 +864,36 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .bsk small{color:var(--muted);font-size:12px}
 @media(max-width:560px){.bslot{grid-template-columns:36px minmax(0,1fr)}.bctl{grid-column:1/-1;justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){.bbadge.cmb,.aura::before,.chain .arr,.rc.buffed .av,.mem.buffed .av{animation:none!important}}
+/* weapons */
+.wpn{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle;overflow:visible}
+.wpn.sm{width:16px;height:16px}.wpn.lg{width:40px;height:40px}
+.wrow{display:inline-flex;gap:2px;align-items:center}
+.wrow .wpn{width:22px;height:22px;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.5))}
+.memb .wpn{width:16px;height:16px;margin-right:-2px}
+.bwrap{position:relative;width:48px;height:48px;flex:none}
+.bwp{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--bc) 22%,#14131b);border:2px solid var(--hard);box-shadow:3px 3px 0 var(--bc);cursor:pointer;transform:rotate(-5deg);transition:transform .15s var(--ease)}
+.bwp .wpn{width:42px;height:42px}
+.bwp:hover,.bwp.open{transform:rotate(6deg) scale(1.06)}
+.bwp:focus-visible{outline:3px solid var(--prompt);outline-offset:2px}
+.bord{position:absolute;bottom:-6px;right:-6px;min-width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:var(--bc);color:#0B0B12;border:2px solid var(--hard);font:800 11px var(--f-head)}
+.bslot{grid-template-columns:48px minmax(0,1fr) auto}
+.bslot.off .bwp{filter:grayscale(1)}
+.bwn{font:700 11.5px var(--f-body);color:var(--ink)}
+.wpick{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding-top:6px;animation:pop .2s var(--ease) both}
+.wpick button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-3);color:var(--ink);cursor:pointer;font:600 12px var(--f-body)}
+.wpick button .wpn{width:36px;height:36px;transition:transform .15s}
+.wpick button:hover .wpn{transform:rotate(-12deg) scale(1.1)}
+.wpick button.on{border-color:var(--hard);background:var(--prompt);color:#0B0B12;box-shadow:3px 3px 0 var(--hard)}
+.wpick button:focus-visible{outline:3px solid var(--prompt);outline-offset:2px}
+.armory{display:flex;gap:10px;justify-content:center;margin-top:2px}
+.armory .wpn{filter:drop-shadow(2px 2px 0 rgba(0,0,0,.6));animation:wbob 2.4s ease-in-out infinite}
+.armory .wpn:nth-child(2){animation-delay:.3s}.armory .wpn:nth-child(3){animation-delay:.6s}
+@keyframes wbob{50%{transform:translateY(-4px) rotate(-8deg)}}
+.chain li > span:last-child{display:inline-flex;align-items:center;gap:5px}
+.pbuff{gap:6px;white-space:normal;flex-wrap:wrap;line-height:1.5}
+.pbw{display:inline-flex;align-items:center;gap:3px}
+.pbw .wpn{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.armory .wpn{animation:none}}
 /* abort (cancel the whole plan) */
 .btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
 .btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -1191,6 +1221,18 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="av-tb" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M18 31c0-10 6-16 14-16s14 6 14 16z" fill="#6B4E3D"/><path d="M19 28h26" fill="none" stroke="#2B1D14" stroke-width="3.5"/><path d="M27 16q5 4 10 0" fill="none" stroke-width="1.8"/><ellipse cx="32" cy="31" rx="21" ry="4" fill="#5A3F30"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M22 37.5l6 .5" fill="none"/><path d="M27 49q4-2 9 0" fill="none"/><path d="M45 52l9 9" fill="none" stroke="#7A4B2A" stroke-width="4"/><circle cx="39" cy="43" r="8.5" fill="#C9F7FF" fill-opacity=".75"/><circle cx="39" cy="43" r="3" fill="#0B0B12" stroke="none"/><path d="M35 39.5q2-2 4-2" fill="none" stroke="#FFFFFF" stroke-width="1.6"/></g></symbol>
   <symbol id="av-qp" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M14 28c2-8 34-8 36 0l-3 5H17z" fill="#F5F5F7"/><rect x="18" y="31" width="28" height="4" fill="#2B2B4A"/><path d="M19 35c4 3 22 3 26 0z" fill="#0B0B12"/><circle cx="32" cy="27" r="3" fill="#FFD23F"/><rect x="20" y="38" width="10" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".5"/><rect x="34" y="38" width="10" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".5"/><path d="M30 41h4" fill="none"/><circle cx="25" cy="41.5" r="1.5" fill="#0B0B12" stroke="none"/><circle cx="39" cy="41.5" r="1.5" fill="#0B0B12" stroke="none"/><path d="M27 50h10" fill="none"/><rect x="43" y="46" width="15" height="17" rx="2" fill="#C9A86A"/><rect x="46" y="44" width="9" height="4" rx="1.5" fill="#9AA3B5"/><path d="M46 52l1.5 1.5 3-3M46 58l1.5 1.5 3-3" fill="none" stroke="#2FBF71" stroke-width="1.8"/></g></symbol>
   <symbol id="av-hc" viewBox="0 0 64 64"><g stroke="#0B0B12" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="32" cy="39" r="15" fill="#FFD7B0"/><path d="M17 33c0-11 7-17 15-17s15 6 15 17z" fill="#FF8A3D"/><path d="M14 32h8" fill="none" stroke="#E0641B" stroke-width="5"/><circle cx="32" cy="16.5" r="2" fill="#E0641B"/><circle cx="26" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><circle cx="38" cy="41" r="1.8" fill="#0B0B12" stroke="none"/><path d="M23.5 37.5q2.5-1.5 5 0M35.5 37.5q2.5-1.5 5 0" fill="none" stroke-width="2"/><path d="M27 47q5 5 10 0z" fill="#FFFFFF"/><circle cx="21.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><circle cx="42.5" cy="45.5" r="2.3" fill="#FF8FB1" stroke="none" opacity=".7"/><g fill="#7B8CDE"><path d="M3 50v10c0 2 5 3 9 3s9-1 9-3V50"/><ellipse cx="12" cy="50" rx="9" ry="3"/></g><path d="M3 55c0 2 5 3 9 3s9-1 9-3" fill="none" stroke-width="1.8"/></g></symbol>
+  <symbol id="w-kiem" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M25.5 3.5 28.5 6.5 13 22 10 19z" fill="#E6ECF5"/><path d="M27 5 11.5 20.5" stroke="#9AA6B8" stroke-width="1.2"/><path d="M7 16.5l8.5 8.5-2.5 2.5L4.5 19z" fill="#FFC83D"/><path d="M8.5 23.5 4 28" stroke="#7A4B2A" stroke-width="3.4"/><circle cx="3.6" cy="28.4" r="2.1" fill="#FFC83D"/></g></symbol>
+  <symbol id="w-cung" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3c12 3 20 11 21 21" fill="none" stroke="#7A4B2A" stroke-width="3.6"/><path d="M8 3 29 24" stroke="#E6ECF5" stroke-width="1.3"/><path d="M5 27 24 8" stroke="#C9A86A" stroke-width="2.4"/><path d="M24 8l4.5-2-2 4.5z" fill="#E6ECF5"/><path d="M5 27l-1.5-3.5M5 27l3.5 1.5" stroke="#FF4FA3" stroke-width="2.4"/></g></symbol>
+  <symbol id="w-bua" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 13 5.5 28.5" stroke="#7A4B2A" stroke-width="3.6"/><path d="M11 6.5 18.5 2l10.5 10.5-4.5 7.5z" fill="#9AA6B8"/><path d="M14 9l8.5 8.5" stroke="#C2C9D6" stroke-width="1.4"/><circle cx="16.5" cy="13.5" r="2" fill="#FFC83D"/></g></symbol>
+  <symbol id="w-giao" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 29 22 12" stroke="#7A4B2A" stroke-width="3"/><path d="M20 9 29 3l-6 9-2 1z" fill="#E6ECF5"/><path d="M18.5 12.5c2-2 4 0 2 2-2 3-6 4-8 3 1-2 3-3 6-5z" fill="#FF3B5C"/></g></symbol>
+  <symbol id="w-riu" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 6 6 29" stroke="#7A4B2A" stroke-width="3.6"/><path d="M16 5c3-3 10-3 13 1-1 5-5 9-10 9l-4-2z" fill="#C2C9D6"/><path d="M23 6c2 0 4 1 5 2" stroke="#FFFFFF" stroke-width="1.4" fill="none"/></g></symbol>
+  <symbol id="w-dao" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M27.5 4.5 15 19l-2.5-2.5L26 3z" fill="#E6ECF5"/><path d="M10 14l7.5 7.5-2 2L8 16z" fill="#3DE8FF"/><path d="M11.5 20.5 6 26" stroke="#2B2B4A" stroke-width="3.6"/><circle cx="5" cy="27" r="2.2" fill="#FF4FA3"/></g></symbol>
+  <symbol id="w-chuy" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 16 5 28" stroke="#7A4B2A" stroke-width="3.6"/><path d="M19 3v4M27.5 8.5l-3 2.5M29 18h-4M23 26l-2-3.5M12 7.5l3 2.5" stroke="#0B0B12" stroke-width="2.6"/><circle cx="20" cy="15" r="7.2" fill="#9AA6B8"/><circle cx="17.5" cy="12.5" r="2" fill="#E6ECF5"/></g></symbol>
+  <symbol id="w-phitieu" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 2.5l3 10.5 10.5 3-10.5 3-3 10.5-3-10.5-10.5-3 10.5-3z" fill="#C2C9D6"/><circle cx="16" cy="16" r="2.6" fill="#0B0B12"/></g></symbol>
+  <symbol id="w-bom" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="19" r="10" fill="#2B2B4A"/><path d="M19.5 9.5l3-3" stroke="#9AA6B8" stroke-width="4"/><path d="M23.5 5.5c1-2 3-2.5 4.5-1.5" fill="none" stroke="#C9A86A" stroke-width="1.8"/><path d="M28 1.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#FFC83D" stroke-width="0.8"/><circle cx="10" cy="15" r="2.4" fill="#FFFFFF" fill-opacity=".55" stroke="none"/></g></symbol>
+  <symbol id="w-tenlua" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 4c4-2 8-2 8-2s0 4-2 8L15 21l-4-4z" fill="#FF3B5C"/><circle cx="21.5" cy="10.5" r="2.4" fill="#9BE7FF"/><path d="M11 17l-5 1 4-6 5 1zM15 21l-1 5 6-4-1-5z" fill="#FFC83D"/><path d="M10 22c-3 1-5 4-6 6 2-1 5-3 6-6z" fill="#FF8A3D"/></g></symbol>
+  <symbol id="w-no" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16h21" stroke="#7A4B2A" stroke-width="4"/><path d="M21 5c3 3 3 19 0 22" fill="none" stroke="#2B2B4A" stroke-width="3"/><path d="M21 5 10 16l11 11" fill="none" stroke="#E6ECF5" stroke-width="1.3"/><path d="M10 16h20" stroke="#C9A86A" stroke-width="2"/><path d="M30 16l-3.5-2.5v5z" fill="#E6ECF5"/><path d="M7 16v6" stroke="#7A4B2A" stroke-width="3"/></g></symbol>
+  <symbol id="w-boomerang" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 6c3-2 6-1 7 2l3 9 9 3c3 1 4 4 2 7-2 1-4 1-6 0L8 16C4 13 3 9 5 6z" fill="#FF8A3D"/><path d="M9 9l4 9 9 4" fill="none" stroke="#FFC83D" stroke-width="2"/></g></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
@@ -2560,8 +2602,8 @@ function roSaveSel(){ try{ localStorage.setItem("ccflow.council",JSON.stringify(
 function cmdAll(){ return COMMANDERS.concat(RO.custom); }
 function cmdById(id){ return cmdAll().find(c=>c.id===id); }
 function cmdCol(c){ return `var(--${CMD_COLORS.includes(c&&c.color)?c.color:"tool"})`; }
-function cmdLines(c){ const bn=c.buffNames||activeBuffs(c.id).map(b=>b.name), l0=(c.lines||[]).filter(Boolean),
-    l=l0.length&&bn.length?l0.concat(bn.map(n=>`Kích hoạt buff: ${n}!`),bn.length>1?[`COMBO x${bn.length}: ${bn.join(" ➜ ")}!`]:[]):l0; return l.length?l:[c.motto,...(c.checklist||[]).map(x=>"Soi kỹ: "+x)].filter(Boolean).concat(l.length?[]:["Để tôi xem qua đã…"]); }
+function cmdLines(c){ const bl=(c.buffList||activeBuffs(c.id)).map(buffNorm), bn=bl.map(b=>b.name), l0=(c.lines||[]).filter(Boolean),
+    l=l0.length&&bn.length?l0.concat(bl.map(b=>`Rút ${WEAPONS[weaponOf(b)].toLowerCase()}: ${b.name}!`),bn.length>1?[`COMBO x${bn.length}: ${bn.join(" ➜ ")}!`]:[]):l0; return l.length?l:[c.motto,...(c.checklist||[]).map(x=>"Soi kỹ: "+x)].filter(Boolean).concat(l.length?[]:["Để tôi xem qua đã…"]); }
 function councilMembers(){ const m=RO.sel.map(cmdById).filter(Boolean); return m.length>=2?m:DEFAULT_SEL.map(cmdById); }
 function cmdPayload(c,withBuffs){ const p={id:c.id,name:c.name,role:c.role,unit:c.unit,avatar:c.avatar,color:c.color,motto:c.motto||"",expertise:c.expertise||[],checklist:c.checklist||[],lead:c.lead||[],skills:c.skills||[],lines:c.lines||[]};
   if(withBuffs) p.buffs=cmdBuffs(c.id); return p; }
@@ -2725,6 +2767,19 @@ $("#wr-roster").addEventListener("keydown",e=>{
 async function mLoadQuiet(){ try{ if(S.mode==="demo") M.inv=demoInventory(); else M.inv=await mApi("/api/arsenal"); if(RO.view==="edit"){ const dl=$("#ro-skl"); if(dl) dl.innerHTML=(M.inv.skills||[]).filter(s=>s.invocable!==false).map(s=>`<option value="${esc(s.name)}">`).join(""); } }catch{} }
 /* ---------------- Buff: SKILLs loaded into a commander; 2+ active buffs chain into a combo ---------------- */
 const BUFF_MAX=3, BUFF_CHARS=6000, COUNCIL_BUFF_CHARS=48000;
+const WEAPONS={"kiem":"Kiếm","cung":"Cung tên","bua":"Búa chiến","giao":"Giáo","riu":"Rìu","dao":"Dao găm","chuy":"Chuỳ gai","phitieu":"Phi tiêu","bom":"Bom","tenlua":"Tên lửa","no":"Nỏ","boomerang":"Boomerang"};
+const WEAPON_RULES=[[/owasp|asvs|secur|bảo mật|threat|stride|xss|sqli|idor|csrf|ssrf|pentest|exploit|auth/i,"kiem"],[/compliance|gdpr|pci|iso ?27001|soc ?2|privacy|audit log|quyền riêng tư|tuân thủ/i,"no"],
+  [/incident|\bsre\b|alert|on-?call|postmortem|runbook|monitor|observab/i,"bom"],[/perf|latency|load test|hiệu năng|\bk6\b|jmeter|cache|cdn|tối ưu/i,"tenlua"],
+  [/test|\bqa\b|e2e|playwright|cypress|jest|pytest|kiểm thử/i,"cung"],[/devops|deploy|ci\/cd|pipeline|terraform|kubernetes|\bk8s\b|docker|helm|infra|hạ tầng/i,"bua"],
+  [/data|\bsql\b|etl|elt|schema|migration|dữ liệu|warehouse|dbt/i,"giao"],[/review|\bpr\b|pull request|lint|refactor|clean code/i,"dao"],
+  [/\bux\b|\bui\b|design|wcag|a11y|figma|giao diện/i,"boomerang"],[/\bapi\b|backend|server|microservice|graphql|grpc/i,"chuy"],
+  [/product|story|backlog|requirement|yêu cầu|nghiệp vụ|\bprd\b/i,"riu"]];
+function weaponOf(b){ if(b&&WEAPONS[b.weapon]) return b.weapon;
+  for(const s of [[b&&b.name,b&&b.ref].join(" "),[b&&b.desc,(b&&b.content||"").slice(0,600)].join(" ")])   // the name decides first
+    for(const [re,w] of WEAPON_RULES) if(re.test(s)) return w;
+  const keys=Object.keys(WEAPONS); let h=0; for(const ch of String(b&&b.name||"")) h=(h*31+ch.charCodeAt(0))>>>0; return keys[h%keys.length]; }
+function wIcon(b,cls){ const w=weaponOf(b); return `<svg class="wpn ${cls||""}" viewBox="0 0 32 32" role="img" aria-label="${WEAPONS[w]}"><use href="#w-${w}"/></svg>`; }
+function buffNorm(x){ return typeof x==="string"?{name:x}:(x||{}); }
 const BUFF_SRC={paste:["Dán tay","var(--prompt)"],file:["File .md","var(--mcp)"],skill:["Skill đã cài","var(--skill)"]};
 RO.buffs={};
 function cmdBuffs(id){ return RO.buffs[id]||[]; }
@@ -2732,21 +2787,22 @@ function activeBuffs(id){ return cmdBuffs(id).filter(b=>b.on!==false); }
 function buffLevel(n){ return ["Lính trơn","Có buff","Combo x2","Tuyệt kỹ x3"][Math.min(n,3)]; }
 function buffWeight(list){ return list.reduce((s,b)=>s+(b.on!==false&&b.source!=="skill"?(b.content||"").length:0),0); }
 function buffBadge(id,compact){ const n=activeBuffs(id).length; if(!n) return "";
-  return `<span class="bbadge${n>1?" cmb":""}" title="${esc(activeBuffs(id).map(b=>b.name).join(" → "))}">${svg("i-bolt","i sm")}${compact?`x${n}`:n>1?`Combo x${n}`:"1 buff"}</span>`; }
+  return `<span class="bbadge${n>1?" cmb":""}" title="${esc(activeBuffs(id).map(b=>b.name).join(" → "))}">${svg("i-bolt","i sm")}${compact?`x${n}`:n>1?`Combo x${n}`:"1 buff"}</span><span class="wrow" aria-hidden="true">${activeBuffs(id).map(b=>wIcon(b)).join("")}</span>`; }
 function powerBar(n){ return `<span class="pwr" aria-label="Sức mạnh ${n+1}/4">${[0,1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`; }
-function roBuffOpen(id){ RO.view="buff"; RO.bcmd=id; RO.bdraft=JSON.parse(JSON.stringify(cmdBuffs(id))); RO.badd=null; roDraw(); roFocus(); if(!M.inv) mLoadQuiet(); }
+function roBuffOpen(id){ RO.bwpick=null; RO.view="buff"; RO.bcmd=id; RO.bdraft=JSON.parse(JSON.stringify(cmdBuffs(id))); RO.badd=null; roDraw(); roFocus(); if(!M.inv) mLoadQuiet(); }
 function roDrawBuff(){
   const c=cmdById(RO.bcmd), el=$("#wr-roster"); if(!c){ RO.view="list"; return roDraw(); }
   const list=RO.bdraft, act=list.filter(b=>b.on!==false), n=act.length, w=buffWeight(list);
   const slot=(b,i)=>`<li class="bslot${b.on===false?" off":""}" style="--bc:${BUFF_SRC[b.source][1]}">
-      <span class="bno">${i+1}</span>
-      <div class="bmain"><b>${esc(b.name)}</b><span class="bmeta"><span class="btag">${BUFF_SRC[b.source][0]}</span>${b.source==="skill"?`<code>${esc(b.ref)}</code> · đọc SKILL.md lúc họp`:`${(b.content||"").length.toLocaleString("vi-VN")} ký tự`}</span>
+      <span class="bwrap"><button type="button" class="bwp${RO.bwpick===i?" open":""}" data-bwp="${i}" aria-expanded="${RO.bwpick===i}" aria-label="Vũ khí: ${WEAPONS[weaponOf(b)]}. Bấm để đổi">${wIcon(b)}</button><span class="bord">${i+1}</span></span>
+      <div class="bmain"><b>${esc(b.name)}</b><span class="bmeta"><span class="bwn">${WEAPONS[weaponOf(b)]}</span><span class="btag">${BUFF_SRC[b.source][0]}</span>${b.source==="skill"?`<code>${esc(b.ref)}</code> · đọc SKILL.md lúc họp`:`${(b.content||"").length.toLocaleString("vi-VN")} ký tự`}</span>
         ${b.desc?`<span class="bdesc">${esc(b.desc)}</span>`:b.source!=="skill"?`<span class="bdesc">${esc((b.content||"").replace(/[#*>`_-]/g," ").trim().slice(0,140))}…</span>`:""}</div>
       <div class="bctl">
         <label class="bsw" title="${b.on===false?"Đang tắt":"Đang bật"}"><input type="checkbox" role="switch" data-bon="${i}"${b.on===false?"":" checked"} aria-label="Bật buff ${esc(b.name)}"><span></span></label>
         <button type="button" class="ib" data-bup="${i}" aria-label="Đưa ${esc(b.name)} lên trước"${i===0?" disabled":""}>${svg("i-chev","i sm up")}</button>
         <button type="button" class="ib" data-bdown="${i}" aria-label="Đưa ${esc(b.name)} xuống sau"${i===list.length-1?" disabled":""}>${svg("i-chev","i sm")}</button>
-        <button type="button" class="ib danger" data-bdel="${i}" aria-label="Gỡ buff ${esc(b.name)}">${svg("i-x","i sm")}</button></div></li>`;
+        <button type="button" class="ib danger" data-bdel="${i}" aria-label="Gỡ buff ${esc(b.name)}">${svg("i-x","i sm")}</button></div>
+      ${RO.bwpick===i?`<div class="wpick" role="radiogroup" aria-label="Chọn vũ khí cho ${esc(b.name)}">${Object.entries(WEAPONS).map(([k,l])=>`<button type="button" role="radio" aria-checked="${weaponOf(b)===k}" class="${weaponOf(b)===k?"on":""}" data-wset="${i}:${k}" title="${l}"><svg class="wpn" viewBox="0 0 32 32" aria-hidden="true"><use href="#w-${k}"/></svg><span>${l}</span></button>`).join("")}</div>`:""}</li>`;
   const empty=()=>{ const a=RO.badd;
     if(!a) return `<li class="bslot bempty"><span class="bno">+</span><div class="bmain"><b>Ô buff trống</b><span class="bdesc">Nạp một SKILL để tăng sức mạnh cho ${esc(c.name)}.</span></div>
       <div class="bways"><button type="button" class="btn btn-sm" data-badd="file">${svg("i-doc","i sm")}Tải file .md</button><button type="button" class="btn btn-sm" data-badd="paste">${svg("i-plus","i sm")}Dán SKILL</button><button type="button" class="btn btn-sm" data-badd="skill">${svg("i-bolt","i sm")}Skill đã cài</button></div></li>`;
@@ -2767,8 +2823,9 @@ function roDrawBuff(){
       <aside class="bfhero lv${n}" style="--mc:${cmdCol(c)}">
         <div class="aura"><span class="av">${avSvg(c.avatar)}</span>${n>1?`<span class="cstamp">COMBO x${n}!</span>`:""}</div>
         <b class="bhn">${esc(c.name)}</b><small>${esc(c.role)}</small>
+        ${n?`<div class="armory" aria-label="Vũ khí đang mang">${act.map(b=>wIcon(b,"lg")).join("")}</div>`:""}
         <div class="blv"><span>Sức mạnh</span>${powerBar(n)}<b>${buffLevel(n)}</b></div>
-        ${n>1?`<ol class="chain" aria-label="Thứ tự combo">${act.map((b,i)=>`<li>${i?`<span class="arr" aria-hidden="true">➜</span>`:""}<span>${esc(b.name)}</span></li>`).join("")}</ol>`:""}
+        ${n>1?`<ol class="chain" aria-label="Thứ tự combo">${act.map((b,i)=>`<li>${i?`<span class="arr" aria-hidden="true">➜</span>`:""}<span>${wIcon(b,"sm")}${esc(b.name)}</span></li>`).join("")}</ol>`:""}
         <span class="bw${w>BUFF_CHARS*BUFF_MAX*0.8?" hot":""}">${w.toLocaleString("vi-VN")} ký tự buff</span>
       </aside>
       <ol class="bslots">${list.map(slot).join("")}${list.length<BUFF_MAX?empty():""}${Array.from({length:Math.max(0,BUFF_MAX-list.length-1)},()=>`<li class="bslot bghost" aria-hidden="true"><span class="bno">·</span><div class="bmain"><b>Ô buff khoá</b><span class="bdesc">Nạp ô phía trên trước.</span></div></li>`).join("")}</ol>
@@ -2815,17 +2872,19 @@ $("#wr-roster").addEventListener("input",e=>{ const t=e.target, a=RO.badd; if(!a
 });
 async function roBuffClick(t){
   const L=RO.bdraft, i=k=>+t.dataset[k];
+  if(t.dataset.bwp!=null){ const k=i("bwp"); RO.bwpick=RO.bwpick===k?null:k; roDrawBuff(); $(RO.bwpick===k?`#wr-roster [data-wset^="${k}:"].on`:`#wr-roster [data-bwp="${k}"]`)?.focus(); return true; }
+  if(t.dataset.wset){ const [k,w]=t.dataset.wset.split(":"); L[+k].weapon=w; RO.bwpick=null; roDrawBuff(); $(`#wr-roster [data-bwp="${k}"]`)?.focus(); toast(`${L[+k].name} giờ cầm ${WEAPONS[w].toLowerCase()}.`,"ok"); return true; }
   if(t.dataset.badd){ RO.badd={source:t.dataset.badd}; roDrawBuff(); ($("#bf-file")||$("#bf-q")||$("#bf-name"))?.focus(); if(t.dataset.badd==="skill"&&!M.inv){ await mLoadQuiet(); if(RO.view==="buff") roDrawBuff(); $("#bf-q")?.focus(); } return true; }
   if(t.dataset.bcancel){ RO.badd=null; roDrawBuff(); $('#wr-roster [data-badd="file"]')?.focus(); return true; }
   if(t.dataset.bskill){ const s=((M.inv&&M.inv.skills)||[]).find(x=>x.name===t.dataset.bskill);
     if(L.some(b=>b.source==="skill"&&b.ref===t.dataset.bskill)) return toast("Skill này đã được nạp rồi.","warn"),true;
-    L.push({id:"b-"+Math.random().toString(16).slice(2,8),name:t.dataset.bskill,desc:(s&&s.description||"").slice(0,200),source:"skill",ref:t.dataset.bskill,content:"",on:true});
+    { const nb={id:"b-"+Math.random().toString(16).slice(2,8),name:t.dataset.bskill,desc:(s&&s.description||"").slice(0,200),source:"skill",ref:t.dataset.bskill,content:"",on:true}; nb.weapon=weaponOf(nb); L.push(nb); }
     RO.badd=null; roDrawBuff(); return true; }
   if(t.dataset.bok){ const a=RO.badd, name=(a.name||"").trim(), content=(a.content||"").trim();
     if(name.length<2){ $("#bf-name")?.focus(); return toast("Đặt tên cho buff (ít nhất 2 ký tự).","err"),true; }
     if(!content){ $("#bf-content")?.focus(); return toast("Buff chưa có nội dung.","err"),true; }
     if(content.length>BUFF_CHARS){ $("#bf-content")?.focus(); return toast("Nội dung dài quá 6.000 ký tự, rút gọn bớt nhé.","err"),true; }
-    L.push({id:"b-"+Math.random().toString(16).slice(2,8),name,desc:(a.desc||"").slice(0,200),source:a.source,ref:"",content,on:true});
+    { const nb={id:"b-"+Math.random().toString(16).slice(2,8),name,desc:(a.desc||"").slice(0,200),source:a.source,ref:"",content,on:true}; nb.weapon=weaponOf(nb); L.push(nb); }
     RO.badd=null; roDrawBuff(); $(`#wr-roster [data-bon="${L.length-1}"]`)?.focus(); return true; }
   if(t.dataset.bup!=null||t.dataset.bdown!=null){ const k=t.dataset.bup!=null?i("bup"):i("bdown"), j=t.dataset.bup!=null?k-1:k+1;
     [L[k],L[j]]=[L[j],L[k]]; roDrawBuff(); $(`#wr-roster [data-${t.dataset.bup!=null?"bup":"bdown"}="${j}"]`)?.focus(); return true; }
@@ -2834,7 +2893,7 @@ async function roBuffClick(t){
   return false;
 }
 
-function wrRoster(p){ return (p&&p.roster&&p.roster.length) ? p.roster.map(r=>({...(cmdById(r.id)||{}),...r,buffNames:r.buffs||[]})) : DEFAULT_SEL.map(cmdById); }
+function wrRoster(p){ return (p&&p.roster&&p.roster.length) ? p.roster.map(r=>({...(cmdById(r.id)||{}),...r,buffList:(r.buffs||[]).map(buffNorm),buffNames:(r.buffs||[]).map(x=>buffNorm(x).name)})) : DEFAULT_SEL.map(cmdById); }
 function wrApi(action, body){ return fetch("/api/prd/"+action,{method:"POST",headers:{"Content-Type":"application/json","X-CCFlow":"1"},body:JSON.stringify(body)})
   .then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("HTTP "+r.status)); return j; }); }
 function wrCwd(){ const ss=S.sessions.get(S.current); const P=ss?projKey(ss):(projects()[0]?.path||""); return P&&P[0]!=="("?P:""; }
@@ -2920,8 +2979,8 @@ function wrDraw(){
 }
 function councilHTML(list,wide){
   WR.sayList=list;
-  return `<div class="council${wide?" wide":""}${list.length>4?" many":""}">${list.map((c,i)=>{ const nb=(c.buffNames||activeBuffs(c.id).map(b=>b.name)).length; return `<div class="mem${nb?" buffed":""}" style="--mc:${cmdCol(c)}">
-    ${nb?`<span class="bbadge${nb>1?" cmb":""} memb">${svg("i-bolt","i sm")}${nb>1?"Combo x"+nb:"Buff"}</span>`:""}
+  return `<div class="council${wide?" wide":""}${list.length>4?" many":""}">${list.map((c,i)=>{ const nb=(c.buffList||activeBuffs(c.id)).length; return `<div class="mem${nb?" buffed":""}" style="--mc:${cmdCol(c)}">
+    ${nb?`<span class="bbadge${nb>1?" cmb":""} memb">${(c.buffList||activeBuffs(c.id)).map(b=>wIcon(buffNorm(b))).join("")}${nb>1?"Combo x"+nb:"Buff"}</span>`:""}
     <div style="display:flex;gap:10px;align-items:center;min-width:0"><span class="av" aria-hidden="true">${avSvg(c.avatar)}</span><span style="min-width:0"><span class="nm">${esc(c.name)}</span><br><span class="rl">${esc(c.role)}</span></span></div>
     <div class="say" id="say-${i}">${esc(cmdLines(c)[0])}</div></div>`; }).join("")}</div>`;
 }
@@ -3011,7 +3070,7 @@ function wrDossier(p,ok,n){
     return `<figure class="pin" style="--pc:${cc};--rot:${[-2.5,1.8,-1.2,2.4][i%4]}deg">
       <span class="tack" aria-hidden="true"></span>
       <figcaption><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${av}"/></svg></span><span><b>${esc(c.role)}</b><small>${esc(sub)}</small></span></figcaption>
-      ${m&&m.buffNames&&m.buffNames.length?`<span class="pbuff">${svg("i-bolt","i sm")}${m.buffNames.length>1?"Combo: ":"Buff: "}${esc(m.buffNames.join(" ➜ "))}</span>`:""}
+      ${m&&m.buffList&&m.buffList.length?`<span class="pbuff">${m.buffList.length>1?"Combo:":"Buff:"} ${m.buffList.map(b=>`<span class="pbw">${wIcon(b)}${esc(b.name)}</span>`).join(`<span aria-hidden="true">➜</span>`)}</span>`:""}
       <blockquote>${esc(c.note).replace(/([/_.])(?=\w)/g,"$1<wbr>").replace(/`([^`]+)`/g,"<code>$1</code>")}</blockquote></figure>`; }).join("");
   return `<section class="dossier" aria-label="Hồ sơ tác chiến">
     <div class="dtop"><span class="cls">TUYỆT MẬT</span>
@@ -3215,7 +3274,7 @@ function demoCouncil(idea,context,cwd,members){
   members=members||DEFAULT_SEL.map(cmdById);
   const id=Array.from({length:12},()=>"0123456789abcdef"[Math.floor(Math.random()*16)]).join(""), run="sim"+id.slice(0,6), now=Date.now()/1000;
   const p={id,status:"meeting",idea,context,cwd,created:now,updated:now,title:"Hội đồng đang họp…",summary:"",council:[],sections:[],questions:[],run_id:run,
-    roster:members.map(c=>({id:c.id,name:c.name,role:c.role,avatar:c.avatar,color:c.color,lines:c.lines||[],buffs:activeBuffs(c.id).map(b=>b.name)}))};
+    roster:members.map(c=>({id:c.id,name:c.name,role:c.role,avatar:c.avatar,color:c.color,lines:c.lines||[],buffs:activeBuffs(c.id).map(b=>({name:b.name,weapon:weaponOf(b)}))}))};
   applyRun({run_id:run,kind:"start",run:{run_id:run,purpose:"council",prompt:idea,cwd,mode:"dontAsk",status:"running",started:now,text:"",tools:[]}});
   const steps=[["Read","README.md"],["Glob","src/**/*.ts"],["Read","src/booking/flow.ts"],["Grep","createBooking"],["Read","prisma/schema.prisma"]];
   steps.forEach(([n,b],i)=>setTimeout(()=>{ if(WR.demoStop===id) return; applyRun({run_id:run,kind:"tool",tool:{id:run+i,name:n,brief:b,status:"running"}}); setTimeout(()=>applyRun({run_id:run,kind:"tool_done",id:run+i,status:"done"}),700); },600+i*900));

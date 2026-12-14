@@ -198,7 +198,7 @@ def create(runs, publish, idea: str, context: str, cwd: str, model: str | None =
     prd = {"id": pid, "status": "meeting", "idea": idea, "context": (context or "").strip(), "cwd": cwd,
            "created": time.time(), "title": "Hội đồng đang họp…", "summary": "", "council": [], "sections": [],
            "roster": [{**{k: m[k] for k in ("id", "name", "role", "avatar", "color", "lines")},
-                       "buffs": [b["name"] for b in m["buffs"] if b["on"]]} for m in members],
+                       "buffs": [{"name": b["name"], "weapon": b["weapon"]} for b in m["buffs"] if b["on"]]} for m in members],
            "questions": [], "session_id": None, "run_id": None, "error": None, "exported": None}
 
     def done(run: dict):

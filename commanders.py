@@ -22,6 +22,7 @@ COLORS = ("prompt", "mcp", "agent", "skill", "tool", "warn", "ok", "err")
 MAX_CUSTOM = 40
 BUFF_MAX, BUFF_CHARS, COUNCIL_BUFF_CHARS = 3, 6000, 48000
 BUFF_SOURCES = ("paste", "file", "skill")
+WEAPONS = ("kiem", "cung", "bua", "giao", "riu", "dao", "chuy", "phitieu", "bom", "tenlua", "no", "boomerang")
 MIN_COUNCIL, MAX_COUNCIL = 2, 6
 _lock = threading.Lock()
 
@@ -61,7 +62,8 @@ def clean_buff(b: dict) -> dict:
     if len(name) < 2:
         raise ValueError("Buff cần một cái tên (ít nhất 2 ký tự).")
     return {"id": _text(b.get("id"), 24) or "b-" + uuid.uuid4().hex[:6], "name": name, "desc": _text(b.get("desc"), 200),
-            "source": src, "ref": ref if src == "skill" else "", "content": content, "on": b.get("on") is not False}
+            "source": src, "ref": ref if src == "skill" else "", "content": content, "on": b.get("on") is not False,
+            "weapon": b.get("weapon") if b.get("weapon") in WEAPONS else ""}
 
 
 def clean_buffs(items) -> list[dict]:
