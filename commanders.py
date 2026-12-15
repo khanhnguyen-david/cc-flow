@@ -207,9 +207,11 @@ def council(members) -> list[dict]:
 
 def brief(members: list[dict], section_titles: dict[str, str]) -> str:
     """The roster part of the council system prompt."""
-    lines = [f"Hội đồng gồm {len(members)} chỉ huy. Mỗi người góp ý ĐÚNG theo chuyên môn của mình:"]
-    for c in members:
-        lines.append(f"\n### {c['name']} ({c['role']})")
+    lines = [f"Hội đồng gồm {len(members)} chỉ huy, làm việc TUẦN TỰ đúng theo thứ tự tổng tư lệnh đã xếp "
+             f"(Bước 1 → Bước {len(members)}). Mỗi chỉ huy góp ý ĐÚNG chuyên môn của mình, đọc kết quả của các bước trước rồi mới "
+             "làm phần của mình. Skill và buff của chỉ huy nào thì chạy ở bước của chỉ huy đó, không chạy trước."]
+    for i, c in enumerate(members, 1):
+        lines.append(f"\n### Bước {i}: {c['name']} ({c['role']})")
         lines.append("- Chuyên môn: " + "; ".join(c["expertise"]) + ".")
         if c["checklist"]:
             lines.append("- Khi họp phải soi kỹ: " + "; ".join(c["checklist"]) + ".")
@@ -228,7 +230,15 @@ def brief(members: list[dict], section_titles: dict[str, str]) -> str:
                 lines.append(f"- COMBO x{len(active)}: {c['name']} dùng các buff NỐI TIẾP theo thứ tự "
                              + " → ".join(b["name"] for b in active)
                              + ". Kết quả của buff trước là đầu vào của buff sau; ghi chú ngắn trong phần mình phụ trách rằng combo đã cho ra điều gì.")
-    lines.append("\nPhần nào không có chỉ huy phụ trách thì cả hội đồng cùng viết. "
+    steps = []
+    for i, c in enumerate(members, 1):
+        tools = [f"skill {s}" for s in c["skills"]] + [f"buff {b['name']}" for b in c.get("buffs", []) if b.get("on") and b.get("content")]
+        if tools:
+            steps.append(f"Bước {i} {c['name']}: " + " → ".join(tools))
+    if steps:
+        lines.append("\nTrình tự thực thi skill và buff (làm đúng thứ tự, bước sau dùng kết quả bước trước):\n- " + "\n- ".join(steps))
+    lines.append("\nMục \"council\" trong JSON liệt kê nhận định theo đúng thứ tự các bước. "
+                 "Phần nào không có chỉ huy phụ trách thì cả hội đồng cùng viết. "
                  "Nếu hội đồng có chỉ huy về bảo mật, phần \"Rủi ro\" và \"Yêu cầu phi chức năng\" phải có mục bảo mật cụ thể "
                  "(threat model ngắn, kiểm soát truy cập, dữ liệu nhạy cảm, cách kiểm thử bảo mật).")
     return "\n".join(lines)

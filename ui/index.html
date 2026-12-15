@@ -894,6 +894,25 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 .pbw{display:inline-flex;align-items:center;gap:3px}
 .pbw .wpn{width:16px;height:16px}
 @media (prefers-reduced-motion:reduce){.armory .wpn{animation:none}}
+/* council order: number badges + drag & drop */
+.ordhint{display:flex;align-items:center;gap:6px;margin:-4px 0 12px;font-size:12.5px;color:var(--muted)}
+.mord{position:absolute;top:-10px;left:-10px;z-index:2;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--mc);color:#0B0B12;border:2px solid var(--hard);font:800 13px var(--f-head);transform:rotate(-6deg)}
+.council.sortable .mem{cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .15s var(--ease),opacity .15s,box-shadow .15s}
+.council.sortable .mem:hover{transform:translate(-1px,-2px)}
+.mh{position:absolute;top:8px;right:8px;z-index:2;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;border:1.5px dashed var(--line);background:transparent;color:var(--muted);cursor:grab;touch-action:none}
+.mh:hover{color:var(--ink);border-color:var(--ink)}
+.mh:focus-visible{outline:3px solid var(--mc);outline-offset:2px;color:var(--ink)}
+.council.sortable .memb{right:46px}
+.mem.mdrag{opacity:.35;transform:scale(.97);box-shadow:none;border-style:dashed}
+.mem.mdrop{box-shadow:0 0 0 3px var(--prompt),4px 4px 0 var(--mc)}
+.mem.mdrop.before::before,.mem.mdrop.after::after{content:"";position:absolute;top:8px;bottom:8px;width:5px;border-radius:3px;background:var(--prompt);box-shadow:0 0 10px var(--prompt)}
+.mem.mdrop.before::before{left:-10px}.mem.mdrop.after::after{right:-10px}
+.mghost{position:fixed!important;z-index:400!important;margin:0;pointer-events:none;cursor:grabbing;opacity:.95;box-shadow:10px 12px 0 rgba(0,0,0,.45),4px 4px 0 var(--mc);transition:none}
+.mem.landed{animation:landPop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes landPop{0%{transform:scale(1.06) rotate(-1.5deg)}100%{transform:none}}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.pord{position:absolute;top:-12px;left:-10px;z-index:5;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--pc);color:#0B0B12;border:2px solid #1d1b16;font:800 13px var(--f-head);transform:rotate(-8deg)}
+@media (prefers-reduced-motion:reduce){.mem.landed{animation:none}.council.sortable .mem:hover{transform:none}}
 /* abort (cancel the whole plan) */
 .btn-abort{color:var(--err);border-color:color-mix(in srgb,var(--err) 70%,transparent)}
 .btn-abort:hover{background:color-mix(in srgb,var(--err) 12%,transparent);border-color:var(--err)}
@@ -1233,6 +1252,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <symbol id="w-tenlua" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 4c4-2 8-2 8-2s0 4-2 8L15 21l-4-4z" fill="#FF3B5C"/><circle cx="21.5" cy="10.5" r="2.4" fill="#9BE7FF"/><path d="M11 17l-5 1 4-6 5 1zM15 21l-1 5 6-4-1-5z" fill="#FFC83D"/><path d="M10 22c-3 1-5 4-6 6 2-1 5-3 6-6z" fill="#FF8A3D"/></g></symbol>
   <symbol id="w-no" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16h21" stroke="#7A4B2A" stroke-width="4"/><path d="M21 5c3 3 3 19 0 22" fill="none" stroke="#2B2B4A" stroke-width="3"/><path d="M21 5 10 16l11 11" fill="none" stroke="#E6ECF5" stroke-width="1.3"/><path d="M10 16h20" stroke="#C9A86A" stroke-width="2"/><path d="M30 16l-3.5-2.5v5z" fill="#E6ECF5"/><path d="M7 16v6" stroke="#7A4B2A" stroke-width="3"/></g></symbol>
   <symbol id="w-boomerang" viewBox="0 0 32 32"><g stroke="#0B0B12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 6c3-2 6-1 7 2l3 9 9 3c3 1 4 4 2 7-2 1-4 1-6 0L8 16C4 13 3 9 5 6z" fill="#FF8A3D"/><path d="M9 9l4 9 9 4" fill="none" stroke="#FFC83D" stroke-width="2"/></g></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
@@ -1375,6 +1395,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
   <ol class="wrsteps" id="wr-steps" aria-label="Các bước"></ol>
   <div class="wrbody" id="wr-body"></div>
   <div class="roster" id="wr-roster" hidden></div>
+  <p class="sr" id="wr-live" aria-live="polite"></p>
 </dialog>
 <dialog id="mdlg" class="gfull mdlg" aria-labelledby="m-t">
   <div class="gfh">
@@ -1418,6 +1439,7 @@ pre{margin:0;background:var(--bg);border:1.5px solid var(--line);border-radius:1
 const S = { acts:[], uprompts:[], project:null, ws:{}, account:null, usage:null, view:"graph", zoom:1, sessions:new Map(), current:null, selPrompt:null, follow:true, focus:false, open:new Set(), mode:"off" };
 let uid = 0;
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const base = p => String(p||"").split(/[\\/]/).pop();
 
@@ -2765,6 +2787,57 @@ $("#wr-roster").addEventListener("keydown",e=>{
   if(e.key==="Enter"&&e.target.id==="bf-q"){ e.preventDefault(); $("#wr-roster [data-bskill]")?.click(); }
 });
 async function mLoadQuiet(){ try{ if(S.mode==="demo") M.inv=demoInventory(); else M.inv=await mApi("/api/arsenal"); if(RO.view==="edit"){ const dl=$("#ro-skl"); if(dl) dl.innerHTML=(M.inv.skills||[]).filter(s=>s.invocable!==false).map(s=>`<option value="${esc(s.name)}">`).join(""); } }catch{} }
+
+/* reorder the council: drag a card (mouse anywhere on it, touch on the grip) or use arrow keys on the grip */
+function councilMove(from,to){
+  const ids=councilMembers().map(c=>c.id); if(to<0||to>=ids.length||from===to) return false;
+  const [x]=ids.splice(from,1); ids.splice(to,0,x); RO.sel=ids; roSaveSel(); return true;
+}
+function councilAnnounce(i){ const c=councilMembers()[i]; const live=$("#wr-live"); if(live&&c) live.textContent=`${c.name} giờ ở bước ${i+1}.`; }
+const DRAG={};
+function dragEnd(commit){
+  const d=DRAG; if(!d.el) return;
+  window.removeEventListener("pointermove",dragMove); window.removeEventListener("pointerup",dragUp); window.removeEventListener("pointercancel",dragCancel);
+  d.ghost&&d.ghost.remove(); d.el.classList.remove("mdrag"); $$("#wr-body .mem.mdrop").forEach(x=>x.classList.remove("mdrop","before","after"));
+  document.body.classList.remove("dragging");
+  const from=d.from, to=d.to, on=d.on; Object.keys(d).forEach(k=>delete d[k]);
+  if(commit&&on&&to!=null&&councilMove(from,to)){ wrDraw(); const mh=$(`#wr-body [data-mh="${to}"]`); mh&&mh.focus({preventScroll:true}); councilAnnounce(to);
+    const card=$(`#wr-body .council.sortable .mem[data-idx="${to}"]`); card&&card.classList.add("landed"); }
+}
+function dragMove(e){
+  const d=DRAG; if(!d.el||e.pointerId!==d.pid) return;
+  const dx=e.clientX-d.x, dy=e.clientY-d.y;
+  if(!d.on){ if(Math.hypot(dx,dy)<6) return;
+    d.on=true; const r=d.el.getBoundingClientRect(); d.r=r;
+    d.ghost=d.el.cloneNode(true); d.ghost.classList.add("mghost"); d.ghost.removeAttribute("id"); d.ghost.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+    Object.assign(d.ghost.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"});
+    ($("#wroom").open?$("#wroom"):document.body).appendChild(d.ghost); d.el.classList.add("mdrag"); document.body.classList.add("dragging"); }
+  e.preventDefault();
+  d.ghost.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.max(-6,Math.min(6,dx/40))}deg)`;
+  const cards=$$("#wr-body .council.sortable .mem"); let best=null, bd=1e9;
+  cards.forEach(c=>{ const r=c.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dist=Math.hypot(e.clientX-cx,e.clientY-cy); if(dist<bd){ bd=dist; best=c; } });
+  cards.forEach(c=>c.classList.remove("mdrop","before","after"));
+  d.to=best?+best.dataset.idx:d.from;
+  if(best&&d.to!==d.from) best.classList.add("mdrop",d.to<d.from?"before":"after");
+}
+function dragUp(e){ if(e.pointerId===DRAG.pid) dragEnd(true); }
+function dragCancel(){ dragEnd(false); }
+$("#wr-body").addEventListener("pointerdown",e=>{
+  const m=e.target.closest(".council.sortable .mem"); if(!m||e.button!==0||DRAG.el) return;
+  if(e.pointerType!=="mouse"&&!e.target.closest(".mh")) return;        // on touch, only the grip drags (the card still scrolls)
+  if(e.target.closest(".mh")) e.preventDefault();
+  Object.assign(DRAG,{el:m,from:+m.dataset.idx,to:null,x:e.clientX,y:e.clientY,pid:e.pointerId,on:false});
+  window.addEventListener("pointermove",dragMove,{passive:false}); window.addEventListener("pointerup",dragUp); window.addEventListener("pointercancel",dragCancel);
+});
+window.addEventListener("keydown",e=>{ if(DRAG.el&&e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); dragEnd(false); } },true);
+$("#wroom").addEventListener("cancel",e=>{ if(DRAG.el){ e.preventDefault(); dragEnd(false); } });
+$("#wr-body").addEventListener("keydown",e=>{
+  const h=e.target.closest&&e.target.closest(".mh"); if(!h) return;
+  const i=+h.dataset.mh, n=councilMembers().length;
+  const to={ArrowUp:i-1,ArrowLeft:i-1,ArrowDown:i+1,ArrowRight:i+1,Home:0,End:n-1}[e.key];
+  if(to==null) return; e.preventDefault();
+  if(councilMove(i,to)){ wrDraw(); $(`#wr-body [data-mh="${to}"]`)?.focus(); councilAnnounce(to); }
+});
 /* ---------------- Buff: SKILLs loaded into a commander; 2+ active buffs chain into a combo ---------------- */
 const BUFF_MAX=3, BUFF_CHARS=6000, COUNCIL_BUFF_CHARS=48000;
 const WEAPONS={"kiem":"Kiếm","cung":"Cung tên","bua":"Búa chiến","giao":"Giáo","riu":"Rìu","dao":"Dao găm","chuy":"Chuỳ gai","phitieu":"Phi tiêu","bom":"Bom","tenlua":"Tên lửa","no":"Nỏ","boomerang":"Boomerang"};
@@ -2977,9 +3050,11 @@ function wrDraw(){
   if(step===3){ const b=$("#wr-body"); if(!b._spy){ b._spy=1; b.addEventListener("scroll",()=>requestAnimationFrame(wrSpy),{passive:true}); } WR.spy=null; wrSpy(); }
   clearInterval(WR.sayT); if(step===2){ WR.sayT=setInterval(wrSay,2600); wrDrawMeetingTools(); }
 }
-function councilHTML(list,wide){
+function councilHTML(list,wide,sortable){
   WR.sayList=list;
-  return `<div class="council${wide?" wide":""}${list.length>4?" many":""}">${list.map((c,i)=>{ const nb=(c.buffList||activeBuffs(c.id)).length; return `<div class="mem${nb?" buffed":""}" style="--mc:${cmdCol(c)}">
+  return `<div class="council${wide?" wide":""}${list.length>4?" many":""}${sortable?" sortable":""}"${sortable?' role="list" aria-label="Thứ tự thực thi của hội đồng"':""}>${list.map((c,i)=>{ const nb=(c.buffList||activeBuffs(c.id)).length; return `<div class="mem${nb?" buffed":""}" style="--mc:${cmdCol(c)}" data-idx="${i}"${sortable?' role="listitem"':""}>
+    <span class="mord" aria-hidden="true">${i+1}</span>
+    ${sortable?`<button type="button" class="mh" data-mh="${i}" aria-label="Bước ${i+1}: ${esc(c.name)}. Kéo thả, hoặc dùng phím mũi tên, để đổi thứ tự" title="Kéo để đổi thứ tự">${svg("i-grip","i sm")}</button>`:""}
     ${nb?`<span class="bbadge${nb>1?" cmb":""} memb">${(c.buffList||activeBuffs(c.id)).map(b=>wIcon(buffNorm(b))).join("")}${nb>1?"Combo x"+nb:"Buff"}</span>`:""}
     <div style="display:flex;gap:10px;align-items:center;min-width:0"><span class="av" aria-hidden="true">${avSvg(c.avatar)}</span><span style="min-width:0"><span class="nm">${esc(c.name)}</span><br><span class="rl">${esc(c.role)}</span></span></div>
     <div class="say" id="say-${i}">${esc(cmdLines(c)[0])}</div></div>`; }).join("")}</div>`;
@@ -2993,7 +3068,7 @@ function wrStep1(){
       <p class="wrnote">Chiến trường: ${cwd?`<code>${esc(shortPath(cwd))}</code> (project đang chọn trên top bar). Hội đồng chỉ <b>đọc</b> code để hiểu bối cảnh, không sửa gì.`:`<b style="color:var(--err)">chưa chọn project</b>. Chọn session hoặc project trên top bar trước.`}</p>
       <div class="wract"><button class="btn btn-go" id="wr-go"${cwd?"":" disabled"}>${svg("i-council","i sm")}Triệu tập hội đồng</button></div>
     </div>
-    <div class="wrcard col"><h3>${svg("i-council","i sm")}Hội đồng hôm nay <button type="button" class="btn btn-sm crewbtn" id="wr-crew">${svg("i-council","i sm")}Điều quân <small>${councilMembers().length}/6</small></button></h3>${councilHTML(councilMembers(),false)}
+    <div class="wrcard col"><h3>${svg("i-council","i sm")}Hội đồng hôm nay <button type="button" class="btn btn-sm crewbtn" id="wr-crew">${svg("i-council","i sm")}Điều quân <small>${councilMembers().length}/6</small></button></h3><p class="ordhint">${svg("i-grip","i sm")}Kéo thả để xếp thứ tự ra trận. Chỉ huy số 1 làm trước, skill và buff chạy lần lượt theo thứ tự này.</p>${councilHTML(councilMembers(),false,true)}
       <p class="wrmotto"><b>${councilMembers().length} cái đầu, 1 phương án, 0 chỗ cho đoán mò.</b><span>Bạn chốt từng phần, rồi mới xuất quân.</span></p></div>
   </div></div>`;
 }
@@ -3065,9 +3140,10 @@ function wrDossier(p,ok,n){
   const qOpen=(p.questions||[]).filter(q=>!(q.answer||"").trim()).length;
   const when=new Date((p.created||Date.now()/1000)*1000).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
   const ros=wrRoster(p), nn=(p.council||[]).length||1, cols=nn<=4?nn:3;
-  const notes=(p.council||[]).map((c,i)=>{ const key=String(c.role).toLowerCase().trim(), m=ros.find(r=>r.name.toLowerCase()===key), legacy=ROLE_AV[key];
+  const rank=c=>{ const k=ros.findIndex(r=>r.name.toLowerCase()===String(c.role).toLowerCase().trim()); return k<0?99:k; };
+  const notes=(p.council||[]).slice().sort((a,b)=>rank(a)-rank(b)).map((c,i)=>{ const key=String(c.role).toLowerCase().trim(), m=ros.find(r=>r.name.toLowerCase()===key), legacy=ROLE_AV[key];
     const av=m?m.avatar:legacy?legacy[0]:"qs", cc=m?cmdCol(m):legacy?legacy[1]:"var(--tool)", sub=m?m.role:({qs:"Product Manager",tk:"Tech Lead",ts:"QA",hs:"UX Designer"})[av]||"";
-    return `<figure class="pin" style="--pc:${cc};--rot:${[-2.5,1.8,-1.2,2.4][i%4]}deg">
+    return `<figure class="pin" style="--pc:${cc};--rot:${[-2.5,1.8,-1.2,2.4][i%4]}deg">${m?`<span class="pord" title="Bước ${ros.indexOf(m)+1}">${ros.indexOf(m)+1}</span>`:""}
       <span class="tack" aria-hidden="true"></span>
       <figcaption><span class="pav"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#av-${av}"/></svg></span><span><b>${esc(c.role)}</b><small>${esc(sub)}</small></span></figcaption>
       ${m&&m.buffList&&m.buffList.length?`<span class="pbuff">${m.buffList.length>1?"Combo:":"Buff:"} ${m.buffList.map(b=>`<span class="pbw">${wIcon(b)}${esc(b.name)}</span>`).join(`<span aria-hidden="true">➜</span>`)}</span>`:""}

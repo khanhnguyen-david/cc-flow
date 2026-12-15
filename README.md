@@ -182,7 +182,7 @@ Mọi thay đổi tự lưu vào `data/prd/`. Các phương án cũ mở lại �
 
 ### 🎖️ Doanh trại: chọn chỉ huy cho hội đồng
 
-Ở bước 1, bấm **Điều quân** để mở Doanh trại và chọn **2 đến 6 chỉ huy** cho buổi họp. Mỗi chỉ huy mang theo chuyên môn, checklist cần soi và các phần PRD mình phụ trách. Tất cả được đưa thẳng vào đề bài của hội đồng, nên phương án phản ánh đúng góc nhìn của từng người.
+Ở bước 1, bấm **Điều quân** để mở Doanh trại và chọn **2 đến 6 chỉ huy** cho buổi họp. Sau đó **kéo thả các thẻ trong "Hội đồng hôm nay" để xếp thứ tự ra trận**: hội đồng làm việc tuần tự từ chỉ huy số 1 đến số cuối. Mỗi người đọc kết quả của những người trước rồi mới góp ý, và skill/buff của ai chạy đúng ở bước của người đó. Trên máy tính, bạn kéo thẳng thẻ bằng chuột. Trên điện thoại, kéo bằng nút ⠿ ở góc thẻ. Muốn dùng bàn phím thì Tab tới nút ⠿ rồi bấm phím mũi tên (Home/End để đưa lên đầu hoặc xuống cuối); Esc để huỷ khi đang kéo. Thứ tự được ghi nhớ cho lần sau và hiện dạng số trên Biên bản họp kín. Mỗi chỉ huy mang theo chuyên môn, checklist cần soi và các phần PRD mình phụ trách. Tất cả được đưa thẳng vào đề bài của hội đồng, nên phương án phản ánh đúng góc nhìn của từng người.
 
 | Chỉ huy | Vai trò IT | Soi kỹ điều gì |
 |---|---|---|
